@@ -1,0 +1,736 @@
+/* =====================================================
+   FACULTY REGISTRATION - UNIVERSITY ERP PORTAL STYLE
+   ===================================================== */
+
+.faculty-register-section {
+  --faculty-primary: #ff810b;
+  --faculty-primary-hover: #ff810b;
+  --faculty-bg: #f8f9fa;
+  --faculty-panel: #ffffff;
+  --faculty-muted-panel: #f3f4f6;
+  --faculty-border: #d1d5db;
+  --faculty-text: #111827;
+  --faculty-muted: #4b5563;
+  --faculty-label: #374151;
+  --faculty-danger: #b91c1c;
+  --faculty-success: #15803d;
+  --faculty-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 88px 20px 56px;
+  position: relative;
+  background: var(--faculty-bg);
+  overflow: hidden;
+  font-family: "Inter", "Source Sans Pro", "Segoe UI", Arial, sans-serif;
+  color: var(--faculty-text);
+}
+
+[data-theme="dark"] .faculty-register-section {
+  --faculty-bg: #0f172a;
+  --faculty-panel: #111827;
+  --faculty-muted-panel: #1f2937;
+  --faculty-border: rgba(148, 163, 184, 0.28);
+  --faculty-text: #f9fafb;
+  --faculty-muted: #cbd5e1;
+  --faculty-label: #e5e7eb;
+  --faculty-danger: #fca5a5;
+  --faculty-success: #86efac;
+  --faculty-shadow: none;
+
+  background: var(--faculty-bg);
+}
+
+/* Remove decorative background */
+.faculty-register-bg-glow,
+.faculty-register-bg-glow::before {
+  display: none;
+}
+
+.faculty-register-container {
+  width: 100%;
+  max-width: 1040px;
+  position: relative;
+  z-index: 2;
+}
+
+/* =====================================================
+   PAGE HEADER / TITLE BAR
+   ===================================================== */
+
+.faculty-register-header {
+  text-align: left;
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  background: var(--faculty-panel);
+  border: 1px solid var(--faculty-border);
+  border-left: 4px solid var(--faculty-primary);
+  border-radius: 6px;
+  box-shadow: var(--faculty-shadow);
+}
+
+.faculty-register-header-icon {
+  display: none;
+}
+
+.faculty-register-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--faculty-text);
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.faculty-register-header p {
+  font-size: 14px;
+  color: var(--faculty-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* =====================================================
+   MAIN FORM PANEL
+   ===================================================== */
+
+.faculty-register-card {
+  position: relative;
+  background: var(--faculty-panel);
+  border: 1px solid var(--faculty-border);
+  border-radius: 6px;
+  padding: 0;
+  box-shadow: var(--faculty-shadow);
+  overflow: hidden;
+}
+
+.faculty-register-card::before {
+  display: none;
+}
+
+/* Optional formal panel title if available in markup */
+.faculty-register-card-title {
+  padding: 14px 20px;
+  background: var(--faculty-muted-panel);
+  border-bottom: 1px solid var(--faculty-border);
+}
+
+.faculty-register-card-title h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--faculty-text);
+  margin: 0;
+}
+
+.faculty-register-card-title p {
+  font-size: 13px;
+  color: var(--faculty-muted);
+  margin: 4px 0 0;
+}
+
+/* Form content spacing */
+.faculty-register-card > form,
+.faculty-register-card .faculty-register-grid {
+  padding: 24px;
+}
+
+/* =====================================================
+   OPTIONAL FORM SECTIONS
+   Use these classes if your JSX/HTML can group fields:
+   Personal Information, Contact Information,
+   Professional Information, Address, Profile Photograph
+   ===================================================== */
+
+.faculty-register-form-section {
+  grid-column: 1 / -1;
+  padding-top: 8px;
+  margin-top: 8px;
+  border-top: 1px solid var(--faculty-border);
+}
+
+.faculty-register-form-section:first-child {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: none;
+}
+
+.faculty-register-section-title {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--faculty-primary);
+  margin: 4px 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--faculty-border);
+}
+
+/* =====================================================
+   FORM GRID
+   ===================================================== */
+
+.faculty-register-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+}
+
+.faculty-register-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.faculty-register-field-full {
+  grid-column: 1 / -1;
+}
+
+/* =====================================================
+   LABELS
+   ===================================================== */
+
+.faculty-register-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--faculty-label);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.faculty-register-required {
+  color: var(--faculty-danger);
+  font-weight: 700;
+}
+
+/* =====================================================
+   INPUTS / SELECTS / TEXTAREAS
+   ===================================================== */
+
+.faculty-register-input-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  height: 42px;
+  padding: 0 12px;
+  background: var(--faculty-panel);
+  border: 1px solid var(--faculty-border);
+  border-radius: 5px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.faculty-register-input-box:focus-within {
+  border-color: var(--faculty-primary);
+  box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.14);
+  background: var(--faculty-panel);
+}
+
+/* Keep icons small and neutral if they exist */
+.faculty-register-input-box svg {
+  font-size: 15px;
+  color: var(--faculty-muted);
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+
+.faculty-register-input-box:focus-within svg {
+  color: var(--faculty-primary);
+}
+
+.faculty-register-input-box input,
+.faculty-register-input-box select,
+.faculty-register-input-box textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--faculty-text);
+  font-size: 14px;
+  font-family: inherit;
+  height: 100%;
+}
+
+.faculty-register-input-box input::placeholder,
+.faculty-register-input-box textarea::placeholder {
+  color: #9ca3af;
+}
+
+[data-theme="dark"] .faculty-register-input-box input::placeholder,
+[data-theme="dark"] .faculty-register-input-box textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* Select / dropdown support */
+.faculty-register-input-box select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.faculty-register-input-box select option {
+  color: #111827;
+  background: #ffffff;
+}
+
+/* Textarea */
+.faculty-register-textarea-box {
+  height: auto;
+  min-height: 88px;
+  padding: 10px 12px;
+  align-items: flex-start;
+}
+
+.faculty-register-textarea-box svg {
+  margin-top: 2px;
+}
+
+.faculty-register-textarea-box textarea {
+  min-height: 72px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* Keyboard accessibility */
+.faculty-register-input-box:focus-within,
+.faculty-register-photo-placeholder:focus,
+.faculty-register-photo-remove:focus,
+.faculty-register-submit:focus,
+.faculty-register-link:focus,
+.faculty-register-success-btn:focus {
+  outline: 2px solid rgba(30, 58, 138, 0.35);
+  outline-offset: 2px;
+}
+
+/* =====================================================
+   PHOTO UPLOAD
+   ===================================================== */
+
+.faculty-register-photo-upload {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.faculty-register-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 180px;
+  min-height: 42px;
+  height: 42px;
+  border: 1px solid var(--faculty-border);
+  border-radius: 5px;
+  cursor: pointer;
+  color: var(--faculty-text);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  background: var(--faculty-panel);
+  flex-direction: row;
+}
+
+.faculty-register-photo-placeholder:hover {
+  border-color: var(--faculty-primary);
+  color: var(--faculty-primary);
+  background: var(--faculty-muted-panel);
+}
+
+.faculty-register-photo-placeholder svg {
+  font-size: 16px;
+  color: currentColor;
+}
+
+.faculty-register-photo-preview {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--faculty-border);
+  background: var(--faculty-panel);
+}
+
+.faculty-register-photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.faculty-register-photo-remove {
+  position: static;
+  width: auto;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 4px;
+  border: 1px solid var(--faculty-danger);
+  background: transparent;
+  color: var(--faculty-danger);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.faculty-register-photo-remove:hover {
+  background: var(--faculty-danger);
+  color: #ffffff;
+}
+
+/* If remove button is inside preview in your current markup */
+.faculty-register-photo-preview .faculty-register-photo-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: #ffffff;
+  color: var(--faculty-danger);
+  border: 1px solid var(--faculty-danger);
+}
+
+.faculty-register-photo-preview .faculty-register-photo-remove:hover {
+  background: var(--faculty-danger);
+  color: #ffffff;
+}
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+
+.faculty-register-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 42px;
+  border: 1px solid var(--faculty-primary);
+  outline: none;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--faculty-primary);
+  transition: background 0.15s ease, border-color 0.15s ease;
+  box-shadow: none;
+  margin-top: 24px;
+}
+
+.faculty-register-submit:hover:not(:disabled) {
+  background: var(--faculty-primary-hover);
+  border-color: var(--faculty-primary-hover);
+  transform: none;
+  box-shadow: none;
+}
+
+.faculty-register-submit:active:not(:disabled) {
+  background: #14285f;
+  transform: none;
+}
+
+.faculty-register-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.faculty-register-submit svg {
+  font-size: 15px;
+}
+
+/* Secondary button utility */
+.faculty-register-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--faculty-primary);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--faculty-primary);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.faculty-register-btn-secondary:hover {
+  background: var(--faculty-primary);
+  color: #ffffff;
+}
+
+/* =====================================================
+   SPINNER
+   ===================================================== */
+
+.faculty-register-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: faculty-register-spin 0.7s linear infinite;
+}
+
+@keyframes faculty-register-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.faculty-register-footer-text {
+  text-align: center;
+  font-size: 13px;
+  color: var(--faculty-muted);
+  margin-top: 18px;
+}
+
+.faculty-register-link {
+  color: var(--faculty-primary);
+  font-weight: 600;
+  transition: color 0.15s ease;
+  text-decoration: none;
+}
+
+.faculty-register-link:hover {
+  color: var(--faculty-primary-hover);
+  text-decoration: underline;
+}
+
+/* =====================================================
+   SUCCESS PAGE
+   ===================================================== */
+
+.faculty-register-success {
+  text-align: left;
+  background: var(--faculty-panel);
+  border: 1px solid var(--faculty-border);
+  border-left: 4px solid var(--faculty-success);
+  border-radius: 6px;
+  padding: 28px 32px;
+  box-shadow: var(--faculty-shadow);
+  max-width: 720px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.faculty-register-success::before {
+  display: none;
+}
+
+.faculty-register-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 5px;
+  background: rgba(21, 128, 61, 0.08);
+  border: 1px solid rgba(21, 128, 61, 0.28);
+  color: var(--faculty-success);
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.faculty-register-success h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--faculty-text);
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.faculty-register-success-msg {
+  font-size: 14px;
+  color: var(--faculty-muted);
+  line-height: 1.6;
+  margin: 0 0 20px;
+  max-width: 100%;
+}
+
+/* Optional structured summary table/list */
+.faculty-register-success-summary {
+  width: 100%;
+  border: 1px solid var(--faculty-border);
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 20px 0 24px;
+}
+
+.faculty-register-success-summary-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  border-bottom: 1px solid var(--faculty-border);
+}
+
+.faculty-register-success-summary-row:last-child {
+  border-bottom: none;
+}
+
+.faculty-register-success-summary-label {
+  padding: 10px 12px;
+  background: var(--faculty-muted-panel);
+  color: var(--faculty-label);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.faculty-register-success-summary-value {
+  padding: 10px 12px;
+  color: var(--faculty-text);
+  font-size: 13px;
+}
+
+.faculty-register-success-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.faculty-register-success-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 4px;
+  border: 1px solid var(--faculty-primary);
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--faculty-primary);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  box-shadow: none;
+  text-decoration: none;
+}
+
+.faculty-register-success-btn:hover {
+  background: var(--faculty-primary-hover);
+  border-color: var(--faculty-primary-hover);
+  transform: none;
+  box-shadow: none;
+  color: #ffffff;
+}
+
+.faculty-register-success-btn.secondary {
+  background: transparent;
+  color: var(--faculty-primary);
+}
+
+.faculty-register-success-btn.secondary:hover {
+  background: var(--faculty-primary);
+  color: #ffffff;
+}
+
+.faculty-register-success-btn svg {
+  font-size: 15px;
+  transition: none;
+}
+
+.faculty-register-success-btn:hover svg {
+  transform: none;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 768px) {
+  .faculty-register-section {
+    padding: 72px 16px 48px;
+  }
+
+  .faculty-register-container {
+    max-width: 100%;
+  }
+
+  .faculty-register-header {
+    padding: 14px 16px;
+  }
+
+  .faculty-register-header h1 {
+    font-size: 20px;
+  }
+
+  .faculty-register-card > form,
+  .faculty-register-card .faculty-register-grid {
+    padding: 20px;
+  }
+
+  .faculty-register-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .faculty-register-section-title {
+    font-size: 14px;
+  }
+
+  .faculty-register-photo-upload {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .faculty-register-success {
+    padding: 24px 22px;
+  }
+
+  .faculty-register-success h2 {
+    font-size: 20px;
+  }
+
+  .faculty-register-success-summary-row {
+    grid-template-columns: 1fr;
+  }
+
+  .faculty-register-success-summary-label {
+    border-bottom: 1px solid var(--faculty-border);
+  }
+}
+
+@media (max-width: 480px) {
+  .faculty-register-section {
+    padding: 64px 12px 40px;
+  }
+
+  .faculty-register-card > form,
+  .faculty-register-card .faculty-register-grid {
+    padding: 16px;
+  }
+
+  .faculty-register-input-box,
+  .faculty-register-submit {
+    height: 40px;
+  }
+
+  .faculty-register-photo-placeholder {
+    width: 100%;
+  }
+
+  .faculty-register-photo-preview {
+    width: 104px;
+    height: 104px;
+  }
+
+  .faculty-register-success-actions {
+    flex-direction: column;
+  }
+
+  .faculty-register-success-btn,
+  .faculty-register-btn-secondary {
+    width: 100%;
+  }
+}

@@ -1,0 +1,571 @@
+.nt-section {
+  padding: var(--section-padding) 0;
+  background: var(--bg-alt);
+}
+
+.nt-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.nt-filters > svg {
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+.nt-filter-btn {
+  padding: 7px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text-light);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nt-filter-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.nt-filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.nt-filter-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.nt-filter-clear:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.nt-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+}
+
+.nt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.nt-table thead {
+  background: var(--bg);
+}
+
+.nt-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+
+.nt-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-light);
+  vertical-align: top;
+}
+
+.nt-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.nt-table tbody tr:hover {
+  background: var(--bg);
+}
+
+.nt-date {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.nt-title {
+  font-weight: 700;
+  color: var(--text);
+  max-width: 220px;
+}
+
+.nt-desc {
+  max-width: 300px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.nt-type {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nt-type-general { background: #f3f4f6; color: #4b5563; }
+.nt-type-exam { background: #f5f3ff; color: #7c3aed; }
+.nt-type-admission { background: #eff6ff; color: #2563eb; }
+.nt-type-urgent { background: #fef2f2; color: #dc2626; }
+.nt-type-result { background: #ecfdf5; color: #059669; }
+.nt-type-holiday { background: #fffbeb; color: #d97706; }
+.nt-type-event { background: #f5f3ff; color: #7c3aed; }
+.nt-type-scholarship { background: #ecfdf5; color: #059669; }
+.nt-type-circular { background: #fff7ed; color: #9a3412; }
+
+.nt-attach-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nt-attach-btn:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.nt-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nt-view-btn:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.nt-empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Official Letter Modal */
+
+.nt-letter-modal {
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  overflow-y: auto;
+  position: relative;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.nt-letter-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.nt-letter-close:hover { background: #1e3a8a; border-color: #1e3a8a; color: #fff; }
+
+.nt-letter {
+  padding: 0 32px 28px;
+}
+
+.nt-letter-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 0 12px;
+}
+
+.nt-letter-emblem svg { width: 44px; height: 44px; flex-shrink: 0; }
+
+.nt-letter-college {
+  display: flex;
+  flex-direction: column;
+}
+
+.nt-letter-college-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: 0.01em;
+}
+
+.nt-letter-college-sub {
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 1px;
+}
+
+.nt-letter-stripe {
+  height: 3px;
+  background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+
+.nt-letter-ref {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.nt-letter-ref-left,
+.nt-letter-ref-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nt-letter-ref-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9ca3af;
+}
+
+.nt-letter-ref-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.nt-letter-subject {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background: #f9fafb;
+  border-left: 3px solid #1e3a8a;
+  border-radius: 0 4px 4px 0;
+}
+
+.nt-letter-subject-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e3a8a;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 6px;
+}
+
+.nt-letter-subject-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.nt-letter-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.nt-letter-dept {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.nt-letter-body {
+  margin-bottom: 18px;
+}
+
+.nt-letter-greeting {
+  font-size: 13px;
+  color: #374151;
+  margin: 0 0 10px;
+  font-style: italic;
+}
+
+.nt-letter-text {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #1f2937;
+  white-space: pre-wrap;
+  white-space: pre-wrap;
+  padding: 12px 16px;
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+}
+
+.nt-letter-attachment {
+  margin-bottom: 16px;
+}
+
+.nt-letter-att-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.nt-letter-att-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+  font-size: 13px;
+  color: #374151;
+}
+
+.nt-letter-att-file svg { color: #1e3a8a; flex-shrink: 0; }
+
+.nt-letter-att-open {
+  margin-left: auto;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: #1e3a8a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.nt-letter-att-open:hover { background: #172554; }
+
+.nt-letter-footer-line {
+  height: 1px;
+  background: #d1d5db;
+  margin: 20px 0 10px;
+}
+
+.nt-letter-footer {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9ca3af;
+}
+
+.nt-letter-actions {
+  padding: 12px 32px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nt-letter-actions .pdf-action-btn {
+  width: auto;
+  height: auto;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+/* PDF Modal */
+
+.pdf-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.pdf-modal {
+  width: 100%;
+  max-width: 900px;
+  height: 85vh;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.pdf-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.pdf-modal-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-modal-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.pdf-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text-light);
+  cursor: pointer;
+  font-size: 16px;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.pdf-action-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.pdf-close:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.pdf-modal-body {
+  flex: 1;
+  min-height: 0;
+}
+
+.pdf-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.pdf-loading {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.pdf-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: pdfSpin 0.7s linear infinite;
+}
+
+@keyframes pdfSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .nt-table th:nth-child(4),
+  .nt-table td:nth-child(4) {
+    display: none;
+  }
+
+  .pdf-overlay {
+    padding: 12px;
+  }
+
+  .pdf-modal {
+    height: 80vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .nt-table th:nth-child(1),
+  .nt-table td:nth-child(1) {
+    display: none;
+  }
+}
+
+/* Dark */
+
+[data-theme="dark"] .nt-letter-modal { background: #1a2332; border-color: rgba(148,163,184,0.22); }
+[data-theme="dark"] .nt-letter-college-name { color: #e2e8f0; }
+[data-theme="dark"] .nt-letter-subject { background: rgba(30,58,138,0.1); }
+[data-theme="dark"] .nt-letter-subject-text { color: #f1f5f9; }
+[data-theme="dark"] .nt-letter-ref-val { color: #cbd5e1; }
+[data-theme="dark"] .nt-letter-greeting { color: #cbd5e1; }
+[data-theme="dark"] .nt-letter-text { background: rgba(255,255,255,0.04); border-color: rgba(148,163,184,0.22); color: #e2e8f0; }
+[data-theme="dark"] .nt-letter-att-file { background: rgba(30,58,138,0.1); border-color: rgba(148,163,184,0.22); color: #cbd5e1; }
+[data-theme="dark"] .nt-letter-footer-line { background: rgba(148,163,184,0.22); }
+[data-theme="dark"] .nt-letter-close { background: #1f2937; border-color: rgba(148,163,184,0.22); color: #cbd5e1; }
+[data-theme="dark"] .nt-letter-close:hover { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }

@@ -1,0 +1,388 @@
+/* ============================
+   ACHIEVEMENTS SECTION (PREMIUM MATCH WITH ABOUT)
+   ============================ */
+
+.ach-section {
+  background: var(--bg-alt);
+  position: relative;
+  padding: var(--section-padding) 0;
+  overflow: hidden;
+}
+
+/* Light theme gradient like About */
+[data-theme="light"] .ach-section {
+  background: linear-gradient(180deg, #f0f5ff 0%, #f8fafc 45%, #ffffff 100%);
+}
+
+/* Glow background */
+.ach-bg-glow {
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary-light), transparent 70%);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* ============================
+   FILTER (MATCH ABOUT STYLE CLEAN)
+   ============================ */
+
+.ach-filter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 42px;
+  flex-wrap: wrap;
+}
+
+.ach-filter-icon {
+  font-size: 20px;
+  color: var(--text-muted);
+}
+
+.ach-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ach-filter-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ach-filter-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.ach-filter-btn.is-active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ============================
+   SLIDER WRAPPER (BIGGER LIKE ABOUT LAYOUT)
+   ============================ */
+
+.ach-slider {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  max-width: 1180px;   /* 🔥 BIG WIDTH */
+  margin: 0 auto;
+}
+
+.ach-slider-track {
+  flex: 1;
+  min-height: 760px;   /* 🔥 BIG HEIGHT */
+  position: relative;
+  overflow: hidden;
+}
+/* ============================
+   PREMIUM CARD DESIGN (MATCH ABOUT BOX STYLE)
+   ============================ */
+
+.ach-slide {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 28px; /* same as About cards */
+  overflow: hidden;
+
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04),
+              0 18px 50px rgba(0,0,0,0.06);
+
+  transition: all 0.4s ease;
+}
+
+[data-theme="dark"] .ach-slide {
+  box-shadow: 0 14px 40px rgba(0,0,0,0.25);
+}
+
+.ach-slide:hover {
+  transform: translateY(-10px);
+}
+
+/* ============================
+   IMAGE (PROFESSIONAL SHOWCASE STYLE)
+   ============================ */
+
+.ach-slide-image-wrap {
+  width: 100%;
+  height: 440px;   /* 🔥 BIG HERO IMAGE */
+  background: #0b0b0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ach-slide-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;  /* NO CUTTING */
+  padding: 18px;
+}
+
+/* ============================
+   CONTENT AREA (LIKE ABOUT TEXT BLOCK)
+   ============================ */
+
+.ach-slide-content {
+  padding: 30px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--card-bg);
+}
+
+/* top row */
+.ach-slide-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ============================
+   BADGE + DATE (FORMAL STYLE)
+   ============================ */
+
+.ach-cat-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  color: #fff !important;
+}
+
+.ach-date {
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ============================
+   TITLE (FORMAL + STRONG)
+   ============================ */
+
+.ach-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* ============================
+   DESCRIPTION (FULL TEXT - NO TRUNCATION)
+   ============================ */
+
+.ach-desc {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--text-light);
+
+  /* IMPORTANT FIX: full text show */
+  display: block;
+  overflow: visible;
+}
+
+/* ============================
+   THUMBNAILS (CLEAN)
+   ============================ */
+
+.ach-thumbs-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.ach-thumb {
+  width: 70px;
+  height: 52px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.ach-thumb:hover {
+  transform: scale(1.08);
+}
+
+.ach-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================
+   ARROWS (CLEAN + MODERN)
+   ============================ */
+
+.ach-arrow {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+
+  /* Premium gradient look */
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-hover)
+  );
+
+  color: #fff;
+  font-size: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  /* Floating effect */
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+
+  transition: all 0.35s ease;
+
+  position: relative;
+  z-index: 5;
+}
+.ach-arrow:hover {
+  transform: translateY(-6px) scale(1.08);
+
+  box-shadow:
+    0 18px 45px rgba(37, 99, 235, 0.35),
+    0 0 0 6px rgba(37, 99, 235, 0.12);
+}
+.ach-arrow::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+
+  background: rgba(37, 99, 235, 0.25);
+  opacity: 0;
+  transform: scale(0.8);
+
+  transition: all 0.4s ease;
+  z-index: -1;
+}
+
+.ach-arrow:hover::after {
+  opacity: 1;
+  transform: scale(1.4);
+}
+[data-theme="dark"] .ach-arrow {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .ach-arrow:hover {
+  box-shadow:
+    0 18px 45px rgba(59, 130, 246, 0.35),
+    0 0 0 6px rgba(59, 130, 246, 0.15);
+}
+
+/* ============================
+   DOTS
+   ============================ */
+
+.ach-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 34px;
+}
+
+.ach-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: var(--border);
+  transition: all 0.3s ease;
+}
+
+.ach-dot.is-active {
+  width: 26px;
+  border-radius: 10px;
+  background: var(--primary);
+}
+
+/* ============================
+   RESPONSIVE (IMPORTANT)
+   ============================ */
+
+@media (max-width: 1024px) {
+  .ach-slider {
+    max-width: 100%;
+  }
+
+  .ach-slider-track {
+    min-height: 680px;
+  }
+
+  .ach-slide-image-wrap {
+    height: 360px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ach-slider {
+    flex-direction: column;
+  }
+
+  .ach-slider-track {
+    min-height: 640px;
+  }
+
+  .ach-slide-content {
+    padding: 22px;
+  }
+
+  .ach-title {
+    font-size: 18px;
+  }
+
+  .ach-slide-image-wrap {
+    height: 300px;
+  }
+
+  .ach-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .ach-slider-track {
+    min-height: 600px;
+  }
+
+  .ach-slide-content {
+    padding: 18px;
+  }
+}

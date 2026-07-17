@@ -1,0 +1,475 @@
+/* ==========================================================
+   PREMIUM COLLEGE HERO
+   ========================================================== */
+:root {
+  --hero-primary: #f97316;
+  --hero-primary-dark: #ea580c;
+  --hero-white: #ffffff;
+  --hero-text: #f8fafc;
+  --hero-text-light: rgba(255, 255, 255, .85);
+  --hero-shadow: 0 25px 60px rgba(0, 0, 0, .18);
+  --hero-radius: 24px;
+}
+/* ========================================= */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+/* ========================================= */
+/* ==========================================
+   HERO OVERLAY
+========================================== */
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(10,18,35,.82) 0%,
+            rgba(10,18,35,.60) 35%,
+            rgba(10,18,35,.28) 65%,
+            rgba(10,18,35,.08) 85%,
+            transparent 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(0,0,0,.15) 0%,
+            transparent 35%,
+            transparent 70%,
+            rgba(0,0,0,.22) 100%
+        );
+}
+
+/* Elegant glow */
+
+.hero-overlay::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(
+            circle at 20% 40%,
+            rgba(86, 46, 17, 0.18),
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(255,255,255,.08),
+            transparent 40%
+        );
+    mix-blend-mode:screen;
+}
+
+/* ===========================
+   Light Theme
+=========================== */
+
+[data-theme="light"] .hero-overlay{
+    background:
+       none;
+}
+
+[data-theme="light"] .hero-overlay::before{
+    background:
+      none;
+}
+/* ===========================
+   Dark Theme
+=========================== */
+
+[data-theme="dark"] .hero-overlay{
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7,12,24,.90) 0%,
+            rgba(7,12,24,.72) 35%,
+            rgba(7,12,24,.40) 65%,
+            rgba(7,12,24,.12) 85%,
+            transparent 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(0,0,0,.15),
+            transparent 40%,
+            rgba(0,0,0,.35)
+        );
+}
+/* ========================================= */
+.hero-container {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1300px;
+  margin: auto;
+  padding: 0 40px;
+}
+/* ========================================= */
+.hero-content {
+  max-width: 680px;
+}
+/* ========================================= */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 100px;
+  background: rgba(249, 115, 22, .18);
+  border: 1px solid rgba(249, 115, 22, .45);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  backdrop-filter: blur(18px);
+  margin-bottom: 28px;
+}
+/* ========================================= */
+.hero-title {
+  color: #fff;
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 28px;
+  text-shadow:
+    0 12px 30px rgba(0, 0, 0, .25);
+}
+/* ========================================= */
+.hero-desc {
+  color: rgba(255, 255, 255, .90);
+  font-size: 19px;
+  line-height: 1.9;
+  max-width: 640px;
+  margin-bottom: 42px;
+}
+/* ========================================= */
+.hero-actions {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+/* ========================================= */
+.hero-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 34px;
+  border: none;
+  border-radius: 100px;
+  background:
+    linear-gradient(135deg,
+      #fb923c,
+      #ea580c);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .35s;
+  box-shadow:
+    0 20px 40px rgba(249, 115, 22, .30);
+}
+.hero-btn:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 28px 60px rgba(249, 115, 22, .40);
+}
+/* ========================================= */
+.hero-btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 34px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  background: rgba(255, 255, 255, .08);
+  backdrop-filter: blur(16px);
+  color: white;
+  cursor: pointer;
+  transition: .35s;
+}
+.hero-btn-outline:hover {
+  background: white;
+  color: #111827;
+}
+@keyframes scroll {
+  0% {
+    top: 8px;
+    opacity: 1;
+  }
+  100% {
+    top: 22px;
+    opacity: 0;
+  }
+}
+/* ==========================================================
+   FLOATING STATS CARD
+   ========================================================== */
+.hero-stats {
+  position: absolute;
+  left: 50%;
+  bottom: -85px;
+  transform: translateX(-50%);
+  width: min(1240px, 92%);
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(30px);
+  border-radius: 24px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  box-shadow:
+    0 30px 80px rgba(15, 23, 42, .12);
+  border: 1px solid rgba(255, 255, 255, .6);
+  z-index: 50;
+}
+[data-theme="dark"] .hero-stats {
+  background: rgba(17, 24, 39, .92);
+  border: 1px solid rgba(255, 255, 255, .06);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, .45);
+}
+/* ======================================== */
+.hero-stat {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 34px;
+  transition: .35s;
+  position: relative;
+}
+.hero-stat:hover {
+  background: rgba(249, 115, 22, .05);
+}
+[data-theme="dark"] .hero-stat:hover {
+  background: rgba(249, 115, 22, .08);
+}
+.hero-stat:not(:last-child) {
+  border-right: 1px solid rgba(226, 232, 240, .8);
+}
+[data-theme="dark"] .hero-stat:not(:last-child) {
+  border-color: rgba(255, 255, 255, .08);
+}
+/* ======================================== */
+.hero-stat-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg,
+      #fb923c,
+      #ea580c);
+  color: white;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow:
+    0 15px 35px rgba(249, 115, 22, .28);
+}
+.hero-stat:hover .hero-stat-icon {
+  transform: translateY(-4px) rotate(-5deg);
+}
+/* ======================================== */
+.hero-stat-info {
+  display: flex;
+  flex-direction: column;
+}
+.hero-stat-number {
+  font-size: 32px;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1;
+}
+[data-theme="dark"] .hero-stat-number {
+  color: white;
+}
+.hero-stat-title {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #374151;
+}
+[data-theme="dark"] .hero-stat-title {
+  color: #f3f4f6;
+}
+.hero-stat-sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #6b7280;
+}
+[data-theme="dark"] .hero-stat-sub {
+  color: #9ca3af;
+}
+/* ========================================
+   Decorative Line
+======================================== */
+.hero-stat::after {
+  content: "";
+  position: absolute;
+  left: 34px;
+  bottom: 20px;
+  width: 0;
+  height: 3px;
+  border-radius: 50px;
+  background: #f97316;
+  transition: .35s;
+}
+.hero-stat:hover::after {
+  width: 80px;
+}
+/* ========================================
+   Fade Animation
+======================================== */
+@keyframes heroFade {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-title,
+.hero-desc,
+.hero-actions,
+.hero-badge {
+  animation: heroFade .8s ease both;
+}
+.hero-desc {
+  animation-delay: .15s;
+}
+.hero-actions {
+  animation-delay: .25s;
+}
+/* ========================================
+   Responsive
+======================================== */
+@media(max-width:1200px) {
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-title {
+    font-size: 4rem;
+  }
+}
+/* ======================================== */
+@media(max-width:992px) {
+  .hero-section {
+    height: auto;
+    min-height: 700px;
+    padding: 120px 0 170px;
+  }
+  .hero-container {
+    padding: 0 24px;
+  }
+  .hero-content {
+    max-width: 100%;
+    text-align: center;
+    margin: auto;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+  .hero-desc {
+    margin-inline: auto;
+  }
+  .hero-stats {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    margin: 60px auto 0;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+  .hero-scroll {
+    display: none;
+  }
+}
+/* ======================================== */
+@media(max-width:768px) {
+  .hero-title {
+    font-size: 2.8rem;
+    line-height: 1.1;
+  }
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .hero-actions {
+    flex-direction: column;
+  }
+  .hero-btn,
+  .hero-btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-stats {
+    grid-template-columns: 1fr;
+    border-radius: 20px;
+  }
+  .hero-stat {
+    padding: 24px;
+  }
+  .hero-stat:not(:last-child) {
+    border-right: none;
+    border-bottom: 1px solid rgba(226, 232, 240, .7);
+  }
+  [data-theme="dark"] .hero-stat:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+  }
+}
+/* ======================================== */
+@media(max-width:576px) {
+  .hero-section {
+    min-height: 640px;
+  }
+  .hero-container {
+    padding: 0 18px;
+  }
+  .hero-title {
+    font-size: 2.3rem;
+  }
+  .hero-badge {
+    font-size: 13px;
+    padding: 8px 16px;
+  }
+  .hero-btn,
+  .hero-btn-outline {
+    padding: 16px 22px;
+  }
+  .hero-stat-number {
+    font-size: 28px;
+  }
+  .hero-stat-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 22px;
+  }
+}
+/* ========================================
+   Smooth transitions
+======================================== */
+.hero-section *,
+.hero-section *::before,
+.hero-section *::after {
+  transition:
+    background .3s ease,
+    color .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease,
+    transform .3s ease;
+}

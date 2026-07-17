@@ -1,0 +1,163 @@
+/* ===================================================
+   VISION & MISSION
+=================================================== */
+.vm-section{
+    position:relative;
+    padding:30px 0;
+    background:var(--bg);
+}
+.vm-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:32px;
+}
+/* ================= CARD ================= */
+.vm-card{
+    position:relative;
+    overflow:hidden;
+    padding:42px;
+    border-radius:26px;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    transition:all .4s ease;
+    box-shadow:
+        0 12px 35px rgba(15,23,42,.06);
+}
+[data-theme="dark"] .vm-card{
+    box-shadow:
+        0 16px 40px rgba(0,0,0,.35);
+}
+/* Decorative Gradient */
+.vm-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(
+        135deg,
+        rgba(249,115,22,.05),
+        transparent 55%
+    );
+    opacity:0;
+    transition:.4s;
+}
+.vm-card:hover::before{
+    opacity:1;
+}
+.vm-card:hover{
+    transform:translateY(-8px);
+    border-color:#f97316;
+    box-shadow:
+        0 22px 55px rgba(249,115,22,.12);
+}
+[data-theme="dark"] .vm-card:hover{
+    box-shadow:
+        0 22px 60px rgba(0,0,0,.45);
+}
+/* ================= ICON ================= */
+.vm-icon{
+    width:70px;
+    height:70px;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:28px;
+    font-size:30px;
+    color:#fff;
+    background:
+    linear-gradient(
+        135deg,
+        #fb923c,
+        #ea580c
+    );
+    box-shadow:
+        0 16px 35px rgba(249,115,22,.25);
+    transition:.35s;
+}
+.mission-icon{
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+    box-shadow:
+        0 16px 35px rgba(37,99,235,.25);
+}
+.vm-card:hover .vm-icon{
+    transform:rotate(-8deg) scale(1.08);
+}
+/* ================= TITLE ================= */
+.vm-card-title{
+    font-size:28px;
+    font-weight:800;
+    color:var(--text);
+    margin-bottom:18px;
+    letter-spacing:-.4px;
+}
+/* ================= TEXT ================= */
+.vm-card-text{
+    font-size:16px;
+    line-height:1.9;
+    color:var(--text-light);
+}
+/* ================= LEFT BORDER ================= */
+.vision-card{
+    border-left:5px solid #f97316;
+}
+.mission-card{
+    border-left:5px solid #2563eb;
+}
+/* ================= TOP DECORATION ================= */
+.vm-card::after{
+    content:"";
+    position:absolute;
+    right:-40px;
+    top:-40px;
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    background:
+    radial-gradient(
+        circle,
+        rgba(249,115,22,.08),
+        transparent 70%
+    );
+}
+.mission-card::after{
+    background:
+    radial-gradient(
+        circle,
+        rgba(37,99,235,.08),
+        transparent 70%
+    );
+}
+/* ================= RESPONSIVE ================= */
+@media(max-width:992px){
+.vm-grid{
+grid-template-columns:1fr;
+}
+}
+@media(max-width:768px){
+.vm-section{
+padding:70px 0;
+}
+.vm-card{
+padding:30px;
+border-radius:20px;
+}
+.vm-icon{
+width:60px;
+height:60px;
+font-size:26px;
+margin-bottom:20px;
+}
+.vm-card-title{
+font-size:24px;
+}
+.vm-card-text{
+font-size:15px;
+line-height:1.8;
+}
+}

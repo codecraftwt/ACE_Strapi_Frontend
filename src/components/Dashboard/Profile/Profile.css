@@ -1,0 +1,125 @@
+.fd-profile-page {
+  max-width: 720px;
+}
+
+.fd-profile-page h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--fd-text);
+  margin: 0 0 24px;
+  letter-spacing: -0.01em;
+}
+
+.fd-profile-card-full {
+  background: var(--fd-card-bg);
+  border: 1px solid var(--fd-card-border);
+  border-radius: 8px;
+  box-shadow: var(--fd-card-shadow);
+  overflow: hidden;
+}
+
+.fd-profile-card-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  border-bottom: 1px solid var(--fd-divider);
+}
+
+.fd-profile-card-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  background: var(--fd-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.fd-profile-card-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fd-profile-card-header-info h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fd-text);
+  margin: 0;
+}
+
+.fd-profile-card-header-info .badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--fd-primary-soft);
+  color: var(--fd-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fd-profile-card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.fd-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--fd-divider);
+}
+
+.fd-profile-row:last-child {
+  border-bottom: none;
+}
+
+.fd-profile-row svg {
+  width: 16px;
+  height: 16px;
+  color: var(--fd-primary);
+  flex-shrink: 0;
+}
+
+.fd-profile-row-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fd-text-secondary);
+  min-width: 120px;
+  flex-shrink: 0;
+}
+
+.fd-profile-row-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fd-text);
+  word-break: break-word;
+}
+
+@media (max-width: 768px) {
+  .fd-profile-card-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .fd-profile-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px 0;
+  }
+
+  .fd-profile-row-label {
+    min-width: auto;
+  }
+}

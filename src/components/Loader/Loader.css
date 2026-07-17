@@ -1,0 +1,611 @@
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skel {
+  background: var(--border);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.25) 50%,
+    transparent 100%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+[data-theme="dark"] .skel::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.08) 50%,
+    transparent 100%
+  );
+  background-size: 800px 100%;
+}
+
+/* section container used by all skeletons */
+.skel-section {
+  padding: var(--section-padding, 100px) 0;
+}
+
+.skel-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ==========================
+   Hero Skeleton
+   ========================== */
+.skel-hero {
+  height: 70vh;
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  background: var(--bg-alt);
+}
+
+.skel-hero .skel-container {
+  width: 100%;
+}
+
+.skel-hero-body {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skel-hero-title {
+  height: 72px;
+  width: 90%;
+}
+
+.skel-hero-subtitle {
+  height: 24px;
+  width: 70%;
+}
+
+.skel-hero-subtitle--short {
+  height: 24px;
+  width: 50%;
+}
+
+.skel-hero-btn {
+  height: 56px;
+  width: 200px;
+  border-radius: 100px;
+  margin-top: 12px;
+}
+
+/* ==========================
+   Stats Skeleton
+   ========================== */
+.skel-stats {
+  margin-top: -70px;
+  padding: 0 0 80px;
+  position: relative;
+  z-index: 20;
+}
+
+.skel-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.skel-stat-item {
+  padding: 38px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.skel-stat-item:not(:last-child) {
+  border-right: 1px solid var(--border);
+}
+
+.skel-stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+}
+
+.skel-stat-num {
+  width: 80px;
+  height: 38px;
+}
+
+.skel-stat-label {
+  width: 100px;
+  height: 18px;
+}
+
+.skel-stat-sub {
+  width: 140px;
+  height: 14px;
+}
+
+/* ==========================
+   Departments Skeleton
+   ========================== */
+.skel-dept {
+  background: var(--bg-alt);
+}
+
+.skel-dept-list {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.skel-dept-card {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  padding: 48px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.skel-dept-photo {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+.skel-dept-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skel-dept-name {
+  width: 260px;
+  height: 32px;
+}
+
+.skel-dept-divider {
+  width: 48px;
+  height: 4px;
+}
+
+.skel-dept-text {
+  height: 16px;
+  width: 100%;
+}
+
+.skel-dept-text--short {
+  width: 65%;
+}
+
+.skel-dept-location {
+  width: 180px;
+  height: 36px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+/* ==========================
+   Gallery Skeleton
+   ========================== */
+.skel-gallery-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.skel-gallery-main {
+  width: 100%;
+  height: 480px;
+  border-radius: 20px;
+}
+
+.skel-gallery-thumbs {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.skel-gallery-thumb {
+  width: 72px;
+  height: 56px;
+  border-radius: 10px;
+}
+
+/* ==========================
+   Vision Mission Skeleton
+   ========================== */
+.skel-vm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.skel-vm-card {
+  padding: 48px 36px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+  text-align: center;
+}
+
+.skel-vm-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+}
+
+.skel-vm-title {
+  width: 160px;
+  height: 28px;
+}
+
+.skel-vm-text {
+  height: 14px;
+  width: 100%;
+}
+
+.skel-vm-text--medium {
+  width: 85%;
+}
+
+/* ==========================
+   About Skeleton
+   ========================== */
+.skel-about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.skel-about-image {
+  width: 100%;
+  height: 380px;
+  border-radius: 20px;
+}
+
+.skel-about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.skel-about-tag {
+  width: 120px;
+  height: 28px;
+  border-radius: 100px;
+}
+
+.skel-about-text {
+  height: 16px;
+  width: 100%;
+}
+
+.skel-about-text--short {
+  width: 75%;
+}
+
+.skel-about-btn {
+  width: 170px;
+  height: 50px;
+  border-radius: 100px;
+  margin-top: 8px;
+}
+
+/* ==========================
+   Courses Skeleton
+   ========================== */
+.skel-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.skel-course-card {
+  padding: 32px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.skel-course-header {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.skel-course-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.skel-course-name {
+  height: 24px;
+  width: 70%;
+}
+
+.skel-course-stats {
+  display: flex;
+  gap: 24px;
+}
+
+.skel-course-stat {
+  height: 40px;
+  width: 120px;
+}
+
+.skel-course-badge {
+  height: 32px;
+  width: 160px;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+/* ==========================
+   Notices Skeleton
+   ========================== */
+.skel-notices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skel-notice-card {
+  display: flex;
+  gap: 24px;
+  padding: 28px 32px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.skel-notice-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.skel-notice-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skel-notice-top {
+  display: flex;
+  gap: 14px;
+}
+
+.skel-notice-badge {
+  width: 80px;
+  height: 24px;
+  border-radius: 100px;
+}
+
+.skel-notice-date {
+  width: 120px;
+  height: 16px;
+}
+
+.skel-notice-title {
+  width: 70%;
+  height: 24px;
+}
+
+.skel-notice-desc {
+  width: 100%;
+  height: 14px;
+}
+
+.skel-notice-desc--short {
+  width: 55%;
+}
+
+/* ==========================
+   Achievements Skeleton
+   ========================== */
+.skel-ach-slider {
+  display: flex;
+  justify-content: center;
+}
+
+.skel-ach-main {
+  width: 100%;
+  max-width: 960px;
+  height: 420px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* ==========================
+   Placements Skeleton
+   ========================== */
+.skel-pl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.skel-pl-card {
+  padding: 28px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skel-pl-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.skel-pl-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.skel-pl-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skel-pl-name {
+  width: 60%;
+  height: 20px;
+}
+
+.skel-pl-year {
+  width: 30%;
+  height: 14px;
+}
+
+.skel-pl-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.skel-pl-student {
+  width: 120px;
+  height: 18px;
+}
+
+.skel-pl-package {
+  width: 80px;
+  height: 24px;
+}
+
+/* ==========================
+   Testimonials Skeleton
+   ========================== */
+.skel-testi-carousel {
+  display: flex;
+  justify-content: center;
+}
+
+.skel-testi-card {
+  width: 100%;
+  max-width: 600px;
+  padding: 40px 36px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.skel-testi-quote {
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+}
+
+.skel-testi-line {
+  width: 100%;
+  height: 14px;
+}
+
+.skel-testi-line--short {
+  width: 70%;
+}
+
+.skel-testi-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.skel-testi-photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.skel-testi-author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.skel-testi-author-name {
+  width: 120px;
+  height: 18px;
+}
+
+.skel-testi-author-dept {
+  width: 90px;
+  height: 14px;
+}
+
+/* ==========================
+   Responsive
+   ========================== */
+@media (max-width: 992px) {
+  .skel-hero { min-height: 600px; }
+  .skel-stats-grid { grid-template-columns: repeat(3, 1fr); }
+  .skel-dept-card { grid-template-columns: 1fr; }
+  .skel-dept-photo { width: 180px; height: 180px; }
+  .skel-vm-grid { grid-template-columns: 1fr; }
+  .skel-about-grid { grid-template-columns: 1fr; }
+  .skel-courses-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .skel-container { padding: 0 18px; }
+  .skel-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .skel-stat-item { padding: 28px 18px; }
+  .skel-gallery-main { height: 320px; }
+  .skel-courses-grid { grid-template-columns: 1fr; }
+  .skel-hero-title { height: 56px; }
+}
+
+@media (max-width: 520px) {
+  .skel-stats-grid { grid-template-columns: 1fr; }
+  .skel-stat-item { border-right: none !important; }
+}
