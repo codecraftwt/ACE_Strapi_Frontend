@@ -192,6 +192,33 @@ const s = StyleSheet.create({
     color: PRIMARY,
   },
 
+  /* Photo */
+  photoSection: {
+    flexDirection: "row",
+  },
+  photoBox: {
+    width: 75,
+    height: 90,
+    borderWidth: 1,
+    borderColor: BORDER,
+    borderStyle: "solid",
+    marginLeft: "auto",
+    marginTop: 2,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  photoImg: {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+  },
+  photoPlaceholder: {
+    fontSize: 8,
+    color: SECONDARY,
+    textAlign: "center",
+  },
+
   /* Footer - pinned to bottom */
   footer: {
     position: "absolute",
@@ -238,7 +265,7 @@ function Row({ label, value, last }) {
   );
 }
 
-function ReceiptDocument({ applicationId, name, email, phone, dob, gender, address, department, course, logo, collegeAddress }) {
+function ReceiptDocument({ applicationId, name, email, phone, dob, gender, address, department, course, photo, logo, collegeAddress }) {
   const now = new Date();
   const dateStr = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`;
   const admissionYear = dob ? String(new Date(dob).getFullYear() + 18).slice(0, 4) : String(now.getFullYear());
@@ -296,12 +323,23 @@ function ReceiptDocument({ applicationId, name, email, phone, dob, gender, addre
               <Text style={s.sectionTitle}>PERSONAL INFORMATION</Text>
             </View>
             <View style={s.sectionBody}>
-              <Row label="Full Name" value={name} />
-              <Row label="Email" value={email} />
-              <Row label="Phone" value={phone} />
-              <Row label="DOB" value={formatDate(dob)} />
-              <Row label="Gender" value={gender} />
-              <Row label="Address" value={address} last />
+              <View style={s.photoSection}>
+                <View style={{ flex: 1 }}>
+                  <Row label="Full Name" value={name} />
+                  <Row label="Email" value={email} />
+                  <Row label="Phone" value={phone} />
+                  <Row label="DOB" value={formatDate(dob)} />
+                  <Row label="Gender" value={gender} />
+                  <Row label="Address" value={address} last />
+                </View>
+                <View style={s.photoBox}>
+                  {photo ? (
+                    <Image src={photo} style={s.photoImg} />
+                  ) : (
+                    <Text style={s.photoPlaceholder}>Photo</Text>
+                  )}
+                </View>
+              </View>
             </View>
           </View>
 
@@ -330,32 +368,24 @@ function ReceiptDocument({ applicationId, name, email, phone, dob, gender, addre
   );
 }
 
-export default function AdmissionReceipt({ applicationId, name, email, phone, dob, gender, address, department, course, logo, collegeAddress, className = "" }) {
+export default function AdmissionReceipt({ applicationId, name, email, phone, dob, gender, address, department, course, photo, logo, collegeAddress, className = "" }) {
   const [logoBase64, setLogoBase64] = useState("");
+  const [photoBase64, setPhotoBase64] = useState("");
   const [showPreview, setShowPreview] = useState(false);
 
-  useEffect(() => {
-    if (!logo) return;
-    if (logo.startsWith("data:")) {
-      setLogoBase64(logo);
-      return;
-    }
-    fetch(logo)
-      .then((r) => {
-        if (!r.ok) throw new Error("fetch failed");
-        return r.blob();
-      })
-      .then((blob) => {
-        const reader = new FileReader();
-        reader.onloadend = () => setLogoBase64(reader.result);
-        reader.readAsDataURL(blob);
-      })
-      .catch(() => {
-        setLogoBase64(logo);
-      });
-  }, [logo]);
+  const toBase64 = (url, setter) => {
+    if (!url) return;
+    if (url.startsWith("data:")) { setter(url); return; }
+    fetch(url)
+      .then((r) => { if (!r.ok) throw new Error("fetch failed"); return r.blob(); })
+      .then((blob) => { const reader = new FileReader(); reader.onloadend = () => setter(reader.result); reader.readAsDataURL(blob); })
+      .catch(() => setter(url));
+  };
 
-  const docProps = { applicationId, name, email, phone, dob, gender, address, department, course, logo: logoBase64, collegeAddress };
+  useEffect(() => { toBase64(logo, setLogoBase64); }, [logo]);
+  useEffect(() => { toBase64(photo, setPhotoBase64); }, [photo]);
+
+  const docProps = { applicationId, name, email, phone, dob, gender, address, department, course, photo: photoBase64, logo: logoBase64, collegeAddress };
 
   return (
     <>

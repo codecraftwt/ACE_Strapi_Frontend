@@ -1,0 +1,46 @@
+import {
+  HiOutlineSquares2X2,
+  HiOutlineUserGroup,
+  HiOutlineMegaphone,
+  HiOutlineCalendarDays,
+  HiOutlineAcademicCap,
+  HiOutlineBookOpen,
+  HiOutlineClipboardDocumentCheck,
+  HiOutlineDocumentText,
+  HiOutlineBuildingLibrary,
+  HiOutlineClipboardDocument,
+  HiOutlineCheckBadge,
+  HiOutlineCreditCard,
+} from "react-icons/hi2";
+
+export const facultyTabs = [
+  { key: "dashboard", label: "Dashboard", icon: HiOutlineSquares2X2, path: "/dashboard" },
+  { key: "students", label: "Enquiries", icon: HiOutlineUserGroup, path: "/dashboard/students" },
+  { key: "admissions", label: "Student Management", icon: HiOutlineAcademicCap, path: "/dashboard/admissions" },
+  { key: "notices", label: "Notices", icon: HiOutlineMegaphone, path: "/dashboard/notices" },
+  { key: "leaves", label: "Leaves", icon: HiOutlineCalendarDays, path: "/dashboard/leaves" },
+  { key: "syllabus", label: "Syllabus", icon: HiOutlineBookOpen, path: "/dashboard/syllabus" },
+  { key: "timetable", label: "Time Table", icon: HiOutlineCalendarDays, path: "/dashboard/timetable" },
+  { key: "attendance", label: "Attendance", icon: HiOutlineClipboardDocumentCheck, path: "/dashboard/attendance" },
+  { key: "exams", label: "Exams", icon: HiOutlineDocumentText, path: "/dashboard/exams" },
+  { key: "fee-structure", label: "Fee Structure", icon: HiOutlineCreditCard, path: "/dashboard/fee-structure" },
+  { key: "results", label: "Results", icon: HiOutlineDocumentText, path: "/dashboard/results" },
+];
+
+export const hodTabs = [
+  { key: "dashboard", label: "Dashboard", icon: HiOutlineSquares2X2 },
+  { key: "students", label: "Enquiries", icon: HiOutlineUserGroup },
+  { key: "admissions", label: "Student Management", icon: HiOutlineAcademicCap },
+  { key: "notices", label: "Notices", icon: HiOutlineMegaphone },
+  { key: "department", label: "Department", icon: HiOutlineBuildingLibrary },
+  { key: "leaves", label: "Leaves", icon: HiOutlineCalendarDays },
+  { key: "syllabus", label: "Syllabus", icon: HiOutlineBookOpen },
+  { key: "timetable", label: "Time Table", icon: HiOutlineCalendarDays },
+  { key: "faculty", label: "Faculty", icon: HiOutlineUserGroup },
+  { key: "attendance", label: "Attendance", icon: HiOutlineClipboardDocumentCheck },
+  { key: "exams", label: "Exams", icon: HiOutlineDocumentText },
+  { key: "schedule-exam", label: "HallTicket Scheduler", icon: HiOutlineClipboardDocument },
+  { key: "results", label: "Results", icon: HiOutlineDocumentText },
+  { key: "fee-structure", label: "Fee Structure", icon: HiOutlineCreditCard },
+  { key: "release-results", label: "Release Results", icon: HiOutlineCheckBadge },
+];

@@ -8,6 +8,7 @@ import {
   HiOutlineCheckCircle,
   HiOutlineXCircle,
   HiOutlineArrowPath,
+  HiOutlineExclamationTriangle,
 } from "react-icons/hi2";
 
 const STATUS_CONFIG = {
@@ -33,6 +34,8 @@ export default function StudentWelcome({ student, onTabClick }) {
     { icon: HiOutlineDocumentDuplicate, label: "Results", key: "results" },
   ];
 
+  const needsCategory = !student.studnetCategory;
+
   return (
     <>
       <div className="sp-welcome">
@@ -41,6 +44,20 @@ export default function StudentWelcome({ student, onTabClick }) {
           <p>Student Portal &mdash; {student.applicationID}</p>
         </div>
       </div>
+
+      {needsCategory && (
+        <div className="sp-status-banner" style={{ background: "#fef3c7", borderColor: "#fde68a", marginBottom: 18, cursor: "pointer" }} onClick={() => onTabClick("info")}>
+          <HiOutlineExclamationTriangle style={{ color: "#d97706", width: 28, height: 28 }} />
+          <div className="sp-status-info">
+            <div className="sp-status-label" style={{ color: "#d97706" }}>
+              Student Category Not Set
+            </div>
+            <div className="sp-status-desc">
+              Click here to set your category in My Info.
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="sp-status-banner" style={{ background: statusCfg.bg, borderColor: statusCfg.border }}>
         <StatusIcon style={{ color: statusCfg.color, width: 28, height: 28 }} />

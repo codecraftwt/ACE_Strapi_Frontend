@@ -60,7 +60,8 @@
 .fd-sidebar-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 8px;
   padding: 20px 18px 16px;
 }
 
@@ -92,6 +93,7 @@
 
 .fd-sidebar-brand-info {
   min-width: 0;
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 1px;
@@ -622,4 +624,117 @@
   .fd-mobile-bottom-nav {
     display: none;
   }
+}
+
+/* ==========================================================
+   NOTIFICATION BELL (brand area)
+   ========================================================== */
+
+.fd-bell-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--fd-sidebar-border, #e5e7eb);
+  background: var(--fd-card-bg, #f8fafc);
+  color: var(--fd-text-secondary, #64748b);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.fd-bell-btn:hover {
+  background: var(--fd-bg-hover, #f1f5f9);
+  color: var(--fd-primary, #2563eb);
+  border-color: var(--fd-primary, #2563eb);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+}
+
+.fd-bell-btn.is-active {
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+  border-color: #2563eb;
+}
+
+[data-theme="dark"] .fd-bell-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .fd-bell-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #60a5fa;
+  border-color: #3b82f6;
+}
+
+[data-theme="dark"] .fd-bell-btn.is-active {
+  background: rgba(59, 130, 246, 0.12);
+  color: #60a5fa;
+  border-color: #3b82f6;
+}
+
+.fd-bell-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  border: 2px solid var(--fd-sidebar-bg, #ffffff);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
+}
+
+[data-theme="dark"] .fd-bell-badge {
+  border-color: #1e293b;
+}
+
+/* BLINK ANIMATION */
+@keyframes fd-bell-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+}
+
+.fd-bell-blink {
+  animation: fd-bell-pulse 2s ease-in-out infinite;
+}
+
+.fd-bell-blink:hover {
+  animation: none;
+}
+
+/* MOBILE BELL BADGE */
+.fd-mobile-bell-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 7px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  border: 1.5px solid var(--fd-sidebar-bg, #ffffff);
+}
+
+[data-theme="dark"] .fd-mobile-bell-badge {
+  border-color: #0f172a;
 }

@@ -1,13 +1,28 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import {
   HiOutlineArrowRightOnRectangle,
   HiOutlineHome,
   HiOutlineXMark,
   HiOutlineSun,
   HiOutlineMoon,
+  HiOutlineBell,
 } from "react-icons/hi2";
 import { useTheme } from "../../../context/ThemeContext";
 import "./Sidebar.css";
+
+function getActiveKeyFromPath(pathname, tabs) {
+  if (!pathname) return null;
+  let best = null;
+  for (const tab of tabs) {
+    if (tab.path && pathname === tab.path) return tab.key;
+    if (tab.path && pathname.startsWith(tab.path + "/")) {
+      if (!best || tab.path.length > best.length) {
+        best = tab.key;
+      }
+    }
+  }
+  return best;
+}
 
 export default function Sidebar({
   tabs,
@@ -21,9 +36,16 @@ export default function Sidebar({
   onCloseMobile,
   collegeName,
   collegeLogoUrl,
+  studentExams,
 }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const { theme, toggleTheme } = useTheme();
+  const examCount = studentExams?.length || 0;
+
+  const derivedActive = getActiveKeyFromPath(location.pathname, tabs);
+  const currentActive = derivedActive || activeTab;
+
   return (
     <>
       <div
@@ -55,6 +77,19 @@ export default function Sidebar({
                 <span className="fd-sidebar-brand-name">{collegeName || "College"}</span>
                 <span className="fd-sidebar-brand-sub">Administration Portal</span>
               </div>
+              {studentExams !== undefined && (
+                <button
+                  type="button"
+                  className={`fd-bell-btn ${examCount > 0 ? "fd-bell-blink" : ""} ${currentActive === "notifications" ? "is-active" : ""}`}
+                  onClick={() => onTabClick("notifications")}
+                  aria-label="Notifications"
+                >
+                  <HiOutlineBell size={20} />
+                  {examCount > 0 && (
+                    <span className="fd-bell-badge">{examCount}</span>
+                  )}
+                </button>
+              )}
             </div>
 
             <div className="fd-sidebar-divider" />
@@ -73,7 +108,7 @@ export default function Sidebar({
 
               {tabs.map((tab) => {
                 const Icon = tab.icon;
-                const isActive = activeTab === tab.key;
+                const isActive = currentActive === tab.key;
 
                 return (
                   <button
@@ -81,7 +116,7 @@ export default function Sidebar({
                     key={tab.key}
                     className={`fd-sidebar-link ${isActive ? "is-active" : ""}`}
                     onClick={() => {
-                      onTabClick(tab.key);
+                      onTabClick(tab.key, tab.path);
                       onCloseMobile?.();
                     }}
                   >
@@ -146,7 +181,7 @@ export default function Sidebar({
 
       <nav
         className="fd-mobile-bottom-nav"
-        style={{ gridTemplateColumns: `repeat(${tabs.length + 2}, 1fr)` }}
+        style={{ gridTemplateColumns: `repeat(${tabs.length + 3}, 1fr)` }}
       >
         <button
           type="button"
@@ -157,16 +192,29 @@ export default function Sidebar({
           <span>Home</span>
         </button>
 
+        {studentExams !== undefined && (
+          <button
+            type="button"
+            className={`fd-mobile-nav-item ${currentActive === "notifications" ? "is-active" : ""}`}
+            onClick={() => onTabClick("notifications")}
+            style={{ position: "relative" }}
+          >
+            <HiOutlineBell />
+            {examCount > 0 && <span className="fd-mobile-bell-badge">{examCount}</span>}
+            <span>Alerts</span>
+          </button>
+        )}
+
         {tabs.map((tab) => {
           const Icon = tab.icon;
-          const isActive = activeTab === tab.key;
+          const isActive = currentActive === tab.key;
 
           return (
             <button
               type="button"
               key={tab.key}
               className={`fd-mobile-nav-item ${isActive ? "is-active" : ""}`}
-              onClick={() => onTabClick(tab.key)}
+              onClick={() => onTabClick(tab.key, tab.path)}
             >
               <Icon />
               <span>{tab.label}</span>

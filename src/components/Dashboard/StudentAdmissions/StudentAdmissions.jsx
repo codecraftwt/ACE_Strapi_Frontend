@@ -15,17 +15,20 @@ import {
   HiOutlineCheckCircle,
   HiOutlineXCircle,
   HiOutlineArrowPath,
+  HiOutlineCurrencyRupee,
   HiOutlineDocumentText,
 } from "react-icons/hi2";
 import config from "../../../config";
 import usePermissions from "../../../hooks/usePermissions";
 import AdmissionReceipt from "../../AdmissionReceipt/AdmissionReceipt";
+import FeeReceiptPDF from "../../FeeReceipt/FeeReceiptPDF";
 import "./StudentAdmissions.css";
 
 const ADMISSION_STATUSES = ["Pending", "Approved", "Rejected", "Waitlisted"];
 const PAYMENT_STATUSES = ["Pending", "Paid", "Failed", "Refunded"];
 const GENDERS = ["Male", "Female", "Other"];
 const SEMESTER_OPTIONS = ["Semester 1", "Semester 2", "Semester 3", "Semester 4", "Semester 5", "Semester 6", "Semester 7", "Semester 8"];
+const STUDENT_CATEGORIES = ["Open", "OBC", "SC", "ST", "VJNT", "NT", "SBC", "EWS", "TFWS", "Other"];
 
 const todayStr = () => {
   const d = new Date();
@@ -48,6 +51,23 @@ export default function StudentAdmissions({ faculty }) {
   const [editItem, setEditItem] = useState(null);
   const [viewItem, setViewItem] = useState(null);
   const [saving, setSaving] = useState(false);
+
+  const [payItem, setPayItem] = useState(null);
+  const [showPayModal, setShowPayModal] = useState(false);
+  const [paySaving, setPaySaving] = useState(false);
+  const [payLoading, setPayLoading] = useState(false);
+  const [payForm, setPayForm] = useState({
+    paymentAmount: "",
+    Paymethod: "Cash",
+    paymentDate: todayStr(),
+    baseFee: 0,
+    reimbursementAmount: 0,
+    examFee: 0,
+    developmentFee: 0,
+    labBreakageFee: 0,
+    libraryFee: 0,
+    gymkhanaFee: 0,
+  });
 
   const [departments, setDepartments] = useState([]);
   const [courses, setCourses] = useState([]);
@@ -72,6 +92,7 @@ export default function StudentAdmissions({ faculty }) {
     Semester: "",
     admissionStatus: "Pending",
     paymentStatus: "Pending",
+    studnetCategory: "",
   });
 
   const { canCreate, canUpdate, canDelete } = usePermissions();
@@ -231,6 +252,7 @@ export default function StudentAdmissions({ faculty }) {
       Semester: item.Semester || "",
       admissionStatus: item.admissionStatus || "Pending",
       paymentStatus: item.paymentStatus || "Pending",
+      studnetCategory: item.studnetCategory || "",
     });
     setShowModal(true);
   };
@@ -315,6 +337,10 @@ export default function StudentAdmissions({ faculty }) {
       toast.error("Payment status is required.");
       return;
     }
+    if (!form.studnetCategory) {
+      toast.error("Category is required.");
+      return;
+    }
 
     const token = localStorage.getItem("jwt");
     if (!token) {
@@ -348,6 +374,7 @@ export default function StudentAdmissions({ faculty }) {
           Semester: form.Semester || null,
           admissionStatus: form.admissionStatus,
           paymentStatus: form.paymentStatus,
+          studnetCategory: form.studnetCategory,
           department: { connect: [form.department] },
           course: { connect: [form.course] },
         },
@@ -361,21 +388,67 @@ export default function StudentAdmissions({ faculty }) {
         payload.data.studentPhoto = photoId;
       }
 
+      let admissionDocId;
       if (editItem) {
-        const docId = editItem.documentId || editItem.id;
+        admissionDocId = editItem.documentId || editItem.id;
         await axios.put(
-          `${config.BASE_URL}/api/students-admissions/${docId}`,
+          `${config.BASE_URL}/api/students-admissions/${admissionDocId}`,
           { data: payload.data },
           { headers: { Authorization: `Bearer ${token}` } }
         );
         toast.success("Admission updated successfully.");
       } else {
-        await axios.post(
+        const createRes = await axios.post(
           `${config.BASE_URL}/api/students-admissions`,
           payload,
           { headers: { Authorization: `Bearer ${token}` } }
         );
+        admissionDocId = createRes?.data?.data?.documentId || createRes?.data?.data?.id;
         toast.success("Admission created successfully.");
+      }
+
+      if (admissionDocId && form.course && form.studnetCategory) {
+        try {
+          const feeRes = await axios.get(
+            `${config.BASE_URL}/api/fee-structures?filters[course][documentId][$eq]=${form.course}&filters[studnetCategory][$eq]=${form.studnetCategory}&populate=*&pagination[pageSize]=1`,
+            { headers: { Authorization: `Bearer ${token}` } }
+          );
+          const feeData = feeRes?.data?.data?.[0];
+          const courseRes = await axios.get(
+            `${config.BASE_URL}/api/courses/${form.course}`,
+            { headers: { Authorization: `Bearer ${token}` } }
+          );
+          const courseData = courseRes?.data?.data;
+          if (feeData && courseData) {
+            const baseFee = Number(courseData.baseFeeAmount || 0);
+            const reimbursement = Number(feeData.reimbursementAmount || 0);
+            const remainingBase = Math.max(0, baseFee - reimbursement);
+            const totalPayable = remainingBase
+              + Number(feeData.examFee || 0)
+              + Number(feeData.developmentFee || 0)
+              + Number(feeData.labBreakageFee || 0)
+              + Number(feeData.libraryFee || 0)
+              + Number(feeData.gymkhanaFee || 0);
+
+            const currentPaid = Number(editItem?.totalPaidFee || 0);
+            const remainingFee = Math.max(0, totalPayable - currentPaid);
+
+            await axios.put(
+              `${config.BASE_URL}/api/students-admissions/${admissionDocId}`,
+              {
+                data: {
+                  totalPayableFee: totalPayable,
+                  totalPaidFee: currentPaid > 0 ? currentPaid : 0,
+                  remainingFee,
+                  paymentStatus: remainingFee <= 0 ? "Paid" : "Pending",
+                },
+              },
+              { headers: { Authorization: `Bearer ${token}` } }
+            );
+          }
+        } catch (feeErr) {
+          console.error("Fee calculation error:", feeErr);
+        }
       }
 
       closeModal();
@@ -424,6 +497,150 @@ export default function StudentAdmissions({ faculty }) {
     }
   };
 
+  const openPayModal = async (item) => {
+    setPayItem(item);
+    setPayForm({
+      paymentAmount: String(item.remainingFee || 0),
+      Paymethod: "Cash",
+      paymentDate: todayStr(),
+      baseFee: 0,
+      reimbursementAmount: 0,
+      examFee: 0,
+      developmentFee: 0,
+      labBreakageFee: 0,
+      libraryFee: 0,
+      gymkhanaFee: 0,
+    });
+    setShowPayModal(true);
+    setPayLoading(true);
+
+    try {
+      const token = localStorage.getItem("jwt");
+      const courseId = item.course?.documentId || item.course?.id;
+      const category = item.studnetCategory;
+
+      if (token && courseId && category) {
+        const [feeRes, courseRes] = await Promise.all([
+          axios.get(
+            `${config.BASE_URL}/api/fee-structures?filters[course][documentId][$eq]=${courseId}&filters[studnetCategory][$eq]=${category}&populate=*&pagination[pageSize]=1`,
+            { headers: { Authorization: `Bearer ${token}` } }
+          ),
+          axios.get(`${config.BASE_URL}/api/courses/${courseId}`, {
+            headers: { Authorization: `Bearer ${token}` },
+          }),
+        ]);
+
+        const feeData = feeRes?.data?.data?.[0];
+        const courseData = courseRes?.data?.data;
+        const baseFee = Number(courseData?.baseFeeAmount || 0);
+
+        setPayForm((prev) => ({
+          ...prev,
+          baseFee,
+          reimbursementAmount: Number(feeData?.reimbursementAmount || 0),
+          examFee: Number(feeData?.examFee || 0),
+          developmentFee: Number(feeData?.developmentFee || 0),
+          labBreakageFee: Number(feeData?.labBreakageFee || 0),
+          libraryFee: Number(feeData?.libraryFee || 0),
+          gymkhanaFee: Number(feeData?.gymkhanaFee || 0),
+        }));
+      }
+    } catch (err) {
+      console.error("Failed to load fee structure:", err);
+    } finally {
+      setPayLoading(false);
+    }
+  };
+
+  const closePayModal = () => {
+    setShowPayModal(false);
+    setPayItem(null);
+    setPaySaving(false);
+  };
+
+  const generateReceiptNumber = (admissionId) => {
+    const year = new Date().getFullYear();
+    const short = (admissionId || "").slice(-6).toUpperCase();
+    return `FEE-${year}-${short}`;
+  };
+
+  const handlePayFee = async () => {
+    const token = localStorage.getItem("jwt");
+    if (!token || !payItem) return;
+
+    const amount = Number(payForm.paymentAmount);
+    if (!amount || amount <= 0) {
+      toast.error("Enter a valid payment amount.");
+      return;
+    }
+
+    setPaySaving(true);
+    try {
+      const currentPaid = Number(payItem.totalPaidFee || 0);
+      const currentRemaining = Number(payItem.remainingFee || 0);
+      const newTotalPaid = currentPaid + amount;
+      const newRemaining = Math.max(0, currentRemaining - amount);
+      const newStatus = newRemaining <= 0 ? "Paid" : "Pending";
+      const receiptNumber = generateReceiptNumber(payItem.documentId || payItem.id);
+      const totalPayable = Number(payItem.totalPayableFee || 0);
+
+      const baseFeeN = Number(payForm.baseFee) || 0;
+      const reimbursementN = Number(payForm.reimbursementAmount) || 0;
+      const examFeeN = Number(payForm.examFee) || 0;
+      const devFeeN = Number(payForm.developmentFee) || 0;
+      const libFeeN = Number(payForm.libraryFee) || 0;
+      const gymFeeN = Number(payForm.gymkhanaFee) || 0;
+
+      const receiptPayload = {
+        data: {
+          receiptNumber,
+          paymentAmount: amount,
+          paymentDate: payForm.paymentDate,
+          Paymethod: payForm.Paymethod,
+          baseFee: baseFeeN,
+          reimbursementAmount: reimbursementN,
+          examFee: examFeeN,
+          developmentFee: devFeeN,
+          libraryFee: libFeeN,
+          gymkhanaFee: gymFeeN,
+          totalPayableFee: totalPayable,
+          previousPaidFee: currentPaid,
+          currentPaymentAmount: amount,
+          totalPaidFee: newTotalPaid,
+          remainingFee: newRemaining,
+          students_admission: payItem.documentId || payItem.id,
+        },
+      };
+
+      await axios.post(`${config.BASE_URL}/api/fee-receipts`, receiptPayload, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      const admissionPayload = {
+        data: {
+          totalPaidFee: newTotalPaid,
+          remainingFee: newRemaining,
+          paymentStatus: newStatus,
+        },
+      };
+
+      await axios.put(
+        `${config.BASE_URL}/api/students-admissions/${payItem.documentId || payItem.id}`,
+        admissionPayload,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+
+      toast.success(`Payment of ₹${amount.toLocaleString()} recorded.`);
+      closePayModal();
+      fetchAdmissions();
+    } catch (err) {
+      const msg = err.response?.data?.error?.message || "Failed to record payment.";
+      toast.error(msg);
+    } finally {
+      setPaySaving(false);
+    }
+  };
+
   const filtered = useMemo(() => {
     let result = items;
     if (filterStatus !== "All") {
@@ -435,10 +652,7 @@ export default function StudentAdmissions({ faculty }) {
         (i) =>
           (i.fullName || "").toLowerCase().includes(q) ||
           (i.applicationID || "").toLowerCase().includes(q) ||
-          (i.email || "").toLowerCase().includes(q) ||
-          (i.phone || "").toLowerCase().includes(q) ||
           (i.Gender || "").toLowerCase().includes(q) ||
-          (i.department?.deptName || "").toLowerCase().includes(q) ||
           (i.course?.courseName || "").toLowerCase().includes(q)
       );
     }
@@ -538,7 +752,7 @@ export default function StudentAdmissions({ faculty }) {
           <HiOutlineMagnifyingGlass />
           <input
             type="text"
-            placeholder="Search by name, ID, department, course, or gender..."
+            placeholder="Search by name, ID, course, or gender..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -567,15 +781,14 @@ export default function StudentAdmissions({ faculty }) {
                 <th>Photo</th>
                 <th>Application ID</th>
                 <th>Full Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>DOB</th>
                 <th>Gender</th>
-                <th>Department</th>
                 <th>Course</th>
                 <th>Semester</th>
-                <th>Admission</th>
+                
                 <th>Payment</th>
+                <th>Payable (₹)</th>
+                <th>Paid (₹)</th>
+                <th>Remaining (₹)</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -603,23 +816,18 @@ export default function StudentAdmissions({ faculty }) {
                   </td>
                   <td className="sa-app-id">{item.applicationID || "\u2014"}</td>
                   <td className="sa-name">{item.fullName || "\u2014"}</td>
-                  <td>{item.email || "\u2014"}</td>
-                  <td>{item.phone || "\u2014"}</td>
-                  <td>{formatDateDisplay(item.dateOfBirth)}</td>
                   <td>{item.Gender || "\u2014"}</td>
-                  <td>{item.department?.deptName || "\u2014"}</td>
                   <td>{item.course?.courseName || "\u2014"}</td>
                   <td>{item.Semester || "\u2014"}</td>
-                  <td>
-                    <span className={`sa-status-badge sa-status-${(item.admissionStatus || "").toLowerCase()}`}>
-                      {item.admissionStatus || "\u2014"}
-                    </span>
-                  </td>
+                  
                   <td>
                     <span className={`sa-payment-badge sa-payment-${(item.paymentStatus || "").toLowerCase()}`}>
                       {item.paymentStatus || "\u2014"}
                     </span>
                   </td>
+                  <td className="sa-app-id">{item.totalPayableFee != null ? item.totalPayableFee.toLocaleString() : "\u2014"}</td>
+                  <td className="sa-app-id" style={{ color: "#059669" }}>{item.totalPaidFee != null ? item.totalPaidFee.toLocaleString() : "\u2014"}</td>
+                  <td className="sa-app-id" style={{ color: (item.remainingFee || 0) > 0 ? "#dc2626" : "#059669" }}>{item.remainingFee != null ? item.remainingFee.toLocaleString() : "\u2014"}</td>
                   <td>
                     <div className="sa-actions">
                       <button
@@ -648,6 +856,17 @@ export default function StudentAdmissions({ faculty }) {
                           title="Delete"
                         >
                           <HiOutlineTrash />
+                        </button>
+                      )}
+                      {(item.remainingFee || 0) > 0 && (
+                        <button
+                          type="button"
+                          className="sa-action-btn sa-action-pay"
+                          onClick={() => openPayModal(item)}
+                          title="Record Payment"
+                          style={{ color: "#059669" }}
+                        >
+                          <HiOutlineCurrencyRupee />
                         </button>
                       )}
                     </div>
@@ -769,6 +988,19 @@ export default function StudentAdmissions({ faculty }) {
                     ))}
                   </select>
                 )}
+              </div>
+
+              <div className="sa-field">
+                <label>Category *</label>
+                <select
+                  value={form.studnetCategory}
+                  onChange={(e) => setForm({ ...form, studnetCategory: e.target.value })}
+                >
+                  <option value="">Select category</option>
+                  {STUDENT_CATEGORIES.map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
               </div>
 
               <div className="sa-field">
@@ -931,6 +1163,21 @@ export default function StudentAdmissions({ faculty }) {
 
               <div className="sa-row">
                 <div className="sa-field">
+                  <label>Total Payable</label>
+                  <p className="sa-value" style={{ fontWeight: 700 }}>₹{viewItem.totalPayableFee != null ? viewItem.totalPayableFee.toLocaleString() : "\u2014"}</p>
+                </div>
+                <div className="sa-field">
+                  <label>Total Paid</label>
+                  <p className="sa-value" style={{ color: "#059669", fontWeight: 700 }}>₹{viewItem.totalPaidFee != null ? viewItem.totalPaidFee.toLocaleString() : "\u2014"}</p>
+                </div>
+                <div className="sa-field">
+                  <label>Remaining</label>
+                  <p className="sa-value" style={{ color: (viewItem.remainingFee || 0) > 0 ? "#dc2626" : "#059669", fontWeight: 700 }}>₹{viewItem.remainingFee != null ? viewItem.remainingFee.toLocaleString() : "\u2014"}</p>
+                </div>
+              </div>
+
+              <div className="sa-row">
+                <div className="sa-field">
                   <label>Created</label>
                   <p className="sa-value">
                     {viewItem.createdAt
@@ -976,6 +1223,134 @@ export default function StudentAdmissions({ faculty }) {
                   Edit
                 </button>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showPayModal && payItem && (
+        <div className="sa-modal-overlay" onClick={closePayModal}>
+          <div className="sa-modal sa-modal-lg" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="sa-modal-close" onClick={closePayModal}>
+              <HiOutlineXMark />
+            </button>
+            <div className="sa-modal-header">
+              <h3><HiOutlineCurrencyRupee /> Record Payment</h3>
+            </div>
+            <div className="sa-modal-body">
+              {payLoading ? (
+                <div className="sa-loader" style={{ padding: "40px 0" }}>
+                  <div className="sa-spinner" />
+                  <p>Loading fee structure...</p>
+                </div>
+              ) : (
+              <>
+              <div className="sa-field">
+                <label>Student</label>
+                <p className="sa-value" style={{ fontWeight: 700 }}>{payItem.fullName} ({payItem.applicationID})</p>
+              </div>
+              <div className="sa-row">
+                <div className="sa-field">
+                  <label>Course / Semester</label>
+                  <p className="sa-value">{payItem.course?.courseName || "\u2014"} / {payItem.Semester || "\u2014"}</p>
+                </div>
+                <div className="sa-field">
+                  <label>Category</label>
+                  <p className="sa-value">{payItem.studnetCategory || "\u2014"}</p>
+                </div>
+              </div>
+
+              <div style={{ borderTop: "1px solid #e5e7eb", margin: "12px 0", paddingTop: 12 }}>
+                <div className="sa-field">
+                  <label>Fee Breakdown</label>
+                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, marginTop: 6 }}>
+                    <tbody>
+                      {[
+                        { label: "Base Fee", value: payForm.baseFee },
+                        { label: "Reimbursement", value: payForm.reimbursementAmount },
+                        { label: "Exam Fee", value: payForm.examFee },
+                        { label: "Development Fee", value: payForm.developmentFee },
+                        { label: "Library Fee", value: payForm.libraryFee },
+                        { label: "Gymkhana Fee", value: payForm.gymkhanaFee },
+                      ].map((f, i) => (
+                        <tr key={i} style={{ borderBottom: "1px solid #f3f4f6" }}>
+                          <td style={{ padding: "6px 8px", color: "#475569", width: 200 }}>{f.label}</td>
+                          <td style={{ padding: "6px 8px", textAlign: "right", fontWeight: 600 }}>₹{Number(f.value || 0).toLocaleString()}</td>
+                        </tr>
+                      ))}
+                      <tr style={{ borderTop: "2px solid #d1d5db", background: "#f8fafc" }}>
+                        <td style={{ padding: "6px 8px", fontWeight: 700 }}>Total Payable</td>
+                        <td style={{ padding: "6px 8px", textAlign: "right", fontWeight: 700 }}>₹{Number(payItem.totalPayableFee || 0).toLocaleString()}</td>
+                      </tr>
+                      <tr style={{ background: "#ecfdf5" }}>
+                        <td style={{ padding: "6px 8px", fontWeight: 700, color: "#059669" }}>Total Paid</td>
+                        <td style={{ padding: "6px 8px", textAlign: "right", fontWeight: 700, color: "#059669" }}>₹{Number(payItem.totalPaidFee || 0).toLocaleString()}</td>
+                      </tr>
+                      <tr style={{ background: (payItem.remainingFee || 0) > 0 ? "#fef2f2" : "#ecfdf5" }}>
+                        <td style={{ padding: "6px 8px", fontWeight: 700, color: (payItem.remainingFee || 0) > 0 ? "#dc2626" : "#059669" }}>Remaining</td>
+                        <td style={{ padding: "6px 8px", textAlign: "right", fontWeight: 700, color: (payItem.remainingFee || 0) > 0 ? "#dc2626" : "#059669" }}>₹{Number(payItem.remainingFee || 0).toLocaleString()}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div style={{ background: "#F0FDF4", border: "1px solid #BBF7D0", borderRadius: 6, padding: "10px 14px", marginBottom: 14 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: "#166534" }}>Remaining After Payment</span>
+                  <span style={{ fontSize: 18, fontWeight: 800, color: Math.max(0, (payItem.remainingFee || 0) - Number(payForm.paymentAmount || 0)) > 0 ? "#dc2626" : "#059669" }}>
+                    ₹{Math.max(0, (payItem.remainingFee || 0) - Number(payForm.paymentAmount || 0)).toLocaleString()}
+                  </span>
+                </div>
+              </div>
+
+              <div className="sa-row">
+                <div className="sa-field">
+                  <label>Payment Amount (₹) *</label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={payItem.remainingFee || 0}
+                    value={payForm.paymentAmount}
+                    onChange={(e) => setPayForm({ ...payForm, paymentAmount: e.target.value })}
+                  />
+                  <span style={{ fontSize: 11, color: "#6b7280" }}>Max: ₹{Number(payItem.remainingFee || 0).toLocaleString()}</span>
+                </div>
+                <div className="sa-field">
+                  <label>Payment Method *</label>
+                  <select
+                    value={payForm.Paymethod}
+                    onChange={(e) => setPayForm({ ...payForm, Paymethod: e.target.value })}
+                  >
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Card">Card</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Cheque">Cheque</option>
+                    <option value="Online">Online</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="sa-field">
+                <label>Payment Date *</label>
+                <input
+                  type="date"
+                  max={todayStr()}
+                  value={payForm.paymentDate}
+                  onChange={(e) => setPayForm({ ...payForm, paymentDate: e.target.value })}
+                />
+              </div>
+            </>
+            )}
+            </div>
+            <div className="sa-modal-footer">
+              <button type="button" className="sa-btn sa-btn-secondary" onClick={closePayModal}>
+                Cancel
+              </button>
+              <button type="button" className="sa-btn sa-btn-primary" onClick={handlePayFee} disabled={paySaving}>
+                {paySaving ? "Recording..." : "Record Payment"}
+              </button>
             </div>
           </div>
         </div>

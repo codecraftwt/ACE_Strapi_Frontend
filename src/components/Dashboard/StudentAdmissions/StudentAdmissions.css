@@ -92,6 +92,24 @@
   border-color: #93c5fd;
 }
 
+.sa-modal-lg {
+  max-width: 640px !important;
+}
+
+.sa-action-pay {
+  color: #059669;
+}
+
+.sa-action-pay:hover {
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+}
+
+.sa-modal-lg .sa-modal-body {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
 .sa-btn svg {
   width: 16px;
   height: 16px;
@@ -646,6 +664,7 @@
 }
 
 .sa-field input[type="text"],
+.sa-field input[type="number"],
 .sa-field input[type="date"],
 .sa-field input[type="email"],
 .sa-field input[type="tel"],

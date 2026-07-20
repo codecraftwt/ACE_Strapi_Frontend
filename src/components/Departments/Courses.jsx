@@ -7,6 +7,7 @@ import {
   HiOutlineUserGroup,
   HiOutlineAdjustmentsHorizontal,
   HiOutlineBuildingLibrary,
+  HiOutlineBanknotes,
   HiOutlineXMark,
 } from "react-icons/hi2";
 import config from "../../config.js";
@@ -32,6 +33,7 @@ export default function Courses() {
               duration: item.duration || "",
               intake: item.intake || "",
               eligibility: item.eligibility || "",
+              baseFeeAmount: item.baseFeeAmount,
               department: item.department?.deptName || "",
             }))
           );
@@ -127,6 +129,10 @@ export default function Courses() {
                 </th>
                 <th>Eligibility</th>
                 <th>
+                  <HiOutlineBanknotes />
+                  <span>Base Fee (₹)</span>
+                </th>
+                <th>
                   <HiOutlineBuildingLibrary />
                   <span>Department</span>
                 </th>
@@ -166,6 +172,11 @@ export default function Courses() {
                         {course.eligibility || "—"}
                       </td>
                       <td>
+                        <span className="td-badge td-badge--dept">
+                          {course.baseFeeAmount != null ? `₹${course.baseFeeAmount.toLocaleString()}` : "—"}
+                        </span>
+                      </td>
+                      <td>
                         {course.department ? (
                           <span className="td-badge td-badge--dept">
                             {course.department}
@@ -185,7 +196,7 @@ export default function Courses() {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                   >
-                    <td colSpan={5} className="courses-empty">
+                    <td colSpan={6} className="courses-empty">
                       No courses found for this department.
                     </td>
                   </motion.tr>

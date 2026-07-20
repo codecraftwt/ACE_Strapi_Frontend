@@ -9,21 +9,31 @@ import {
   HiOutlineCalendarDays,
   HiOutlineClipboardDocumentCheck,
   HiOutlineDocumentDuplicate,
+  HiOutlineDocumentCheck,
+  HiOutlineCurrencyRupee,
 } from "react-icons/hi2";
 import config from "../../config";
 import Sidebar from "../Dashboard/Sidebar/Sidebar";
 import StudentWelcome from "./StudentWelcome";
 import StudentInfo from "./StudentInfo";
 import StudentLocked from "./StudentLocked";
+import StudentNotifications from "./StudentNotifications";
 import Syllabus from "./syllabus/Syllabus";
 import TimeTable from "./timetable/TimeTable";
 import StudentAttendance from "./attendance/StudentAttendance";
+import StudentHallTicket from "./StudentHallTicket";
+import StudentResults from "./StudentResults";
+import StudentFeePayment from "./StudentFeePayment";
 import "../Dashboard/Dashboard.css";
 import "./StudentPortal.css";
+
+const examsUrl = `${config.BASE_URL}/api/exams?populate=*`;
 
 const tabs = [
   { key: "dashboard", label: "Dashboard", icon: HiOutlineSquares2X2 },
   { key: "info", label: "My Info", icon: HiOutlineUser },
+  { key: "pay-fees", label: "Pay Fees", icon: HiOutlineCurrencyRupee },
+  { key: "hallticket", label: "Hall Ticket", icon: HiOutlineDocumentCheck },
   { key: "syllabus", label: "Syllabus", icon: HiOutlineBookOpen },
   { key: "timetable", label: "Time Table", icon: HiOutlineCalendarDays },
   { key: "attendance", label: "Attendance", icon: HiOutlineClipboardDocumentCheck },
@@ -37,6 +47,7 @@ export default function StudentDashboard() {
   const [collegeData, setCollegeData] = useState(null);
   const [logoUrl, setLogoUrl] = useState("");
   const [collegeAddress, setCollegeAddress] = useState("");
+  const [studentExams, setStudentExams] = useState([]);
   const [activeTab, setActiveTab] = useState(() => {
     try {
       const entry = performance.getEntriesByType("navigation")[0];
@@ -91,6 +102,24 @@ export default function StudentDashboard() {
         if (addr) setCollegeAddress(addr);
       })
       .catch(() => {});
+
+    axios
+      .get(examsUrl)
+      .then((res) => {
+        const exams = res?.data?.data || [];
+        const studentDept = parsed.department?.documentId;
+        const studentCourse = parsed.course?.documentId;
+        const studentSem = parsed.Semester;
+        const matched = exams.filter(
+          (ex) =>
+            ex.Examstatus === "Published" &&
+            ex.department?.documentId === studentDept &&
+            ex.course?.documentId === studentCourse &&
+            ex.Semester === studentSem
+        );
+        setStudentExams(matched);
+      })
+      .catch(() => {});
   }, [navigate]);
 
   const handleTabClick = (key) => {
@@ -135,11 +164,16 @@ export default function StudentDashboard() {
         onLogout={handleLogout}
         collegeName={collegeData?.name}
         collegeLogoUrl={collegeData?.logo}
+        studentExams={studentExams}
       />
 
       <div className="sp-content">
         {activeTab === "dashboard" && (
           <StudentWelcome student={student} onTabClick={handleTabClick} />
+        )}
+
+        {activeTab === "notifications" && (
+          <StudentNotifications studentExams={studentExams} />
         )}
 
         {activeTab === "info" && (
@@ -148,6 +182,13 @@ export default function StudentDashboard() {
             logoUrl={logoUrl}
             collegeAddress={collegeAddress}
           />
+        )}
+
+        {activeTab === "pay-fees" && (
+          <StudentFeePayment student={student} onRefresh={() => {
+            const stored = localStorage.getItem("student");
+            if (stored) setStudent(JSON.parse(stored));
+          }} />
         )}
 
         {activeTab === "syllabus" && (
@@ -162,8 +203,12 @@ export default function StudentDashboard() {
           <StudentAttendance />
         )}
 
+        {activeTab === "hallticket" && (
+          <StudentHallTicket student={student} />
+        )}
+
         {activeTab === "results" && (
-          <StudentLocked activeTab={activeTab} />
+          <StudentResults student={student} />
         )}
       </div>
     </section>

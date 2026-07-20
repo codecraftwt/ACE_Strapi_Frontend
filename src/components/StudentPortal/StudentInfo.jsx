@@ -1,9 +1,19 @@
+import { useState } from "react";
+import axios from "axios";
+import toast from "react-hot-toast";
 import {
   HiOutlineUser,
   HiOutlineAcademicCap,
+  HiOutlineCheckCircle,
+  HiOutlineExclamationTriangle,
 } from "react-icons/hi2";
+import config from "../../config";
 import AdmissionReceipt from "../AdmissionReceipt/AdmissionReceipt";
 import { STATUS_CONFIG } from "./StudentWelcome";
+
+const STUDENT_CATEGORIES = [
+  "Open", "OBC", "SC", "ST", "VJNT", "NT", "SBC", "EWS", "TFWS", "Other"
+];
 
 function formatDate(dateStr) {
   if (!dateStr) return "\u2014";
@@ -17,8 +27,51 @@ export default function StudentInfo({ student, logoUrl, collegeAddress }) {
   const status = student.admissionStatus || "Pending";
   const statusCfg = STATUS_CONFIG[status] || STATUS_CONFIG.Pending;
 
+  const [category, setCategory] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  const needsCategory = !student.studnetCategory;
+
+  const handleSaveCategory = async () => {
+    if (!category) {
+      toast.error("Please select a category");
+      return;
+    }
+    setSaving(true);
+    try {
+      await axios.put(
+        `${config.BASE_URL}/api/students-admissions/${student.documentId}`,
+        { data: { studnetCategory: category } },
+        { headers: { Authorization: `Bearer ${localStorage.getItem("jwt")}` } }
+      );
+      toast.success("Category saved successfully");
+      const stored = JSON.parse(localStorage.getItem("student") || "{}");
+      stored.studnetCategory = category;
+      localStorage.setItem("student", JSON.stringify(stored));
+      student.studnetCategory = category;
+    } catch {
+      toast.error("Failed to save category");
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
     <>
+      {needsCategory && (
+        <div className="sp-status-banner" style={{ background: "#fef3c7", borderColor: "#fde68a", marginBottom: 18 }}>
+          <HiOutlineExclamationTriangle style={{ color: "#d97706", width: 28, height: 28 }} />
+          <div className="sp-status-info">
+            <div className="sp-status-label" style={{ color: "#d97706" }}>
+              Category Not Set
+            </div>
+            <div className="sp-status-desc">
+              Please set your student category below.
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="sp-info-grid">
         <div className="sp-section-card">
           <div className="sp-section-header">
@@ -76,6 +129,16 @@ export default function StudentInfo({ student, logoUrl, collegeAddress }) {
               <span className="sp-info-value">{student.Semester || "\u2014"}</span>
             </div>
             <div className="sp-info-row">
+              <span className="sp-info-label">Student Category</span>
+              <span className="sp-info-value">
+                {student.studnetCategory ? (
+                  <span style={{ color: "#1e3a8a", fontWeight: 700 }}>{student.studnetCategory}</span>
+                ) : (
+                  <span style={{ color: "#d97706" }}>Not set</span>
+                )}
+              </span>
+            </div>
+            <div className="sp-info-row">
               <span className="sp-info-label">Payment</span>
               <span className="sp-info-value">{student.paymentStatus || "\u2014"}</span>
             </div>
@@ -88,6 +151,49 @@ export default function StudentInfo({ student, logoUrl, collegeAddress }) {
           </div>
         </div>
       </div>
+
+      {needsCategory && (
+        <div className="sp-section-card" style={{ marginTop: 18 }}>
+          <div className="sp-section-header">
+            <HiOutlineAcademicCap />
+            <span>Set Category</span>
+          </div>
+          <div className="sp-section-body">
+            <div className="sp-info-row">
+              <span className="sp-info-label">Category</span>
+              <span className="sp-info-value">
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  style={{
+                    padding: "4px 8px",
+                    borderRadius: 4,
+                    border: "1px solid #d1d5db",
+                    fontSize: 13,
+                    fontWeight: 600,
+                  }}
+                >
+                  <option value="">Select category</option>
+                  {STUDENT_CATEGORIES.map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+              </span>
+            </div>
+            <div style={{ marginTop: 12, textAlign: "right" }}>
+              <button
+                className="sa-btn sa-btn-primary"
+                onClick={handleSaveCategory}
+                disabled={saving || !category}
+                style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
+              >
+                <HiOutlineCheckCircle />
+                {saving ? "Saving..." : "Save Category"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="sp-receipt-section">
         <div className="sp-section-card">
@@ -102,6 +208,7 @@ export default function StudentInfo({ student, logoUrl, collegeAddress }) {
               address={student.address}
               department={student.department?.deptName}
               course={student.course?.courseName}
+              photo={student.studentPhoto?.url ? `${config.BASE_URL}${student.studentPhoto.url}` : null}
               logo={logoUrl}
               collegeAddress={collegeAddress}
               className="sa-btn sa-btn-download"

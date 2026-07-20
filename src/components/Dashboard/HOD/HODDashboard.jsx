@@ -2,18 +2,9 @@
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
-import {
-  HiOutlineSquares2X2,
-  HiOutlineUserGroup,
-  HiOutlineMegaphone,
-  HiOutlineBuildingLibrary,
-  HiOutlineCalendarDays,
-  HiOutlineAcademicCap,
-  HiOutlineBookOpen,
-  HiOutlineClipboardDocumentCheck,
-} from "react-icons/hi2";
 import config from "../../../config";
 import Sidebar from "../Sidebar/Sidebar";
+import { hodTabs } from "../navigationTabs";
 import Profile from "../Profile/Profile";
 import StudentEnquiry from "../StudentEnquiry/StudentEnquiry";
 import NoticeManagement from "../NoticeManagement/NoticeManagement";
@@ -24,33 +15,19 @@ import TimeTableManagement from "../TimeTableManagement/TimeTableManagement";
 import StudentAdmissions from "../StudentAdmissions/StudentAdmissions";
 import FacultyManagement from "../FacultyManagement/FacultyManagement";
 import AttendanceRegister from "../AttendanceManagement/AttendanceRegister";
+import ExamManagement from "../ExamManagement/ExamManagement";
+import SemesterExamScheduler from "../ExamManagement/SemesterExamScheduler";
+import ResultEntry from "../ExamManagement/ResultEntry";
+import ResultRelease from "../ExamManagement/ResultRelease";
+import FeeStructure from "../FeeStructure/FeeStructure";
 import "./HODDashboard.css";
-
-const tabs = [
-  { key: "dashboard", label: "Dashboard", icon: HiOutlineSquares2X2 },
-  { key: "students", label: "Students", icon: HiOutlineUserGroup },
-  { key: "admissions", label: "Admissions", icon: HiOutlineAcademicCap },
-  { key: "notices", label: "Notices", icon: HiOutlineMegaphone },
-  { key: "department", label: "Department", icon: HiOutlineBuildingLibrary },
-  { key: "leaves", label: "Leaves", icon: HiOutlineCalendarDays },
-  { key: "syllabus", label: "Syllabus", icon: HiOutlineBookOpen },
-  { key: "timetable", label: "Time Table", icon: HiOutlineCalendarDays },
-  { key: "faculty", label: "Faculty", icon: HiOutlineUserGroup },
-  { key: "attendance", label: "Attendance", icon: HiOutlineClipboardDocumentCheck },
-];
 
 export default function HODDashboard() {
   const [faculty, setFaculty] = useState(null);
   const [loading, setLoading] = useState(true);
   const [collegeData, setCollegeData] = useState(null);
   const [activeTab, setActiveTab] = useState(() => {
-    try {
-      const entry = performance.getEntriesByType("navigation")[0];
-      if (entry?.type === "reload") {
-        return sessionStorage.getItem("hodActiveTab") || "dashboard";
-      }
-    } catch {}
-    return "dashboard";
+    return sessionStorage.getItem("hodActiveTab") || "dashboard";
   });
   const navigate = useNavigate();
 
@@ -165,7 +142,7 @@ export default function HODDashboard() {
   return (
     <section className="fd-section">
       <Sidebar
-        tabs={tabs}
+        tabs={hodTabs}
         activeTab={activeTab}
         onTabClick={handleTabClick}
         userName={userName}
@@ -205,6 +182,16 @@ export default function HODDashboard() {
         {activeTab === "faculty" && <FacultyManagement faculty={faculty} />}
 
         {activeTab === "attendance" && <AttendanceRegister />}
+
+        {activeTab === "fee-structure" && <FeeStructure faculty={faculty} />}
+
+        {activeTab === "exams" && <ExamManagement />}
+
+        {activeTab === "schedule-exam" && <SemesterExamScheduler faculty={faculty} />}
+
+        {activeTab === "results" && <ResultEntry faculty={faculty} />}
+
+        {activeTab === "release-results" && <ResultRelease faculty={faculty} />}
       </div>
     </section>
   );
