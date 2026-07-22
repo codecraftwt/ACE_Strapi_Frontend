@@ -9,7 +9,7 @@
   justify-content: center;
   background: #f8fafc;
   padding: 120px 24px 40px;
-  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: 'Share Tech', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 [data-theme="dark"] .sp-login-page {
@@ -522,7 +522,7 @@
   font-size: 18px;
   font-weight: 700;
   color: #1e293b;
-  font-family: "Inter", "Segoe UI", sans-serif;
+  font-family: "Share Tech", "Segoe UI", sans-serif;
 }
 
 .fee-summary-value--paid {
@@ -566,7 +566,7 @@
 .fee-table .fee-amount {
   text-align: right;
   font-weight: 600;
-  font-family: "Inter", "Segoe UI", sans-serif;
+  font-family: "Share Tech", "Segoe UI", sans-serif;
 }
 
 .fee-table .fee-total {
@@ -918,7 +918,7 @@
   width: 100%;
   max-width: 480px;
   animation: rrnSlideUp 0.25s ease;
-  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: 'Share Tech', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 [data-theme="dark"] .rrn-modal {
@@ -1083,7 +1083,7 @@
 /* Toast overrides for react-hot-toast */
 [data-sonner-toaster] [data-sonner-toast],
 div[role="status"] {
-  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+  font-family: 'Share Tech', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
 }
 
 @media (max-width: 540px) {

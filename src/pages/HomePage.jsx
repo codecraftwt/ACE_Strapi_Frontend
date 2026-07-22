@@ -1,5 +1,6 @@
 import Hero from "../components/Hero/Hero";
 import Stats from "../components/Stats/Stats";
+import HomeAccredations from "../components/HomeAccredations/HomeAccredations";
 import About from "../components/About/About";
 import VisionMission from "../components/VisionMission/VisionMission";
 import Departments from "../components/Departments/Departments";
@@ -12,9 +13,7 @@ export default function HomePage() {
       <BannerPopup />
       <Hero />
       <Stats />
-      <About showonly />
-      <VisionMission />
-   
+      <HomeAccredations />
       <Gallery limit={4} />
     </>
   );

@@ -45,7 +45,7 @@ export function showReleaseNotification({ type = "success", title, message }) {
         borderLeft: toastStyles[type]?.borderLeft || "4px solid #6b7280",
         maxWidth: "420px",
         width: "100%",
-        fontFamily: "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif",
+        fontFamily: "'Share Tech', 'Segoe UI', system-ui, -apple-system, sans-serif",
       }}
     >
       {iconMap[type]}

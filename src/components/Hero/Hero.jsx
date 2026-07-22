@@ -1,167 +1,202 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import axios from "axios";
-import { motion } from "framer-motion";
-import {
-  HiOutlineUserGroup,
-  HiOutlineBuildingOffice2,
-  HiOutlineBriefcase,
-} from "react-icons/hi2";
+import { AnimatePresence, motion } from "framer-motion";
 import config from "../../config.js";
 import { HeroSkeleton } from "../Loader/Loader";
-import ComingSoon from "../ComingSoon/ComingSoon";
 import "./Hero.css";
 
-function extractText(blocks) {
-  return blocks
-    ?.filter((b) => b.type === "paragraph")
-    .flatMap((b) => b.children)
-    .filter((c) => c.type === "text" && c.text.trim())
-    .map((c) => c.text)
-    .join(" ") || "";
-}
-
-const statConfig = [
-  { key: "students", icon: HiOutlineUserGroup, label: "Students" },
-  { key: "departments", icon: HiOutlineBuildingOffice2, label: "Departments" },
-  { key: "placement", icon: HiOutlineBriefcase, label: "Placement Rate" },
+const KEN_BURNS_VARIANTS = [
+  { scale: [1, 1.04], x: ["0%", "-1.5%"] },
+  { scale: [1, 1.04], x: ["0%", "1.5%"] },
+  { scale: [1.05, 1], x: ["-1%", "0%"], y: ["0.5%", "0%"] },
+  { scale: [1, 1.03], x: ["1%", "-0.5%"], y: ["0%", "-0.8%"] },
+  { scale: [1.04, 1], y: ["1%", "0%"] },
+  { scale: [1, 1.03], x: ["-0.8%", "0.8%"], y: ["-0.5%", "0.5%"] },
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1, delayChildren: 0.1 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-  },
-};
+const SLIDE_INTERVAL = 5500;
+const FADE_DURATION = 1.2;
+const KEN_BURNS_DURATION = 8;
+const RESUME_DELAY = 8000;
 
 export default function Hero() {
-  const [data, setData] = useState(null);
-  const [stats, setStats] = useState(null);
+  const [slides, setSlides] = useState([]);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const isPausedRef = useRef(false);
+  const resumeTimer = useRef(null);
+  const [, forceUpdate] = useState(0);
 
   useEffect(() => {
-    (async () => {
+    const fetchSliders = async () => {
       try {
-        const { data: res } = await axios.get(
-          `${config.BASE_URL}/api/homes?populate=*`
+        const { data } = await axios.get(
+          `${config.BASE_URL}/api/sliders?populate=*`
         );
-        const item = res.data?.[0];
-        if (!item) return;
-
-        setData({
-          title: item.heroTitle || "",
-          subtitle: extractText(item.heroSubtitle),
-          button: item.herobutton || "",
-          image: item.herosiderImgs?.[0]
-            ? `${config.BASE_URL}${item.herosiderImgs[0].url}`
-            : null,
-        });
-      } catch (_) { }
-    })();
+        const sliderImages = data.data
+          ?.flatMap((item) =>
+            item.Imges?.map((img) => ({
+              id: img.id,
+              url: `${config.BASE_URL}${img.url}`,
+            }))
+          )
+          .filter(Boolean);
+        setSlides(sliderImages || []);
+      } catch (error) {
+        console.error("Slider Fetch Error:", error);
+      }
+    };
+    fetchSliders();
   }, []);
 
   useEffect(() => {
-    (async () => {
-      try {
-        const { data: res } = await axios.get(`${config.BASE_URL}/api/statistic`);
-        const d = res.data;
-        if (!d) return;
-        setStats(d);
-      } catch (_) { }
-    })();
+    if (slides.length <= 1) return;
+    const timer = setInterval(() => {
+      if (!isPausedRef.current) {
+        setActiveSlide((prev) => (prev + 1) % slides.length);
+      }
+    }, SLIDE_INTERVAL);
+    return () => clearInterval(timer);
+  }, [slides]);
+
+  const pauseAutoPlay = useCallback(() => {
+    isPausedRef.current = true;
+    forceUpdate((n) => n + 1);
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+    resumeTimer.current = setTimeout(() => {
+      isPausedRef.current = false;
+      forceUpdate((n) => n + 1);
+    }, RESUME_DELAY);
   }, []);
 
-  if (data === null) return <HeroSkeleton />;
-  if (!data.title && !data.subtitle && !data.image) {
-    return (
-      <section className="hero-section">
-        <div className="hero-container" style={{ paddingTop: "160px", paddingBottom: "100px" }}>
-          <ComingSoon />
-        </div>
-      </section>
-    );
-  }
+  useEffect(() => {
+    return () => {
+      if (resumeTimer.current) clearTimeout(resumeTimer.current);
+    };
+  }, []);
 
-  const statValues = stats
-    ? {
-      students: stats.students,
-      departments: stats.departments,
-      placement: `${stats.placement}%`,
-    }
-    : null;
+  const handlePrev = () => {
+    setActiveSlide(
+      (prev) => (prev - 1 + slides.length) % slides.length
+    );
+    pauseAutoPlay();
+  };
+
+  const handleNext = () => {
+    setActiveSlide((prev) => (prev + 1) % slides.length);
+    pauseAutoPlay();
+  };
+
+  const handleDotClick = (index) => {
+    setActiveSlide(index);
+    pauseAutoPlay();
+  };
+
+  if (!slides.length) return <HeroSkeleton />;
 
   return (
     <section
       className="hero-section"
-      style={{
-        backgroundImage: data.image
-          ? `linear-gradient(rgba(8,18,35,.65), rgba(8,18,35,.65)), url(${data.image})`
-          : "none",
+      onMouseEnter={pauseAutoPlay}
+      onMouseLeave={() => {
+        if (resumeTimer.current) clearTimeout(resumeTimer.current);
+        resumeTimer.current = setTimeout(() => {
+          isPausedRef.current = false;
+          forceUpdate((n) => n + 1);
+        }, RESUME_DELAY);
       }}
     >
-      <div className="hero-overlay"></div>
+      <div className="hero-slides-container">
+        <AnimatePresence>
+          <motion.div
+            key={slides[activeSlide].id}
+            className="hero-slide"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: FADE_DURATION,
+              ease: [0.4, 0, 0.2, 1],
+            }}
+          >
+            <motion.img
+              src={slides[activeSlide].url}
+              alt=""
+              className="hero-image"
+              draggable={false}
+              animate={
+                KEN_BURNS_VARIANTS[
+                  activeSlide % KEN_BURNS_VARIANTS.length
+                ]
+              }
+              transition={{
+                duration: KEN_BURNS_DURATION,
+                ease: [0.25, 0.1, 0.25, 1],
+              }}
+            />
+          </motion.div>
+        </AnimatePresence>
+      </div>
 
-      <div className="hero-container">
-        <motion.div
-          className="hero-content"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-         
+      <div className="hero-overlay" />
+      <div className="hero-vignette" />
+      <div className="hero-color-grade" />
 
-          {data.title && (
-            <motion.h1 className="hero-title" variants={itemVariants}>
-              {data.title}
-            </motion.h1>
-          )}
-
-          {data.subtitle && (
-            <motion.p className="hero-desc" variants={itemVariants}>
-              {data.subtitle}
-            </motion.p>
-          )}
-
-          {data.button && (
-            <motion.div
-              className="hero-actions"
-              variants={itemVariants}
+      {slides.length > 1 && (
+        <>
+          <button
+            className="hero-nav-btn hero-nav-prev"
+            onClick={handlePrev}
+            aria-label="Previous slide"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
-              <button className="hero-btn">
-                {data.button}
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
 
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </button>
+          <button
+            className="hero-nav-btn hero-nav-next"
+            onClick={handleNext}
+            aria-label="Next slide"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </>
+      )}
 
-              
-            </motion.div>
-          )}
-
-          
-          
-        </motion.div>
-      </div>
-
-      <div className="hero-scroll">
-        <span></span>
-      </div>
+      {slides.length > 1 && (
+        <div className="hero-progress-track">
+          {slides.map((slide, index) => (
+            <button
+              key={slide.id}
+              className={`hero-progress-segment${activeSlide === index ? " active" : ""}${activeSlide > index ? " completed" : ""}`}
+              onClick={() => handleDotClick(index)}
+              aria-label={`Go to slide ${index + 1}`}
+            >
+              <span className="hero-progress-fill" />
+            </button>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

@@ -17,7 +17,7 @@
   padding: var(--section-padding) 0;
   background: var(--portal-bg);
   overflow: hidden;
-  font-family: "Inter", "Source Sans Pro", "Segoe UI", Arial, sans-serif;
+  font-family: "Share Tech", "Source Sans Pro", "Segoe UI", Arial, sans-serif;
 }
 
 [data-theme="dark"] .contact-section {

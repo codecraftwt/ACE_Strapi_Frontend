@@ -1,0 +1,375 @@
+/* ============================================
+   RECOGNITION SECTION — Premium Edition
+   ============================================ */
+
+.recognition-section {
+    padding: 100px 0;
+    background:
+        linear-gradient(
+            170deg,
+            #050B24 0%,
+            #0B1F4D 35%,
+            #132F6B 60%,
+            #0B1538 100%
+        );
+    overflow: hidden;
+    position: relative;
+    transform: translateX(120px);
+    opacity: 0;
+    transition:
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.recognition-section.revealed {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Layered ambient glows */
+.recognition-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            ellipse 70% 55% at 50% 45%,
+            rgba(251, 191, 36, .06),
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse 50% 40% at 25% 75%,
+            rgba(96, 165, 250, .05),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse 40% 35% at 78% 30%,
+            rgba(251, 191, 36, .04),
+            transparent 55%
+        );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.recognition-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(96, 165, 250, .03),
+            transparent 50%
+        );
+    pointer-events: none;
+    z-index: 0;
+    animation: ambientPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes ambientPulse {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+.recognition-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 25px;
+    position: relative;
+    z-index: 1;
+}
+
+/* =======================
+   HEADER
+   ======================= */
+.recognition-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.recognition-header span {
+    display: inline-block;
+    padding: 8px 25px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #FBBF24;
+    background: rgba(251, 191, 36, .08);
+    border: 1px solid rgba(251, 191, 36, .2);
+}
+
+.recognition-header h2 {
+    font-size: 44px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 20px 0;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #ffffff 40%, #FBBF24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.recognition-header p {
+    max-width: 650px;
+    margin: auto;
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, .45);
+}
+
+/* =======================
+   MAIN ORBIT
+   ======================= */
+.recognition-layout {
+    height: 700px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.orbit-system {
+    position: relative;
+    width: 650px;
+    height: 650px;
+}
+
+/* =======================
+   ORBIT RINGS — Premium
+   ======================= */
+.orbit-circle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.outer-circle {
+    width: 570px;
+    height: 570px;
+    border: 1px solid rgba(251, 191, 36, .12);
+    box-shadow:
+        0 0 30px rgba(251, 191, 36, .03),
+        inset 0 0 30px rgba(251, 191, 36, .02);
+    animation: ringPulse 5s ease-in-out infinite alternate;
+}
+
+.inner-circle {
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(96, 165, 250, .18);
+    box-shadow:
+        0 0 25px rgba(96, 165, 250, .04),
+        inset 0 0 25px rgba(96, 165, 250, .02);
+    animation: ringPulse 5s ease-in-out 1s infinite alternate;
+}
+
+@keyframes ringPulse {
+    from {
+        box-shadow:
+            0 0 20px rgba(251, 191, 36, .02),
+            inset 0 0 20px rgba(251, 191, 36, .01);
+        opacity: 0.7;
+    }
+    to {
+        box-shadow:
+            0 0 40px rgba(251, 191, 36, .06),
+            inset 0 0 40px rgba(251, 191, 36, .03);
+        opacity: 1;
+    }
+}
+
+/* =======================
+   ORBIT TRACK
+   ======================= */
+.orbit-track {
+    position: absolute;
+    inset: 0;
+}
+
+/* =======================
+   LOGO POSITION
+   ======================= */
+.orbit-item {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 120px;
+    height: 120px;
+    margin-left: -60px;
+    margin-top: -60px;
+    offset-path: circle(285px at 50% 50%);
+    offset-rotate: 0deg;
+    animation: orbitMove 35s linear infinite;
+}
+
+.orbit-0 { animation-delay: 0s; }
+.orbit-1 { animation-delay: -7s; }
+.orbit-2 { animation-delay: -14s; }
+.orbit-3 { animation-delay: -21s; }
+.orbit-4 { animation-delay: -28s; }
+
+@keyframes orbitMove {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+}
+
+/* =======================
+   LOGO CARD — Premium Glass
+   ======================= */
+.logo-card {
+    width: 108px;
+    height: 108px;
+    margin: 6px auto;
+    border-radius: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(251, 191, 36, .12),
+            rgba(255, 255, 255, .06)
+        );
+    border: 1px solid rgba(251, 191, 36, .18);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, .25),
+        0 0 0 1px rgba(255, 255, 255, .04) inset,
+        0 1px 0 rgba(255, 255, 255, .06) inset;
+    transition: .5s cubic-bezier(.22, 1, .36, 1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.logo-card:hover {
+    transform: translateY(-8px) scale(1.1) rotate(2deg);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(251, 191, 36, .22),
+            rgba(255, 255, 255, .1)
+        );
+    border-color: rgba(251, 191, 36, .4);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, .35),
+        0 0 30px rgba(251, 191, 36, .12),
+        0 0 0 1px rgba(251, 191, 36, .15) inset,
+        0 1px 0 rgba(255, 255, 255, .1) inset;
+}
+
+.logo-card img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .2));
+}
+
+/* =======================
+   CENTER CARD — Premium
+   ======================= */
+.center-accreditation {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    height: 220px;
+    border-radius: 28px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        linear-gradient(
+            160deg,
+            rgba(255, 191, 72, 0.92),
+            rgba(255, 164, 164, 0.959)
+        );
+    border: 1px solid rgba(255, 255, 255, .3);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, .35),
+        0 0 50px rgba(251, 191, 36, .06),
+        0 0 0 1px rgba(255, 255, 255, .08) inset,
+        0 2px 0 rgba(255, 255, 255, .12) inset;
+    overflow: hidden;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+.center-accreditation:hover {
+    transform: translate(-50%, -50%) translateY(-4px) scale(1.03);
+    box-shadow:
+        0 40px 100px rgba(0, 0, 0, .4),
+        0 0 60px rgba(251, 191, 36, .1),
+        0 0 0 1px rgba(251, 191, 36, .15) inset,
+        0 2px 0 rgba(255, 255, 255, .15) inset;
+    border-color: rgba(251, 191, 36, .25);
+}
+
+.center-shadow {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            ellipse at 30% 15%,
+            rgba(251, 191, 36, .08),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 70% 85%,
+            rgba(96, 165, 250, .05),
+            transparent 50%
+        );
+    pointer-events: none;
+}
+
+.center-accreditation img {
+    position: relative;
+    z-index: 2;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .1));
+}
+
+.center-accreditation h4 {
+    position: relative;
+    z-index: 2;
+    color: #0B1F4D;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 10px 0 0;
+    letter-spacing: -0.3px;
+}
+
+.center-accreditation p {
+    position: relative;
+    z-index: 2;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* =======================
+   RESPONSIVE
+   ======================= */
+@media(max-width: 900px) {
+    .orbit-system {
+        transform: scale(.75);
+    }
+}
+
+@media(max-width: 600px) {
+    .recognition-header h2 {
+        font-size: 30px;
+    }
+
+    .orbit-system {
+        transform: scale(.55);
+    }
+}

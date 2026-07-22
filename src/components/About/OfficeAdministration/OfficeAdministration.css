@@ -1,0 +1,304 @@
+/* ==========================================================================
+   OFFICE ADMINISTRATION — Premium Directory Table
+   Ivory  #FAF8F3 · Charcoal #171717 · Gold #B88A3D · White #FFFFFF
+   ========================================================================== */
+
+.oa {
+  background: #FAF8F3;
+  color: #171717;
+  font-family: 'Share Tech', system-ui, -apple-system, sans-serif;
+}
+
+/* ─── Hero ─── */
+.oa-hero {
+  text-align: center;
+  padding: 110px 24px 56px;
+  background: linear-gradient(180deg, #F0ECE4 0%, #FAF8F3 100%);
+}
+
+.oa-hero-label {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #B88A3D;
+  margin-bottom: 18px;
+}
+
+.oa-hero-line {
+  width: 60px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #B88A3D, transparent);
+  margin: 0 auto 20px;
+  transform-origin: center;
+}
+
+.oa-hero-title {
+  font-size: 42px;
+  font-weight: 800;
+  color: #171717;
+  margin: 0 0 14px;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+}
+
+.oa-hero-subtitle {
+  font-size: 15px;
+  color: #6B665E;
+  margin: 0;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+}
+
+/* ─── Table Section ─── */
+.oa-table-section {
+  padding: 0 40px 100px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.oa-table-wrap {
+  background: #FFFFFF;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(184, 138, 61, 0.12);
+  box-shadow:
+    0 4px 24px rgba(23, 23, 23, 0.04),
+    0 1px 3px rgba(23, 23, 23, 0.06);
+}
+
+/* ─── Desktop Table ─── */
+.oa-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.oa-table thead tr {
+  background: linear-gradient(135deg, rgba(184, 138, 61, 0.07), rgba(184, 138, 61, 0.03));
+  border-bottom: 1px solid rgba(184, 138, 61, 0.15);
+}
+
+.oa-table th {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #B88A3D;
+  padding: 16px 24px;
+  text-align: left;
+}
+
+.oa-th-no    { width: 80px; }
+.oa-th-name  { width: auto; }
+.oa-th-desig { width: 260px; }
+.oa-th-contact { width: 200px; }
+
+/* ─── Table Row ─── */
+.oa-row {
+  position: relative;
+  height: 68px;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.04);
+  transition: background 0.3s ease;
+}
+
+.oa-row:last-child {
+  border-bottom: none;
+}
+
+/* Left gold indicator — hidden by default */
+
+.oa-row:hover {
+  background: rgba(184, 138, 61, 0.03);
+}
+
+.oa-row:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.oa-td-no,
+.oa-td-name,
+.oa-td-desig,
+.oa-td-contact {
+  padding: 0 24px;
+  vertical-align: middle;
+}
+
+/* Serial Number Badge */
+.oa-sno {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(184, 138, 61, 0.3);
+  font-size: 12px;
+  font-weight: 700;
+  color: #B88A3D;
+  letter-spacing: 0.5px;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.oa-row:hover .oa-sno {
+  background: #B88A3D;
+  color: #FFFFFF;
+  border-color: #B88A3D;
+}
+
+/* Name */
+.oa-td-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #171717;
+  letter-spacing: -0.1px;
+}
+
+/* Designation */
+.oa-td-desig {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #6B665E;
+}
+
+/* Contact */
+.oa-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #171717;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.oa-phone:hover {
+  color: #B88A3D;
+}
+
+.oa-phone-icon {
+  width: 16px;
+  height: 16px;
+  color: #B88A3D;
+  flex-shrink: 0;
+  transition: color 0.3s ease;
+}
+
+.oa-phone:hover .oa-phone-icon {
+  color: #8B6520;
+}
+
+/* ─── Mobile Cards ─── */
+.oa-cards {
+  display: none;
+}
+
+/* ─── Responsive — Tablet ─── */
+@media (max-width: 900px) {
+  .oa-table-section {
+    padding: 0 32px 80px;
+  }
+
+  .oa-th-desig {
+    display: none;
+  }
+
+  .oa-td-desig {
+    display: none;
+  }
+
+  .oa-table {
+    table-layout: auto;
+  }
+
+  .oa-th-no    { width: 60px; }
+  .oa-th-contact { width: 160px; }
+}
+
+/* ─── Responsive — Mobile ─── */
+@media (max-width: 640px) {
+  .oa-hero {
+    padding: 56px 20px 40px;
+  }
+
+  .oa-hero-title {
+    font-size: 32px;
+  }
+
+  .oa-table-section {
+    padding: 0 20px 64px;
+  }
+
+  /* Hide desktop table */
+  .oa-table {
+    display: none;
+  }
+
+  /* Show mobile cards */
+  .oa-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: rgba(23, 23, 23, 0.04);
+  }
+
+  .oa-card {
+    background: #FFFFFF;
+    padding: 20px 24px;
+    position: relative;
+    transition: background 0.3s ease;
+  }
+
+  .oa-card::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    bottom: 16px;
+    left: 0;
+    width: 3px;
+    background: #B88A3D;
+    border-radius: 0 3px 3px 0;
+    opacity: 0;
+    transform: scaleY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .oa-card:active {
+    background: rgba(184, 138, 61, 0.03);
+  }
+
+  .oa-card:active::before {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  .oa-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .oa-card-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #171717;
+    margin: 0 0 4px;
+    letter-spacing: -0.1px;
+  }
+
+  .oa-card-role {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #6B665E;
+  }
+}

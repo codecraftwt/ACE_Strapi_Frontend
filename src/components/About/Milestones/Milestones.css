@@ -1,0 +1,828 @@
+/* ==========================================================================
+   MILESTONES — Heritage Tree Timeline
+   Ivory  #FAF8F3 · Charcoal #1C1C1C · Gold #B88A32 · Warm #D4B876
+   ========================================================================== */
+
+.ms {
+  position: relative;
+  background: #FAF8F3;
+  color: #1C1C1C;
+  font-family: 'Share Tech', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+/* ─── Ambient Glows ─── */
+.ms-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(150px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ms-glow-a {
+  width: 700px;
+  height: 700px;
+  top: -250px;
+  right: -200px;
+  background: radial-gradient(circle, rgba(184, 138, 50, 0.06), transparent 70%);
+}
+
+.ms-glow-b {
+  width: 600px;
+  height: 600px;
+  bottom: -150px;
+  left: -150px;
+  background: radial-gradient(circle, rgba(212, 184, 118, 0.05), transparent 70%);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.ms-hero {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 100px 24px 56px;
+  background: linear-gradient(180deg, #EFE9DD 0%, #FAF8F3 100%);
+}
+
+.ms-hero-tag {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  color: #B88A32;
+  margin-bottom: 14px;
+}
+
+.ms-hero-title {
+  font-size: 52px;
+  font-weight: 800;
+  color: #1C1C1C;
+  margin: 0 0 18px;
+  letter-spacing: -1px;
+  line-height: 1.05;
+}
+
+.ms-hero-rule {
+  width: 52px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #B88A32, transparent);
+  margin: 0 auto 18px;
+  transform-origin: center;
+}
+
+.ms-hero-sub {
+  font-size: 14px;
+  font-weight: 400;
+  color: #7A756C;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+/* ─── Loader ─── */
+.ms-loader {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 60px 24px;
+}
+
+.ms-spinner {
+  width: 26px;
+  height: 26px;
+  margin: 0 auto;
+  border: 2.5px solid rgba(184, 138, 50, 0.12);
+  border-top-color: #B88A32;
+  border-radius: 50%;
+  animation: ms-spin 0.65s linear infinite;
+}
+
+@keyframes ms-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ms-err {
+  font-size: 14px;
+  color: #9CA3AF;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TREE SECTION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.ms-tree-section {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+.ms-tree {
+  position: relative;
+}
+
+/* ─── Crown — sits at the tip of the trunk ─── */
+.ms-crown-top {
+   text-align: center;
+  padding-bottom: 55px; /* increased gap before first milestone */
+  margin-top: -40px;    /* moves crown upward */
+  position: relative;
+  z-index: 5;
+}
+
+.ms-crown-stem {
+  width: 2px;
+  height: 32px;
+  margin: 0 auto 16px;
+  background: linear-gradient(180deg, rgba(184, 138, 50, 0.06), rgba(184, 138, 50, 0.35));
+}
+
+.ms-crown-card {
+  text-align: center;
+  padding: 9px 16px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(184, 138, 50, 0.15);
+  border-radius: 16px;
+  box-shadow:
+    0 6px 24px rgba(184, 138, 50, 0.07),
+    0 2px 6px rgba(28, 28, 28, 0.03);
+}
+
+.ms-crown-decor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.ms-crown-hr {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #B88A32);
+}
+
+.ms-crown-decor .ms-crown-hr:last-child {
+  background: linear-gradient(90deg, #B88A32, transparent);
+}
+
+.ms-crown-gem {
+  font-size: 11px;
+  color: #B88A32;
+  line-height: 1;
+}
+
+.ms-crown-text {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+  background: linear-gradient(
+    135deg,
+    #9A7328 0%,
+    #D4B876 25%,
+    #B88A32 50%,
+    #D4B876 75%,
+    #9A7328 100%
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: ms-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes ms-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.ms-crown-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: #9CA3AF;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TRUNK AREA
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.ms-trunk-area {
+  position: relative;
+}
+
+/* ─── Central Trunk ─── */
+.ms-trunk {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.ms-trunk-base {
+  position: absolute;
+  inset: 0;
+  background: rgba(184, 138, 50, 0.06);
+}
+
+.ms-trunk-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(184, 138, 50, 0.45),
+    rgba(184, 138, 50, 0.18)
+  );
+}
+
+/* ─── Branches container — column-reverse so oldest is bottom ─── */
+.ms-branches {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BRANCH (one per milestone)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.ms-branch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 90px;
+}
+
+/* Left branch: card on left, connector goes right to trunk */
+.ms-branch-left {
+  flex-direction: row;
+  padding-right: calc(50% + 14px);
+}
+
+/* Right branch: card on right, connector goes left to trunk */
+.ms-branch-right {
+  flex-direction: row-reverse;
+  padding-left: calc(50% + 14px);
+}
+
+/* ─── Connector line ─── */
+.ms-connector {
+  position: absolute;
+  top: 50%;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(184, 138, 50, 0.25), rgba(184, 138, 50, 0.08));
+  transform: translateY(-50%);
+}
+
+.ms-conn-right {
+  left: 50%;
+  right: calc(50% - 14px);
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(184, 138, 50, 0.08), rgba(184, 138, 50, 0.25));
+}
+
+.ms-conn-left {
+  right: 50%;
+  left: calc(50% - 14px);
+  transform-origin: right center;
+}
+
+/* ─── Node dot on trunk ─── */
+.ms-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FAF8F3;
+  border: 2px solid rgba(184, 138, 50, 0.3);
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+.ms-node-glow {
+  border-color: #B88A32;
+  box-shadow: 0 0 0 5px rgba(184, 138, 50, 0.12), 0 0 12px rgba(184, 138, 50, 0.15);
+}
+
+.ms-card {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+
+/* PREMIUM GLASS CARD */
+
+.ms-card-glass {
+
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.92),
+      rgba(250,248,243,0.75)
+    );
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+
+  border: 1px solid rgba(184,138,50,0.18);
+
+  border-radius: 22px;
+
+
+  padding: 26px 30px;
+
+
+  box-shadow:
+
+    0 12px 35px rgba(28,28,28,0.06),
+
+    0 3px 8px rgba(184,138,50,0.05),
+
+    inset 0 1px 0 rgba(255,255,255,0.8);
+
+
+  transition:
+
+    transform .45s cubic-bezier(.22,1,.36,1),
+
+    box-shadow .45s ease,
+
+    border-color .45s ease;
+
+}
+
+
+
+/* GOLD LIGHT REFLECTION */
+
+.ms-card-glass::before {
+
+  content:"";
+
+  position:absolute;
+
+  top:0;
+
+  left:-120%;
+
+  width:80%;
+
+  height:100%;
+
+
+  background:
+
+    linear-gradient(
+      120deg,
+      transparent,
+      rgba(212,184,118,.25),
+      transparent
+    );
+
+
+  transform:skewX(-25deg);
+
+  transition:.8s;
+
+}
+
+
+.ms-card:hover .ms-card-glass::before {
+
+  left:140%;
+
+}
+
+
+
+/* HOVER */
+
+.ms-card:hover .ms-card-glass {
+
+
+  transform:
+
+    translateY(-8px);
+
+
+  border-color:
+
+    rgba(184,138,50,.35);
+
+
+  box-shadow:
+
+
+    0 25px 55px rgba(28,28,28,.10),
+
+    0 8px 25px rgba(184,138,50,.12);
+
+}
+
+
+
+
+
+/* ACTIVE / LATEST CARD */
+
+
+.ms-card-hot .ms-card-glass {
+
+
+  border:
+
+    1px solid rgba(184,138,50,.45);
+
+
+
+  box-shadow:
+
+
+    0 25px 65px rgba(184,138,50,.18),
+
+    0 10px 30px rgba(28,28,28,.08);
+
+
+
+}
+
+
+
+.ms-card-hot .ms-card-glass::after {
+
+
+  content:"";
+
+  position:absolute;
+
+
+  inset:0;
+
+
+  border-radius:22px;
+
+
+  padding:1px;
+
+
+  background:
+
+    linear-gradient(
+      135deg,
+      #D4B876,
+      transparent,
+      #B88A32
+    );
+
+
+  mask:
+
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+
+  mask-composite: exclude;
+
+
+}
+
+
+
+/* YEAR */
+
+
+.ms-card-year {
+
+
+  display:block;
+
+
+  font-size:36px;
+
+
+  font-weight:900;
+
+
+  letter-spacing:-1.5px;
+
+
+  line-height:1;
+
+
+  margin-bottom:10px;
+
+
+  background:
+
+    linear-gradient(
+      135deg,
+      #E2CB92,
+      #B88A32 45%,
+      #8C651F
+    );
+
+
+  -webkit-background-clip:text;
+
+  -webkit-text-fill-color:transparent;
+
+  background-clip:text;
+
+
+}
+
+
+
+.ms-card-hot .ms-card-year {
+
+
+  font-size:38px;
+
+
+  animation:
+
+    goldPulse 3s ease infinite;
+
+
+}
+
+
+
+
+
+@keyframes goldPulse {
+
+
+0%,100%{
+
+filter:brightness(1);
+
+}
+
+
+50%{
+
+filter:brightness(1.25);
+
+}
+
+
+}
+
+
+
+
+
+/* GOLD DIVIDER */
+
+
+.ms-card-rule {
+
+
+width:34px;
+
+height:2px;
+
+
+margin-bottom:14px;
+
+
+background:
+
+linear-gradient(
+90deg,
+#B88A32,
+#D4B876,
+transparent
+);
+
+
+
+transition:.4s;
+
+
+}
+
+
+.ms-card:hover .ms-card-rule {
+
+width:70px;
+
+}
+
+
+
+.ms-card-hot .ms-card-rule {
+
+width:75px;
+
+}
+
+
+
+
+
+/* DESCRIPTION */
+
+
+.ms-card-desc {
+
+
+font-size:14px;
+
+
+font-weight:500;
+
+
+color:#45413B;
+
+
+line-height:1.7;
+
+
+letter-spacing:.2px;
+
+
+margin:0;
+
+
+}
+
+
+
+.ms-card-hot .ms-card-desc {
+
+
+font-size:15px;
+
+
+color:#1C1C1C;
+
+
+}
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE — Tablet
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 860px) {
+  .ms-tree-section {
+    padding: 0 16px 60px;
+  }
+
+  .ms-branch {
+    height: 82px;
+  }
+
+  .ms-branch-left {
+    padding-right: calc(50% + 10px);
+  }
+
+  .ms-branch-right {
+    padding-left: calc(50% + 10px);
+  }
+
+  .ms-card-glass {
+    padding: 14px 18px;
+  }
+
+  .ms-card-year {
+    font-size: 26px;
+  }
+
+  .ms-card-hot .ms-card-year {
+    font-size: 30px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE — Mobile
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 640px) {
+  .ms-hero {
+    padding: 56px 20px 40px;
+  }
+
+  .ms-hero-tag {
+    font-size: 9px;
+    letter-spacing: 5px;
+  }
+
+  .ms-hero-title {
+    font-size: 34px;
+  }
+
+  .ms-hero-sub {
+    font-size: 13px;
+  }
+
+  .ms-tree-section {
+    padding: 0 12px 50px;
+  }
+
+  /* Trunk to left */
+  .ms-trunk {
+    left: 18px;
+    transform: none;
+  }
+
+  /* All branches: card right, connector left to trunk */
+  .ms-branch,
+  .ms-branch-left,
+  .ms-branch-right {
+    flex-direction: row-reverse;
+    padding-left: 44px;
+    padding-right: 0;
+    height: 76px;
+  }
+
+  .ms-connector,
+  .ms-conn-right,
+  .ms-conn-left {
+    right: auto;
+    left: 18px;
+    width: 26px;
+    background: linear-gradient(90deg, rgba(184, 138, 50, 0.08), rgba(184, 138, 50, 0.25));
+    transform-origin: left center;
+  }
+
+  .ms-node {
+    left: 18px;
+    width: 8px;
+    height: 8px;
+  }
+
+  .ms-node-glow {
+    box-shadow: 0 0 0 4px rgba(184, 138, 50, 0.1), 0 0 10px rgba(184, 138, 50, 0.12);
+  }
+
+  .ms-card-glass {
+    padding: 14px 16px;
+    border-radius: 12px;
+  }
+
+  .ms-card-year {
+    font-size: 22px;
+  }
+
+  .ms-card-hot .ms-card-year {
+    font-size: 26px;
+  }
+
+  .ms-card-desc {
+    font-size: 11.5px;
+  }
+
+  .ms-card-hot .ms-card-desc {
+    font-size: 12.5px;
+  }
+
+  .ms-crown-card {
+    padding: 18px 20px;
+    border-radius: 16px;
+  }
+
+  .ms-crown-text {
+    font-size: 18px;
+    letter-spacing: 3px;
+  }
+
+  .ms-crown-hr {
+    width: 36px;
+  }
+
+  .ms-crown-top {
+    padding-bottom: 14px;
+  }
+
+  .ms-crown-stem {
+    height: 24px;
+    margin-bottom: 12px;
+  }
+}

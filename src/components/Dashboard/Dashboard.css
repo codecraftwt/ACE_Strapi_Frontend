@@ -42,7 +42,7 @@
   color: var(--fd-text);
   position: relative;
   overflow: hidden;
-  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: 'Share Tech', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 [data-theme="dark"] .fd-section {

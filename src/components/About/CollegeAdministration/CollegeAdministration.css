@@ -1,0 +1,244 @@
+/* ==========================================================================
+   COLLEGE ADMINISTRATION — Institutional Luxury Theme
+   Theme:
+   Ivory #FAF8F3
+   Champagne Gold #B88A3D
+   Deep Charcoal #151515
+   Warm Grey #6B665E
+   ========================================================================== */
+.ca {
+  background: #FAF8F3;
+  color: #151515;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+/* ================= HERO ================= */
+.ca-hero {
+  padding: 120px 20px 70px;
+  text-align: center;
+  background:
+    linear-gradient(
+      180deg,
+      #F3EFE7 0%,
+      #FAF8F3 100%
+    );
+  position: relative;
+}
+.ca-hero::after {
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:120px;
+  height:1px;
+  background:#B88A3D;
+}
+.ca-hero-label {
+  font-size:22px;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  color:#B88A3D;
+  font-weight:700;
+  margin-bottom:20px;
+}
+.ca-hero-tagline {
+  font-size:15px;
+  letter-spacing:2px;
+  color:#77716A;
+}
+/* ================= SECTION TITLE ================= */
+.ca-section-label {
+  margin-bottom:55px;
+  text-align:center;
+}
+.ca-section-label span {
+  color:#B88A3D;
+  letter-spacing:4px;
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+}
+/* ================= DIRECTOR FEATURE ================= */
+.ca-director-section {
+ max-width:1180px;
+ margin:auto;
+ padding:20px 40px 90px;
+}
+.ca-director {
+ display:grid;
+ grid-template-columns:420px 1fr;
+ background:#ffffff;
+ border-radius:30px;
+ overflow:hidden;
+ box-shadow:
+ 0 30px 70px rgba(0,0,0,.08);
+ position:relative;
+}
+.ca-director::before {
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:5px;
+background:
+linear-gradient(
+90deg,
+#B88A3D,
+#E6C982
+);
+}
+.ca-director-photo img {
+width:100%;
+height:100%;
+min-height:430px;
+object-fit:cover;
+}
+.ca-director-info {
+padding:65px 60px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+.ca-director-role {
+font-size:11px;
+letter-spacing:4px;
+color:#B88A3D;
+font-weight:700;
+}
+.ca-director-name {
+font-size:34px;
+line-height:1.2;
+margin:15px 0;
+font-weight:800;
+}
+.ca-director-divider {
+width:70px;
+height:2px;
+background:#B88A3D;
+margin-bottom:25px;
+}
+/* ================= GRID ================= */
+.ca-council-section {
+max-width:1180px;
+margin:auto;
+padding:0 40px 120px;
+}
+.ca-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:35px;
+}
+/* ================= CARD ================= */
+.ca-card {
+background:
+rgba(255,255,255,.75);
+border-radius:24px;
+overflow:hidden;
+border:1px solid rgba(184,138,61,.12);
+box-shadow:
+0 15px 35px rgba(0,0,0,.05);
+transition:.45s ease;
+position:relative;
+}
+.ca-card:hover {
+transform:translateY(-10px);
+box-shadow:
+0 25px 60px rgba(0,0,0,.12);
+}
+/* gold side line */
+.ca-card::before {
+content:"";
+position:absolute;
+left:0;
+top:0;
+height:100%;
+width:4px;
+background:#B88A3D;
+transform:scaleY(0);
+transition:.4s;
+}
+.ca-card:hover::before {
+transform:scaleY(1);
+}
+.ca-card-photo {
+background:#eee;
+}
+.ca-card-photo img {
+width:100%;
+aspect-ratio:1/1;
+object-fit:cover;
+transition:.6s ease;
+}
+.ca-card:hover img {
+transform:scale(1.06);
+}
+.ca-card-info {
+padding:30px 25px;
+text-align:center;
+}
+.ca-card-name {
+font-size:17px;
+font-weight:750;
+margin-bottom:12px;
+}
+.ca-card-divider {
+height:2px;
+width:35px;
+background:#B88A3D;
+margin:15px auto;
+transition:.3s;
+}
+.ca-card:hover .ca-card-divider {
+width:65px;
+}
+.ca-card-role {
+font-size:12px;
+letter-spacing:1.5px;
+text-transform:uppercase;
+color:#77716A;
+line-height:1.6;
+}
+/* ================= FALLBACK ================= */
+.ca-photo-fallback {
+height:330px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:
+linear-gradient(
+135deg,
+#151515,
+#3B352D
+);
+color:#E6C982;
+font-size:35px;
+}
+/* ================= RESPONSIVE ================= */
+@media(max-width:1000px){
+.ca-director{
+grid-template-columns:1fr;
+}
+.ca-director-photo img{
+min-height:350px;
+}
+.ca-grid{
+grid-template-columns:repeat(2,1fr);
+}
+}
+@media(max-width:600px){
+.ca-director-section,
+.ca-council-section{
+padding-left:20px;
+padding-right:20px;
+}
+.ca-grid{
+grid-template-columns:1fr;
+}
+.ca-director-info{
+padding:35px 25px;
+}
+.ca-director-name{
+font-size:25px;
+}
+}
