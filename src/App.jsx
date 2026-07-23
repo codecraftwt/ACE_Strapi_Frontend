@@ -50,12 +50,13 @@ import CollegeAdministration from "./components/About/CollegeAdministration/Coll
 import OfficeAdministration from "./components/About/OfficeAdministration/OfficeAdministration";
 import Milestones from "./components/About/Milestones/Milestones";
 import IQAC from "./components/About/IQAC/IQAC";
+import IQACCommittee from "./components/About/IQAC/IQACCommittee";
 import FacultyList from "./components/About/FacultyList";
-import NIRF from "./components/About/NIRF";
+import NIRF from "./components/About/NIRF/NIRF";
 import NBANAAC from "./components/About/NBANAAC";
 import AICTEApproval from "./components/About/AICTEApproval";
 
-import Undergraduate from "./components/Admission/Undergraduate";
+import Undergraduate from "./components/Admission/Undergraduate/Undergraduate";
 import Postgraduate from "./components/Admission/Postgraduate";
 import PhDAdmission from "./components/Admission/PhDAdmission";
 import RulesRegulation from "./components/Admission/RulesRegulation";
@@ -141,6 +142,7 @@ function App() {
             <Route path="/office Administration" element={<OfficeAdministration />} />
             <Route path="/milestones" element={<Milestones />} />
             <Route path="/InternalQAC" element={<IQAC />} />
+            <Route path="/iqac-committee" element={<IQACCommittee />} />
             <Route path="/FacultyList" element={<FacultyList />} />
             <Route path="/nirf" element={<NIRF />} />
             <Route path="/NBA_NAAC" element={<NBANAAC />} />

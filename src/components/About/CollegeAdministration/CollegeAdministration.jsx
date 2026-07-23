@@ -3,45 +3,52 @@ import axios from "axios";
 import { motion } from "framer-motion";
 import config from "../../../config";
 import "./CollegeAdministration.css";
+
 export default function CollegeAdministration() {
   const [people, setPeople] = useState([]);
+
   useEffect(() => {
     async function fetchData() {
       try {
         const { data } = await axios.get(
-          `${config.BASE_URL}/api/about`
+          `${config.BASE_URL}/api/about?populate[collegeAdministration][populate]=*`
         );
-        setPeople(
-          data.data?.collegeAdministration || []
-        );
+        setPeople(data.data?.collegeAdministration || []);
       } catch (err) {
-        console.error(
-          "College Administration fetch error:",
-          err
-        );
+        console.error("College Administration fetch error:", err);
       }
     }
     fetchData();
   }, []);
+
   if (!people.length) return null;
-  const ease = [0.22, 1, 0.36, 1];
-  const rowAnimation = {
-    hidden: {
-      opacity: 0,
-      y: 20
-    },
+
+  const director = people[0];
+  const members = people.slice(1);
+
+  const ease = [0.16, 1, 0.3, 1];
+
+  const stagger = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.07, delayChildren: 0.15 }
+    }
+  };
+
+  const cardUp = {
+    hidden: { opacity: 0, y: 40, scale: 0.95 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: {
-        duration: 0.5,
-        ease
-      }
+      scale: 1,
+      transition: { duration: 0.7, ease }
     }
   };
+
   return (
     <section className="ca">
-      {/* HEADER */}
+      {/* HERO */}
       <div className="ca-hero">
         <motion.span
           className="ca-hero-label"
@@ -51,99 +58,86 @@ export default function CollegeAdministration() {
         >
           Administrative Directory
         </motion.span>
-        <div className="ca-hero-line"></div>
-        <p className="ca-hero-tagline">
-          Office Administration Team
-        </p>
+        <div className="ca-hero-line" />
+        <p className="ca-hero-tagline">Office Administration Team</p>
       </div>
-      {/* CONTENT */}
-      <div className="oa-container">
-        <div className="ca-section-label">
-          <span>
-            Office Administration
-          </span>
+
+      {/* DIRECTOR FEATURE */}
+      {director && (
+        <div className="ca-director-section">
+          <motion.div
+            className="ca-director"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease }}
+          >
+            <div className="ca-director-photo">
+              {director.photo?.url ? (
+                <img
+                  src={`${config.BASE_URL}${director.photo.url}`}
+                  alt={director.photo.alternativeText || director.personName}
+                  loading="lazy"
+                />
+              ) : (
+                <div className="ca-photo-fallback">
+                  {director.personName?.split(" ").map(w => w[0]).join("").slice(0, 2)}
+                </div>
+              )}
+            </div>
+            <div className="ca-director-info">
+              <span className="ca-director-role">{director.designation}</span>
+              <h2 className="ca-director-name">{director.personName}</h2>
+              <div className="ca-director-divider" />
+            </div>
+          </motion.div>
         </div>
-        <motion.div
-          className="oa-table-wrapper"
-          initial={{
-            opacity: 0,
-            y: 30
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0
-          }}
-          viewport={{
-            once: true
-          }}
-          transition={{
-            duration: .7
-          }}
-        >
-          <table className="oa-table">
-            <thead>
-              <tr>
-                <th>
-                  No.
-                </th>
-                <th>
-                  Name
-                </th>
-                <th>
-                  Designation
-                </th>
-                <th>
-                  Contact
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {
-                people.map((person, index) => (
-                  <motion.tr
-                    key={person.id}
-                    variants={rowAnimation}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{
-                      once: true
-                    }}
-                  >
-                    <td>
-                      <span className="oa-number">
-                        {
-                          String(index + 1).padStart(2, "0")
-                        }
-                      </span>
-                    </td>
-                    <td>
-                      <div className="oa-name">
-                        {person.personName}
-                      </div>
-                    </td>
-                    <td>
-                      <span className="oa-designation">
-                        {person.designation}
-                      </span>
-                    </td>
-                    <td>
-                      <a
-                        href={`tel:${person.mobileNo}`}
-                        className="oa-phone"
-                      >
-                        <span>
-                          ☎
-                        </span>
-                        {person.mobileNo}
-                      </a>
-                    </td>
-                  </motion.tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </motion.div>
-      </div>
+      )}
+
+      {/* MEMBERS GRID */}
+      {members.length > 0 && (
+        <div className="ca-council-section">
+          <div className="ca-section-label">
+            <span>College Administration</span>
+          </div>
+
+          <motion.div
+            className="ca-grid"
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-40px" }}
+          >
+            {members.map((person) => (
+              <motion.div
+                className="ca-card"
+                key={person.id}
+                variants={cardUp}
+                whileHover={{ y: -10, transition: { duration: 0.35, ease } }}
+              >
+                <div className="ca-card-photo">
+                  {person.photo?.url ? (
+                    <img
+                      src={`${config.BASE_URL}${person.photo.url}`}
+                      alt={person.photo.alternativeText || person.personName}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="ca-photo-fallback">
+                      {person.personName?.split(" ").map(w => w[0]).join("").slice(0, 2)}
+                    </div>
+                  )}
+                </div>
+                <div className="ca-card-info">
+                  <h3 className="ca-card-name">{person.personName}</h3>
+                  <div className="ca-card-divider" />
+                  <span className="ca-card-role">{person.designation}</span>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      )}
     </section>
   );
 }

@@ -431,3 +431,491 @@
     padding: 14px;
   }
 }
+
+/* ==========================================================================
+   FacultyList · NBA/NAAC · AICTE Approval — Shared PDF-viewer pages
+   Navy #172554 · Orange #F97316 · BG #F8FAFC
+   ========================================================================== */
+
+/* ─── Vars ─── */
+.fl, .bn, .ai {
+  --fl-navy: #172554;
+  --fl-navy-light: #1e3a5f;
+  --fl-orange: #F97316;
+  --fl-bg: #F8FAFC;
+  --fl-card: #FFFFFF;
+  --fl-text: #1E293B;
+  --fl-muted: #64748B;
+  --fl-border: #E2E8F0;
+  --fl-radius: 16px;
+  position: relative;
+  background: var(--fl-bg);
+  color: var(--fl-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+/* ─── Glows ─── */
+.fl-glow, .bn-glow, .ai-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(160px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fl-glow-a, .bn-glow-a, .ai-glow-a {
+  width: 700px; height: 700px;
+  top: -250px; left: -200px;
+  background: radial-gradient(circle, rgba(36,52,109,0.06), transparent 70%);
+}
+
+.fl-glow-b, .bn-glow-b, .ai-glow-b {
+  width: 600px; height: 600px;
+  bottom: -200px; right: -200px;
+  background: radial-gradient(circle, rgba(249,115,22,0.04), transparent 70%);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   HERO (shared by all three pages)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.fl-hero, .bn-hero, .ai-hero {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(135deg, var(--fl-navy) 0%, #0f172a 100%);
+  padding: 48px 40px 52px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.fl-hero-shapes, .bn-hero-shapes, .ai-hero-shapes {
+  position: absolute; inset: 0; pointer-events: none;
+}
+
+.fl-hero-shape, .bn-hero-shape, .ai-hero-shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.07;
+  background: #fff;
+}
+
+.fl-hero-shape-1, .bn-hero-shape-1, .ai-hero-shape-1 {
+  width: 320px; height: 320px; top: -120px; right: -80px;
+}
+
+.fl-hero-shape-2, .bn-hero-shape-2, .ai-hero-shape-2 {
+  width: 200px; height: 200px; bottom: -60px; left: -40px;
+}
+
+.fl-hero-shape-3, .bn-hero-shape-3, .ai-hero-shape-3 {
+  width: 120px; height: 120px; top: 40%; left: 10%;
+}
+
+/* ─── Back btn ─── */
+.fl-back, .bn-back, .ai-back {
+  position: absolute;
+  top: 20px; left: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  padding: 8px 18px 8px 14px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  z-index: 2;
+  backdrop-filter: blur(8px);
+}
+
+.fl-back:hover, .bn-back:hover, .ai-back:hover {
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.25);
+}
+
+/* ─── Tag / Title / Sub ─── */
+.fl-hero-tag, .bn-hero-tag, .ai-hero-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.8);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  padding: 6px 16px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.fl-hero-title, .bn-hero-title, .ai-hero-title {
+  color: #fff;
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin: 0 0 12px;
+  line-height: 1.15;
+}
+
+.fl-hero-sub, .bn-hero-sub, .ai-hero-sub {
+  color: rgba(255,255,255,0.65);
+  font-size: 1rem;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BODY / CARD (FacultyList & NBA/NAAC)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.fl-body, .bn-body {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 48px 32px 40px;
+}
+
+/* ─── Skeleton ─── */
+.fl-skel-bar {
+  height: 18px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--fl-border) 25%, #f1f5f9 50%, var(--fl-border) 75%);
+  background-size: 200% 100%;
+  animation: fl-skel 1.4s ease-in-out infinite;
+  margin-bottom: 12px;
+}
+
+.fl-skel-bar.short { width: 60%; }
+
+@keyframes fl-skel {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Empty ─── */
+.fl-empty, .bn-empty {
+  text-align: center;
+  padding: 64px 24px;
+}
+
+.fl-empty p, .bn-empty p {
+  color: var(--fl-muted);
+  font-size: 1rem;
+  margin-top: 16px;
+}
+
+/* ─── Doc Card ─── */
+.fl-card, .bn-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--fl-card);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius);
+  padding: 28px 32px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+  transition: all 0.3s ease;
+}
+
+.fl-card:hover, .bn-card:hover {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  border-color: var(--fl-orange);
+  transform: translateY(-2px);
+}
+
+.fl-card-icon, .bn-card-icon {
+  flex-shrink: 0;
+  width: 64px; height: 64px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--fl-navy), var(--fl-navy-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.fl-card-info, .bn-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fl-card-title, .bn-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--fl-text);
+  margin: 0 0 4px;
+}
+
+.fl-card-desc, .bn-card-desc {
+  font-size: 0.88rem;
+  color: var(--fl-muted);
+  margin: 0;
+}
+
+.fl-card-actions, .bn-card-actions {
+  flex-shrink: 0;
+  display: flex;
+  gap: 10px;
+}
+
+/* ─── Buttons ─── */
+.fl-btn, .bn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.fl-btn-primary, .bn-btn-primary {
+  background: linear-gradient(135deg, var(--fl-orange), #ea580c);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(249,115,22,0.3);
+}
+
+.fl-btn-primary:hover, .bn-btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(249,115,22,0.4);
+  transform: translateY(-1px);
+}
+
+/* ─── PDF Viewer ─── */
+.fl-viewer, .bn-viewer {
+  margin-top: 32px;
+  background: var(--fl-card);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius);
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+}
+
+.fl-viewer-header, .bn-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--fl-border);
+  background: #fafbfc;
+}
+
+.fl-viewer-header h3, .bn-viewer-header h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--fl-text);
+  margin: 0;
+}
+
+.fl-viewer-open, .bn-viewer-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--fl-orange);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1px solid rgba(249,115,22,0.25);
+  background: rgba(249,115,22,0.06);
+  transition: all 0.2s ease;
+}
+
+.fl-viewer-open:hover, .bn-viewer-open:hover {
+  background: rgba(249,115,22,0.12);
+}
+
+.fl-viewer-frame, .bn-viewer-frame {
+  width: 100%;
+  height: 70vh;
+  min-height: 500px;
+  border: none;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   AICTE APPROVAL — Table Page
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.ai-body {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 32px 60px;
+}
+
+.ai-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--fl-card);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius);
+  padding: 20px 28px;
+  margin-bottom: 32px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+}
+
+.ai-summary-icon {
+  flex-shrink: 0;
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--fl-navy), var(--fl-navy-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.ai-summary-text h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--fl-text);
+  margin: 0 0 2px;
+}
+
+.ai-summary-text p {
+  font-size: 0.85rem;
+  color: var(--fl-muted);
+  margin: 0;
+}
+
+.ai-table-wrap {
+  background: var(--fl-card);
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius);
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+}
+
+.ai-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ai-table thead th {
+  background: var(--fl-navy);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  text-align: left;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.ai-table thead th:last-child {
+  text-align: center;
+  width: 140px;
+}
+
+.ai-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.ai-table tbody tr:not(:last-child) {
+  border-bottom: 1px solid var(--fl-border);
+}
+
+.ai-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.ai-table tbody td {
+  padding: 14px 20px;
+  font-size: 0.92rem;
+  color: var(--fl-text);
+}
+
+.ai-table tbody td:first-child {
+  font-weight: 600;
+  color: var(--fl-muted);
+  width: 70px;
+  text-align: center;
+}
+
+.ai-table tbody td:last-child {
+  text-align: center;
+}
+
+.ai-dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 18px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--fl-orange), #ea580c);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(249,115,22,0.2);
+  transition: all 0.25s ease;
+}
+
+.ai-dl:hover {
+  box-shadow: 0 4px 14px rgba(249,115,22,0.35);
+  transform: translateY(-1px);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .fl-hero, .bn-hero, .ai-hero {
+    padding: 56px 20px 36px;
+  }
+
+  .fl-hero-title, .bn-hero-title, .ai-hero-title {
+    font-size: 1.7rem;
+  }
+
+  .fl-hero-sub, .bn-hero-sub, .ai-hero-sub {
+    font-size: 0.9rem;
+  }
+
+  .fl-back, .bn-back, .ai-back {
+    top: 14px; left: 14px;
+    padding: 6px 14px 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .fl-body, .bn-body, .ai-body {
+    padding: 32px 16px;
+  }
+
+  .fl-card, .bn-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 20px;
+  }
+
+  .fl-card-icon, .bn-card-icon {
+    width: 56px; height: 56px;
+  }
+
+  .ai-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ai-table {
+    min-width: 520px;
+  }
+
+  .fl-viewer-frame, .bn-viewer-frame {
+    height: 50vh;
+    min-height: 350px;
+  }
+}
