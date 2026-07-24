@@ -1,0 +1,506 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   AICTEApproval.css — Glassmorphism, Premium Buttons, Slide Pagination
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Section Root ─── */
+.ai {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+}
+
+/* ─── Glassmorphism Card ─── */
+.ai-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ─── Hero Rule ─── */
+.ai-hero-rule {
+  width: 60px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--fl-orange), #f97316);
+  margin: 0 auto 16px;
+  transform-origin: center;
+}
+
+/* ─── Floating Hero Icons ─── */
+.ai-hero-float {
+  position: absolute;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.ai-hero-float-1 {
+  top: 22%;
+  right: 14%;
+}
+
+.ai-hero-float-2 {
+  bottom: 20%;
+  left: 12%;
+}
+
+/* ─── Body ─── */
+.ai-body {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 32px 64px;
+}
+
+/* ─── Loading ─── */
+.ai-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 56px 0;
+  color: var(--fl-muted, #94a3b8);
+  font-size: 0.88rem;
+}
+
+.ai-spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid rgba(249, 115, 22, 0.15);
+  border-top-color: var(--fl-orange, #f97316);
+  animation: ai-spin 0.75s linear infinite;
+}
+
+@keyframes ai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Empty ─── */
+.ai-empty {
+  text-align: center;
+  padding: 60px 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px dashed rgba(0, 0, 0, 0.08);
+}
+
+.ai-empty p {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  color: var(--fl-muted, #94a3b8);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SUMMARY CARD
+   ═══════════════════════════════════════════════════════════════════════════ */
+.ai-summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-radius: 16px;
+  padding: 22px 28px;
+  margin-bottom: 28px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ai-summary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.ai-summary-icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--fl-orange, #f97316), #ea580c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.3);
+}
+
+.ai-summary-text h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--fl-text, #0f172a);
+  margin: 0 0 3px;
+}
+
+.ai-summary-text p {
+  font-size: 0.82rem;
+  color: var(--fl-muted, #94a3b8);
+  margin: 0;
+}
+
+.ai-summary-badge {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 50px;
+  background: rgba(34, 197, 94, 0.1);
+  color: #16a34a;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TABLE
+   ═══════════════════════════════════════════════════════════════════════════ */
+.ai-table-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.ai-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* ─── Thead ─── */
+.ai-table thead tr {
+  background: linear-gradient(135deg, var(--fl-orange, #f97316), #ea580c);
+}
+
+.ai-table thead th {
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  text-align: left;
+  border: none;
+  position: relative;
+}
+
+.ai-table thead th::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.ai-th-num {
+  width: 70px;
+  text-align: center;
+}
+
+.ai-th-action {
+  width: 150px;
+  text-align: center;
+}
+
+/* ─── Tbody Rows — Glassmorphism Hover ─── */
+.ai-table tbody tr {
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.ai-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 0 0 1px rgba(249, 115, 22, 0.08),
+    0 4px 20px rgba(0, 0, 0, 0.04);
+  transform: translateX(4px);
+}
+
+.ai-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* ─── Cells ─── */
+.ai-table tbody td {
+  padding: 14px 20px;
+  font-size: 0.9rem;
+  color: var(--fl-text, #0f172a);
+  vertical-align: middle;
+}
+
+/* Number Badge */
+.ai-num-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(249, 115, 22, 0.07);
+  color: var(--fl-orange, #f97316);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.ai-td-num {
+  text-align: center;
+}
+
+/* Year */
+.ai-year-text {
+  font-weight: 500;
+  color: var(--fl-text, #0f172a);
+}
+
+.ai-td-year {
+  padding-left: 16px;
+}
+
+/* Action cell */
+.ai-td-action {
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DOWNLOAD BUTTON — Modern / Minimal / Premium
+   ═══════════════════════════════════════════════════════════════════════════ */
+.ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  color: var(--fl-orange, #f97316);
+  background: rgba(249, 115, 22, 0.06);
+  border: 1.5px solid rgba(249, 115, 22, 0.18);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ai-btn:hover {
+  background: linear-gradient(135deg, var(--fl-orange, #f97316), #ea580c);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.3);
+}
+
+.ai-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.ai-btn:hover svg {
+  transform: translateY(2px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PAGINATION
+   ═══════════════════════════════════════════════════════════════════════════ */
+.ai-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 0;
+}
+
+/* Nav Buttons (prev / next) */
+.ai-page-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  color: var(--fl-text, #0f172a);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ai-page-btn:hover:not(:disabled) {
+  background: var(--fl-orange, #f97316);
+  border-color: var(--fl-orange, #f97316);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.ai-page-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Page Dots */
+.ai-page-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.ai-page-dot span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--fl-muted, #94a3b8);
+  transition: color 0.25s ease;
+}
+
+.ai-page-dot:hover {
+  border-color: rgba(249, 115, 22, 0.2);
+  background: rgba(249, 115, 22, 0.05);
+  transform: translateY(-1px);
+}
+
+.ai-page-dot:hover span {
+  color: var(--fl-orange, #f97316);
+}
+
+.ai-page-active {
+  background: linear-gradient(135deg, var(--fl-orange, #f97316), #ea580c) !important;
+  border-color: transparent !important;
+  box-shadow: 0 3px 12px rgba(249, 115, 22, 0.3);
+  transform: translateY(-1px);
+}
+
+.ai-page-active span {
+  color: #fff !important;
+}
+
+/* Page Info Text */
+.ai-page-info {
+  margin-left: 12px;
+  font-size: 0.76rem;
+  color: var(--fl-muted, #94a3b8);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .ai-body {
+    padding: 28px 16px 48px;
+  }
+
+  .ai-summary {
+    flex-wrap: wrap;
+    padding: 18px 20px;
+    gap: 12px;
+  }
+
+  .ai-summary-badge {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+    margin-top: 4px;
+  }
+
+  .ai-table tbody td,
+  .ai-table thead th {
+    padding: 12px 14px;
+  }
+
+  .ai-hero-float {
+    display: none;
+  }
+
+  .ai-num-badge {
+    width: 28px;
+    height: 28px;
+    font-size: 0.72rem;
+  }
+
+  .ai-btn {
+    padding: 7px 14px;
+    font-size: 0.74rem;
+  }
+
+  .ai-page-info {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 540px) {
+  .ai-table thead th,
+  .ai-table tbody td {
+    padding: 10px 10px;
+  }
+
+  .ai-th-num {
+    width: 50px;
+  }
+
+  .ai-th-action {
+    width: 120px;
+  }
+
+  .ai-td-year {
+    font-size: 0.84rem;
+  }
+
+  .ai-btn svg {
+    display: none;
+  }
+
+  .ai-page-dot {
+    width: 30px;
+    height: 30px;
+  }
+
+  .ai-page-dot span {
+    font-size: 0.72rem;
+  }
+}

@@ -1,4 +1,4 @@
-import ComingSoon from "../ComingSoon/ComingSoon";
+import PhD from "./PhD/PhD";
 export default function RulesRegulation() {
-  return <ComingSoon title="Rules &amp; Regulation" section="Admission > Ph.D Program" icon="📜" />;
+  return <PhD initialTab="rules" />;
 }

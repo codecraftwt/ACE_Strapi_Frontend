@@ -7,7 +7,7 @@ const stagger = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.04, delayChildren: 0.1 },
+    transition: { staggerChildren: 0.1, delayChildren: 0.15 },
   },
 };
 
@@ -26,13 +26,13 @@ export default function NAACRecords({ records }) {
 
   return (
     <section className="iq-naac">
-      {/* Banner Header */}
+      {/* Banner Header — White + Orange */}
       <motion.div
-        className="iq-naac-banner"
-        initial={{ opacity: 0, y: 20 }}
+        className="iq-naac-banner iq-naac-orange"
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6, ease }}
+        transition={{ duration: 0.65, ease }}
       >
         <div className="iq-naac-banner-bg">
           <div className="iq-naac-shape iq-naac-shape-1" />
@@ -48,11 +48,19 @@ export default function NAACRecords({ records }) {
           <div>
             <h2 className="iq-naac-banner-title">NAAC Records</h2>
             <p className="iq-naac-banner-sub">
-              National Assessment and Accreditation Council — Certificates, Reports & Quality Documents
+              Access accreditation reports, certificates, SSR documents, AQAR reports, committee reports, feedback reports and supporting files.
             </p>
           </div>
         </div>
-        <span className="iq-naac-banner-count">{records.length} Documents</span>
+        <div className="iq-naac-banner-right">
+          <span className="iq-naac-banner-count">{records.length} Documents</span>
+          <button className="iq-naac-browse-btn">
+            Browse Repository
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
       </motion.div>
 
       {/* Documents Grid */}
@@ -75,12 +83,12 @@ export default function NAACRecords({ records }) {
           return (
             <motion.a
               key={rec.id || i}
-              className="iq-naac-card"
+              className="iq-naac-card iq-naac-card-orange"
               href={href}
               target="_blank"
               rel="noopener noreferrer"
               variants={cardUp}
-              whileHover={{ y: -5, transition: { duration: 0.25 } }}
+              whileHover={{ y: -5, scale: 1.02, transition: { duration: 0.3, ease } }}
             >
               <span className="iq-naac-num">{String(i + 1).padStart(2, "0")}</span>
               <div className="iq-naac-card-body">
@@ -91,7 +99,7 @@ export default function NAACRecords({ records }) {
               </div>
               <div className="iq-naac-card-arrow">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
                   <polyline points="15 3 21 3 21 9" />
                   <line x1="10" y1="14" x2="21" y2="3" />
                 </svg>

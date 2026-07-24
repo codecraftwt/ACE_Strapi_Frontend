@@ -57,7 +57,7 @@ import NBANAAC from "./components/About/NBANAAC";
 import AICTEApproval from "./components/About/AICTEApproval";
 
 import Undergraduate from "./components/Admission/Undergraduate/Undergraduate";
-import Postgraduate from "./components/Admission/Postgraduate";
+import Postgraduate from "./components/Admission/Postgraduate/Postgraduate";
 import PhDAdmission from "./components/Admission/PhDAdmission";
 import RulesRegulation from "./components/Admission/RulesRegulation";
 import PhDResearchCenter from "./components/Admission/PhDResearchCenter";

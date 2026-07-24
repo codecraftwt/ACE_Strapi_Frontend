@@ -1,4 +1,4 @@
-import ComingSoon from "../ComingSoon/ComingSoon";
+import PhD from "./PhD/PhD";
 export default function PhDAdmission() {
-  return <ComingSoon title="Ph.D Program" section="Admission" icon="🔬" />;
+  return <PhD initialTab="admission" />;
 }

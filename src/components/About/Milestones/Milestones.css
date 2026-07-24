@@ -1,12 +1,12 @@
 /* ==========================================================================
    MILESTONES — Heritage Tree Timeline
-   Ivory  #FAF8F3 · Charcoal #1C1C1C · Gold #B88A32 · Warm #D4B876
+   White #FFFFFF · Orange #F97316 · Dark Orange #EA580C · Light #FFF7ED
    ========================================================================== */
 
 .ms {
   position: relative;
-  background: #FAF8F3;
-  color: #1C1C1C;
+  background: #FFFFFF;
+  color: #1B2430;
   font-family: 'Share Tech', system-ui, -apple-system, sans-serif;
   overflow: hidden;
 }
@@ -25,7 +25,7 @@
   height: 700px;
   top: -250px;
   right: -200px;
-  background: radial-gradient(circle, rgba(184, 138, 50, 0.06), transparent 70%);
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.06), transparent 70%);
 }
 
 .ms-glow-b {
@@ -33,7 +33,7 @@
   height: 600px;
   bottom: -150px;
   left: -150px;
-  background: radial-gradient(circle, rgba(212, 184, 118, 0.05), transparent 70%);
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.05), transparent 70%);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -45,7 +45,7 @@
   z-index: 1;
   text-align: center;
   padding: 100px 24px 56px;
-  background: linear-gradient(180deg, #EFE9DD 0%, #FAF8F3 100%);
+  background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%);
 }
 
 .ms-hero-tag {
@@ -54,14 +54,14 @@
   font-weight: 700;
   letter-spacing: 7px;
   text-transform: uppercase;
-  color: #B88A32;
+  color: #F97316;
   margin-bottom: 14px;
 }
 
 .ms-hero-title {
   font-size: 52px;
   font-weight: 800;
-  color: #1C1C1C;
+  color: #1B2430;
   margin: 0 0 18px;
   letter-spacing: -1px;
   line-height: 1.05;
@@ -70,7 +70,7 @@
 .ms-hero-rule {
   width: 52px;
   height: 1.5px;
-  background: linear-gradient(90deg, transparent, #B88A32, transparent);
+  background: linear-gradient(90deg, transparent, #F97316, transparent);
   margin: 0 auto 18px;
   transform-origin: center;
 }
@@ -78,7 +78,7 @@
 .ms-hero-sub {
   font-size: 14px;
   font-weight: 400;
-  color: #7A756C;
+  color: #5E6C7B;
   margin: 0;
   letter-spacing: 0.5px;
 }
@@ -95,8 +95,8 @@
   width: 26px;
   height: 26px;
   margin: 0 auto;
-  border: 2.5px solid rgba(184, 138, 50, 0.12);
-  border-top-color: #B88A32;
+  border: 2.5px solid rgba(249, 115, 22, 0.12);
+  border-top-color: #F97316;
   border-radius: 50%;
   animation: ms-spin 0.65s linear infinite;
 }
@@ -107,7 +107,7 @@
 
 .ms-err {
   font-size: 14px;
-  color: #9CA3AF;
+  color: #5E6C7B;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -129,8 +129,8 @@
 /* ─── Crown — sits at the tip of the trunk ─── */
 .ms-crown-top {
    text-align: center;
-  padding-bottom: 55px; /* increased gap before first milestone */
-  margin-top: -40px;    /* moves crown upward */
+  padding-bottom: 55px;
+  margin-top: -40px;
   position: relative;
   z-index: 5;
 }
@@ -139,7 +139,7 @@
   width: 2px;
   height: 32px;
   margin: 0 auto 16px;
-  background: linear-gradient(180deg, rgba(184, 138, 50, 0.06), rgba(184, 138, 50, 0.35));
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.06), rgba(249, 115, 22, 0.35));
 }
 
 .ms-crown-card {
@@ -148,11 +148,11 @@
   background: rgba(255, 255, 255, 0.65);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(184, 138, 50, 0.15);
+  border: 1px solid rgba(249, 115, 22, 0.12);
   border-radius: 16px;
   box-shadow:
-    0 6px 24px rgba(184, 138, 50, 0.07),
-    0 2px 6px rgba(28, 28, 28, 0.03);
+    0 6px 24px rgba(249, 115, 22, 0.07),
+    0 2px 6px rgba(27, 36, 48, 0.03);
 }
 
 .ms-crown-decor {
@@ -166,16 +166,16 @@
 .ms-crown-hr {
   width: 40px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #B88A32);
+  background: linear-gradient(90deg, transparent, #F97316);
 }
 
 .ms-crown-decor .ms-crown-hr:last-child {
-  background: linear-gradient(90deg, #B88A32, transparent);
+  background: linear-gradient(90deg, #F97316, transparent);
 }
 
 .ms-crown-gem {
   font-size: 11px;
-  color: #B88A32;
+  color: #F97316;
   line-height: 1;
 }
 
@@ -185,30 +185,13 @@
   letter-spacing: 4px;
   text-transform: uppercase;
   margin: 0 0 10px;
-  background: linear-gradient(
-    135deg,
-    #9A7328 0%,
-    #D4B876 25%,
-    #B88A32 50%,
-    #D4B876 75%,
-    #9A7328 100%
-  );
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: ms-shimmer 3s ease-in-out infinite;
-}
-
-@keyframes ms-shimmer {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  color: #F97316;
 }
 
 .ms-crown-sub {
   font-size: 11px;
   font-weight: 500;
-  color: #9CA3AF;
+  color: #5E6C7B;
   letter-spacing: 4px;
   text-transform: uppercase;
   margin: 0;
@@ -236,7 +219,7 @@
 .ms-trunk-base {
   position: absolute;
   inset: 0;
-  background: rgba(184, 138, 50, 0.06);
+  background: rgba(249, 115, 22, 0.06);
 }
 
 .ms-trunk-fill {
@@ -246,8 +229,8 @@
   width: 100%;
   background: linear-gradient(
     180deg,
-    rgba(184, 138, 50, 0.45),
-    rgba(184, 138, 50, 0.18)
+    rgba(249, 115, 22, 0.45),
+    rgba(249, 115, 22, 0.18)
   );
 }
 
@@ -288,21 +271,23 @@
   position: absolute;
   top: 50%;
   height: 1.5px;
-  background: linear-gradient(90deg, rgba(184, 138, 50, 0.25), rgba(184, 138, 50, 0.08));
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.25), rgba(249, 115, 22, 0.08));
   transform: translateY(-50%);
 }
 
+/* Left branch connector: card(←) → center(●) */
 .ms-conn-right {
+  left: calc(50% - 14px);
+  right: 50%;
+  transform-origin: right center;
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.08), rgba(249, 115, 22, 0.25));
+}
+
+/* Right branch connector: center(●) → card(→) */
+.ms-conn-left {
   left: 50%;
   right: calc(50% - 14px);
   transform-origin: left center;
-  background: linear-gradient(90deg, rgba(184, 138, 50, 0.08), rgba(184, 138, 50, 0.25));
-}
-
-.ms-conn-left {
-  right: 50%;
-  left: calc(50% - 14px);
-  transform-origin: right center;
 }
 
 /* ─── Node dot on trunk ─── */
@@ -313,16 +298,16 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #FAF8F3;
-  border: 2px solid rgba(184, 138, 50, 0.3);
+  background: #FFFFFF;
+  border: 2px solid rgba(249, 115, 22, 0.3);
   transform: translate(-50%, -50%);
   z-index: 3;
   transition: border-color 0.4s, box-shadow 0.4s;
 }
 
 .ms-node-glow {
-  border-color: #B88A32;
-  box-shadow: 0 0 0 5px rgba(184, 138, 50, 0.12), 0 0 12px rgba(184, 138, 50, 0.15);
+  border-color: #F97316;
+  box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.12), 0 0 12px rgba(249, 115, 22, 0.15);
 }
 
 .ms-card {
@@ -331,361 +316,130 @@
   position: relative;
 }
 
-
 /* PREMIUM GLASS CARD */
-
 .ms-card-glass {
-
   position: relative;
   overflow: hidden;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255,255,255,0.92),
-      rgba(250,248,243,0.75)
-    );
-
+  background: linear-gradient(145deg, rgba(255,255,255,0.92), rgba(255,247,237,0.75));
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-
-
-  border: 1px solid rgba(184,138,50,0.18);
-
+  border: 1px solid rgba(249,115,22,0.12);
   border-radius: 22px;
-
-
   padding: 26px 30px;
-
-
   box-shadow:
-
-    0 12px 35px rgba(28,28,28,0.06),
-
-    0 3px 8px rgba(184,138,50,0.05),
-
+    0 12px 35px rgba(27,36,48,0.06),
+    0 3px 8px rgba(249,115,22,0.05),
     inset 0 1px 0 rgba(255,255,255,0.8);
-
-
   transition:
-
     transform .45s cubic-bezier(.22,1,.36,1),
-
     box-shadow .45s ease,
-
     border-color .45s ease;
-
 }
 
-
-
-/* GOLD LIGHT REFLECTION */
-
+/* ORANGE LIGHT REFLECTION */
 .ms-card-glass::before {
-
   content:"";
-
   position:absolute;
-
   top:0;
-
   left:-120%;
-
   width:80%;
-
   height:100%;
-
-
-  background:
-
-    linear-gradient(
-      120deg,
-      transparent,
-      rgba(212,184,118,.25),
-      transparent
-    );
-
-
+  background: linear-gradient(120deg, transparent, rgba(249,115,22,.08), transparent);
   transform:skewX(-25deg);
-
   transition:.8s;
-
 }
-
 
 .ms-card:hover .ms-card-glass::before {
-
   left:140%;
-
 }
-
-
 
 /* HOVER */
-
 .ms-card:hover .ms-card-glass {
-
-
-  transform:
-
-    translateY(-8px);
-
-
-  border-color:
-
-    rgba(184,138,50,.35);
-
-
+  transform: translateY(-8px);
+  border-color: rgba(249,115,22,.25);
   box-shadow:
-
-
-    0 25px 55px rgba(28,28,28,.10),
-
-    0 8px 25px rgba(184,138,50,.12);
-
+    0 25px 55px rgba(27,36,48,.10),
+    0 8px 25px rgba(249,115,22,.12);
 }
-
-
-
-
 
 /* ACTIVE / LATEST CARD */
-
-
 .ms-card-hot .ms-card-glass {
-
-
-  border:
-
-    1px solid rgba(184,138,50,.45);
-
-
-
+  border: 1px solid rgba(249,115,22,.35);
   box-shadow:
-
-
-    0 25px 65px rgba(184,138,50,.18),
-
-    0 10px 30px rgba(28,28,28,.08);
-
-
-
+    0 25px 65px rgba(249,115,22,.18),
+    0 10px 30px rgba(27,36,48,.08);
 }
-
-
 
 .ms-card-hot .ms-card-glass::after {
-
-
   content:"";
-
   position:absolute;
-
-
   inset:0;
-
-
   border-radius:22px;
-
-
   padding:1px;
-
-
-  background:
-
-    linear-gradient(
-      135deg,
-      #D4B876,
-      transparent,
-      #B88A32
-    );
-
-
+  background: linear-gradient(135deg, #FFF7ED, transparent, #F97316);
   mask:
-
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
-
-
   mask-composite: exclude;
-
-
 }
-
-
 
 /* YEAR */
-
-
 .ms-card-year {
-
-
   display:block;
-
-
   font-size:36px;
-
-
   font-weight:900;
-
-
   letter-spacing:-1.5px;
-
-
   line-height:1;
-
-
   margin-bottom:10px;
-
-
-  background:
-
-    linear-gradient(
-      135deg,
-      #E2CB92,
-      #B88A32 45%,
-      #8C651F
-    );
-
-
-  -webkit-background-clip:text;
-
-  -webkit-text-fill-color:transparent;
-
-  background-clip:text;
-
-
+  color: #F97316;
 }
-
-
 
 .ms-card-hot .ms-card-year {
-
-
   font-size:38px;
-
-
-  animation:
-
-    goldPulse 3s ease infinite;
-
-
+  animation: goldPulse 3s ease infinite;
 }
-
-
-
-
 
 @keyframes goldPulse {
-
-
-0%,100%{
-
-filter:brightness(1);
-
+  0%,100%{
+    filter:brightness(1);
+  }
+  50%{
+    filter:brightness(1.25);
+  }
 }
 
-
-50%{
-
-filter:brightness(1.25);
-
-}
-
-
-}
-
-
-
-
-
-/* GOLD DIVIDER */
-
-
+/* ORANGE DIVIDER */
 .ms-card-rule {
-
-
-width:34px;
-
-height:2px;
-
-
-margin-bottom:14px;
-
-
-background:
-
-linear-gradient(
-90deg,
-#B88A32,
-#D4B876,
-transparent
-);
-
-
-
-transition:.4s;
-
-
+  width:34px;
+  height:2px;
+  margin-bottom:14px;
+  background: linear-gradient(90deg, #F97316, #EA580C, transparent);
+  transition:.4s;
 }
-
 
 .ms-card:hover .ms-card-rule {
-
-width:70px;
-
+  width:70px;
 }
-
-
 
 .ms-card-hot .ms-card-rule {
-
-width:75px;
-
+  width:75px;
 }
-
-
-
-
 
 /* DESCRIPTION */
-
-
 .ms-card-desc {
-
-
-font-size:14px;
-
-
-font-weight:500;
-
-
-color:#45413B;
-
-
-line-height:1.7;
-
-
-letter-spacing:.2px;
-
-
-margin:0;
-
-
+  font-size:14px;
+  font-weight:500;
+  color:#5E6C7B;
+  line-height:1.7;
+  letter-spacing:.2px;
+  margin:0;
 }
-
-
 
 .ms-card-hot .ms-card-desc {
-
-
-font-size:15px;
-
-
-color:#1C1C1C;
-
-
+  font-size:15px;
+  color:#1B2430;
 }
+
 /* ═══════════════════════════════════════════════════════════════════════════
    RESPONSIVE — Tablet
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -768,7 +522,7 @@ color:#1C1C1C;
     right: auto;
     left: 18px;
     width: 26px;
-    background: linear-gradient(90deg, rgba(184, 138, 50, 0.08), rgba(184, 138, 50, 0.25));
+    background: linear-gradient(90deg, rgba(249, 115, 22, 0.08), rgba(249, 115, 22, 0.25));
     transform-origin: left center;
   }
 
@@ -779,7 +533,7 @@ color:#1C1C1C;
   }
 
   .ms-node-glow {
-    box-shadow: 0 0 0 4px rgba(184, 138, 50, 0.1), 0 0 10px rgba(184, 138, 50, 0.12);
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1), 0 0 10px rgba(249, 115, 22, 0.12);
   }
 
   .ms-card-glass {

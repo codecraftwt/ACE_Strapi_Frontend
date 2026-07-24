@@ -75,15 +75,15 @@ export default function IQACResourceCards({
             return (
               <motion.a
                 key={res.id}
-                className={`iq-res-card ${isActive ? "iq-res-card-active" : ""}`}
+                className={`iq-res-card iq-glass ${isActive ? "iq-res-card-active" : ""}`}
                 href={minutesHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08, ease }}
-                whileHover={{ y: -4, transition: { duration: 0.25 } }}
+                transition={{ duration: 0.5, delay: i * 0.1, ease }}
+                whileHover={{ y: -6, scale: 1.02, transition: { duration: 0.3, ease } }}
               >
                 <div className="iq-res-icon">{res.icon}</div>
                 <div className="iq-res-info">
@@ -105,12 +105,12 @@ export default function IQACResourceCards({
           return (
             <motion.div
               key={res.id}
-              className={`iq-res-card ${isActive ? "iq-res-card-active" : ""}`}
+              className={`iq-res-card iq-glass ${isActive ? "iq-res-card-active" : ""}`}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08, ease }}
-              whileHover={{ y: -4, transition: { duration: 0.25 } }}
+              transition={{ duration: 0.5, delay: i * 0.1, ease }}
+              whileHover={{ y: -6, scale: 1.02, transition: { duration: 0.3, ease } }}
               onClick={handleClick}
             >
               <div className="iq-res-icon">{res.icon}</div>

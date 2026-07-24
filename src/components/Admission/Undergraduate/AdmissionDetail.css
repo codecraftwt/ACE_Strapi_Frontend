@@ -1,0 +1,205 @@
+/* ==========================================================================
+   Undergraduate Admission — Detail Page
+   ========================================================================== */
+
+/* ─── Detail Hero Inner ─── */
+.ug-detail-hero-inner {
+  position: relative; z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.ug-detail-title {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 16px 0 0;
+  line-height: 1.15;
+}
+
+.ug-detail-rule {
+  width: 50px; height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--ug-orange), var(--ug-orange-deep));
+  margin-top: 12px;
+  transform-origin: left;
+}
+
+.ug-detail-sub {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.95rem;
+  margin: 8px 0 0;
+}
+
+/* ─── Back Button ─── */
+.ug-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.8);
+  padding: 8px 20px 8px 14px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(6px);
+  position: relative;
+  z-index: 10;
+}
+
+.ug-back:hover {
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DETAIL BODY
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.ug-detail-body {
+  padding: 40px 0 64px;
+}
+
+/* ─── Tabs / Pills ─── */
+.ug-tabs-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.ug-pill {
+  padding: 10px 26px;
+  border-radius: 50px;
+  border: 1.5px solid var(--ug-border);
+  background: var(--ug-card);
+  color: var(--ug-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+
+.ug-pill:hover {
+  border-color: var(--ug-navy);
+  color: var(--ug-navy);
+}
+
+.ug-pill-active {
+  background: var(--ug-navy);
+  color: #fff;
+  border-color: var(--ug-navy);
+  box-shadow: 0 4px 14px rgba(23,37,84,0.2);
+}
+
+/* ─── Documents Section ─── */
+.ug-docs-section {
+  background: var(--ug-card);
+  border: 1px solid var(--ug-border);
+  border-radius: var(--ug-radius);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.ug-docs-header {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--ug-border);
+  background: #fafbfc;
+}
+
+.ug-docs-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ug-text);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ug-docs-count {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ug-muted);
+  background: var(--ug-alt);
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+
+.ug-docs-list {
+  padding: 12px 16px 16px;
+}
+
+/* ─── Doc Card ─── */
+.ug-doc {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--ug-radius-xs);
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.ug-doc:not(.ug-doc-disabled):hover {
+  background: var(--ug-alt);
+}
+
+.ug-doc-icon {
+  flex-shrink: 0;
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  background: rgba(249,115,22,0.06);
+  color: var(--ug-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ug-doc-disabled .ug-doc-icon {
+  background: rgba(0,0,0,0.03);
+  color: var(--ug-muted);
+}
+
+.ug-doc-title {
+  flex: 1;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ug-text);
+}
+
+.ug-doc-disabled .ug-doc-title {
+  color: var(--ug-muted);
+}
+
+.ug-doc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ug-orange);
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .ug-detail-title { font-size: 1.5rem; }
+  .ug-detail-body { padding: 28px 0 48px; }
+
+  .ug-tabs-bar { gap: 8px; }
+  .ug-pill { padding: 8px 20px; font-size: 0.82rem; }
+}
+
+@media (max-width: 480px) {
+  .ug-detail-title { font-size: 1.3rem; }
+}

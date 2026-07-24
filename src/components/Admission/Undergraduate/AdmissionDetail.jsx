@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import "./AdmissionDetail.css";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -83,6 +84,12 @@ export default function AdmissionDetail({ yearData, activeTab, setActiveTab, onB
           >
             Admission {yearData.year}
           </motion.h1>
+          <motion.div
+            className="ug-detail-rule"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.5, delay: 0.2, ease }}
+          />
         </div>
       </div>
 
