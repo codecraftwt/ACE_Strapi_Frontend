@@ -16,6 +16,14 @@ import {
   HiOutlineChevronLeft,
   HiOutlineChevronRight,
   HiOutlineXMark,
+  HiOutlineSparkles,
+  HiOutlineLink,
+  HiOutlineRectangleStack,
+  HiOutlineArrowRight,
+  HiOutlinePlay,
+  HiOutlinePause,
+  HiOutlineRocketLaunch,
+  HiOutlineBolt,
   HiPlus,
   HiMinus,
 } from "react-icons/hi2";
@@ -24,26 +32,33 @@ import { DepartmentsSkeleton } from "../Loader/Loader";
 import "./DepartmentDetail.css";
 
 function extractText(blocks) {
-  return blocks
-    ?.filter((b) => b.type === "paragraph")
-    .flatMap((b) => b.children)
-    .filter((c) => c.type === "text" && c.text.trim())
-    .map((c) => c.text)
-    .join(" ") || "";
+  return (
+    blocks
+      ?.filter((b) => b.type === "paragraph")
+      .map((b) =>
+        b.children
+          .filter((c) => c.type === "text" && c.text.trim())
+          .map((c) => c.text)
+          .join("")
+      )
+      .filter(Boolean)
+      .join("\n\n") || ""
+  );
 }
 
 function extractList(blocks) {
-  const items = blocks
-    ?.filter((b) => b.type === "paragraph")
-    .flatMap((b) =>
-      b.children
-        .filter((c) => c.type === "text")
-        .map((c) => c.text)
-        .join("")
-        .split(/[•\n\r]+|(?:\s*,\s*(?=[A-Z]))/)
-        .map((s) => s.replace(/^[\s•\-*,]+|[\s•\-*,]+$/g, "").trim())
-        .filter(Boolean)
-    ) || [];
+  const items =
+    blocks
+      ?.filter((b) => b.type === "paragraph")
+      .flatMap((b) =>
+        b.children
+          .filter((c) => c.type === "text")
+          .map((c) => c.text)
+          .join("")
+          .split(/[•\n\r]+|(?:\s*,\s*(?=[A-Z]))/)
+          .map((s) => s.replace(/^[\s•\-*,]+|[\s•\-*,]+$/g, "").trim())
+          .filter(Boolean)
+      ) || [];
 
   if (items.length === 1 && /[•\n\r,]/.test(items[0])) {
     return items[0]
@@ -55,15 +70,16 @@ function extractList(blocks) {
   return items;
 }
 
-// ─── Variants ──────────────────────────────────────────
+const EASE = [0.22, 1, 0.36, 1];
+
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
 };
 
 const sectionFade = {
   hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
 };
 
 const stagger = {
@@ -73,7 +89,7 @@ const stagger = {
 
 const itemFade = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } },
 };
 
 const scaleIn = {
@@ -81,11 +97,25 @@ const scaleIn = {
   visible: (i) => ({
     opacity: 1,
     scale: 1,
-    transition: { delay: i * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.45, delay: (i || 0) * 0.08, ease: EASE },
   }),
 };
 
-// ─── CountUp ────────────────────────────────────────────
+const bannerSlide = {
+  enter: (dir) => ({ x: dir > 0 ? 400 : -400, opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  exit: (dir) => ({ x: dir > 0 ? -400 : 400, opacity: 0 }),
+};
+
+const KEN_BURNS_VARIANTS = [
+  { scale: 1.12, x: "2%", y: "1%" },
+  { scale: 1.1, x: "-1%", y: "2%" },
+  { scale: 1.15, x: "1%", y: "-1%" },
+  { scale: 1.08, x: "-2%", y: "1%" },
+  { scale: 1.12, x: "1%", y: "2%" },
+  { scale: 1.1, x: "-1%", y: "-1%" },
+];
+
 function CountUp({ end, duration = 1400 }) {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
@@ -117,29 +147,49 @@ function CountUp({ end, duration = 1400 }) {
   return <span ref={ref}>{count}</span>;
 }
 
-// ─── Component ─────────────────────────────────────────
 export default function DepartmentDetail() {
-  const { id } = useParams();
+  const { "*": urlPath } = useParams();
+  const deptUrl = urlPath ? `/${urlPath}` : "";
   const [dept, setDept] = useState(null);
+  const [deptDocumentId, setDeptDocumentId] = useState(null);
   const [faculties, setFaculties] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
+  const [notFound, setNotFound] = useState(false);
   const [lightbox, setLightbox] = useState(null);
   const [lbIndex, setLbIndex] = useState(0);
-  const [galPage, setGalPage] = useState(0);
   const [vmOpen, setVmOpen] = useState(null);
   const [revIndex, setRevIndex] = useState(0);
   const [cutoffCast, setCutoffCast] = useState("");
   const [cutoffYear, setCutoffYear] = useState("");
+  const [bannerIndex, setBannerIndex] = useState(0);
+  const [bannerDir, setBannerDir] = useState(1);
+  const [bannerPaused, setBannerPaused] = useState(false);
+  const [hodIdx, setHodIdx] = useState(0);
+  const [hodDir, setHodDir] = useState(1);
+  const [careerOpen, setCareerOpen] = useState(null);
 
-  // ── Data fetching (unchanged) ────────────────────────
+  // ── Hero slider state ───────────────────────────
+  const [heroIdx, setHeroIdx] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const heroResumeTimer = useRef(null);
+  const heroIsPausedRef = useRef(false);
+  const [, forceHeroUpdate] = useState(0);
+  const SLIDE_INTERVAL = 5500;
+  const RESUME_DELAY = 8000;
+  const FADE_DURATION = 1.2;
+  const KEN_BURNS_DURATION = 8;
+
+  // ── Data fetching ────────────────────────────────
   useEffect(() => {
+    if (!deptUrl) return;
     (async () => {
       try {
         const { data: res } = await axios.get(
-          `${config.BASE_URL}/api/departments/${id}?populate=*`
+          `${config.BASE_URL}/api/departments?filters[URL][$eq]=${encodeURIComponent(deptUrl)}&populate=*`
         );
-        if (res.data) {
-          const item = res.data;
+        if (res.data?.length) {
+          const item = res.data[0];
+          setDeptDocumentId(item.documentId);
           setDept({
             id: item.id,
             name: item.deptName || "",
@@ -171,15 +221,37 @@ export default function DepartmentDetail() {
               url: `${config.BASE_URL}${p.url}`,
               alt: p.alternativeText || "",
             })),
+            banners: (item.Baners || []).map((b) => ({
+              url: `${config.BASE_URL}${b.url}`,
+              alt: b.alternativeText || "",
+            })),
+            careerPerspective: (item.careerPerspective || []).map((cp) => ({
+              id: cp.id,
+              title: cp.title || "",
+              description: cp.desciption || "",
+            })),
+            quickLinks: (item.quickLinks || []).map((ql) => ({
+              id: ql.id,
+              name: ql.Name || "",
+              link: ql.Link || "",
+              subLinks: (ql.subQuickLinks || []).map((sq) => ({
+                id: sq.id,
+                name: sq.Name || "",
+                link: sq.Link || "",
+              })),
+            })),
           });
+        } else {
+          setNotFound(true);
         }
       } catch {
-        // failed to load department
+        setNotFound(true);
       }
     })();
-  }, [id]);
+  }, [deptUrl]);
 
   useEffect(() => {
+    if (!deptDocumentId) return;
     (async () => {
       try {
         const { data: res } = await axios.get(
@@ -187,18 +259,17 @@ export default function DepartmentDetail() {
         );
         setFaculties(
           (res.data || []).filter((f) => {
-            const deptId =
+            const fDeptId =
               f.department?.documentId || f.department?.id || f.department;
-            return String(deptId) === String(id);
+            return String(fDeptId) === String(deptDocumentId);
           })
         );
-      } catch {
-        // faculty load failed
-      }
+      } catch {}
     })();
-  }, [id]);
+  }, [deptDocumentId]);
 
   useEffect(() => {
+    if (!deptDocumentId) return;
     (async () => {
       try {
         const { data: res } = await axios.get(
@@ -208,8 +279,9 @@ export default function DepartmentDetail() {
           setTestimonials(
             res.data
               .filter((t) => {
-                const deptId = t.department?.documentId || t.department?.id || t.department;
-                return String(deptId) === String(id);
+                const tDeptId =
+                  t.department?.documentId || t.department?.id || t.department;
+                return String(tDeptId) === String(deptDocumentId);
               })
               .map((t) => ({
                 id: t.id,
@@ -223,13 +295,66 @@ export default function DepartmentDetail() {
               }))
           );
         }
-      } catch {
-        // testimonials load failed
-      }
+      } catch {}
     })();
-  }, [id, dept]);
+  }, [deptDocumentId, dept]);
 
-  // ── Lightbox (unchanged) ─────────────────────────────
+  // ── Banner auto-slide ─────────────────────────────
+  useEffect(() => {
+    if (!dept?.banners?.length || dept.banners.length < 2 || bannerPaused) return;
+    const maxIndex = Math.max(0, dept.banners.length - 2);
+    const timer = setInterval(() => {
+      setBannerIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [dept?.banners, bannerPaused]);
+
+  // ── Hero auto-slide (homepage style) ──────────────
+  const heroSlides = dept?.photos || [];
+  const heroLen = heroSlides.length;
+
+  useEffect(() => {
+    if (heroLen < 2 || heroPaused || heroIsPausedRef.current) return;
+    const timer = setInterval(() => {
+      setHeroIdx((prev) => (prev + 1) % heroLen);
+    }, SLIDE_INTERVAL);
+    return () => clearInterval(timer);
+  }, [heroLen, heroPaused]);
+
+  const handleHeroPrev = () => {
+    setHeroIdx((p) => (p > 0 ? p - 1 : heroLen - 1));
+    resumeHeroAutoPlay();
+  };
+  const handleHeroNext = () => {
+    setHeroIdx((p) => (p + 1) % heroLen);
+    resumeHeroAutoPlay();
+  };
+  const handleHeroDot = (i) => {
+    setHeroIdx(i);
+    resumeHeroAutoPlay();
+  };
+  const pauseHeroAutoPlay = () => {
+    heroIsPausedRef.current = true;
+    setHeroPaused(true);
+  };
+  const resumeHeroAutoPlay = () => {
+    if (heroResumeTimer.current) clearTimeout(heroResumeTimer.current);
+    heroIsPausedRef.current = false;
+    heroResumeTimer.current = setTimeout(() => {
+      setHeroPaused(false);
+      forceHeroUpdate((n) => n + 1);
+    }, RESUME_DELAY);
+  };
+  const handleHeroMouseLeave = () => {
+    if (heroResumeTimer.current) clearTimeout(heroResumeTimer.current);
+    heroIsPausedRef.current = false;
+    heroResumeTimer.current = setTimeout(() => {
+      setHeroPaused(false);
+      forceHeroUpdate((n) => n + 1);
+    }, RESUME_DELAY);
+  };
+
+  // ── Lightbox ──────────────────────────────────────
   const lbIndexRef = useRef(0);
 
   const handleKeyDown = useCallback(
@@ -264,7 +389,6 @@ export default function DepartmentDetail() {
     setLbIndex(i);
     setLightbox(p);
   };
-
   const prevImage = () => {
     const allPhotos = dept?.photos || [];
     const i = lbIndexRef.current > 0 ? lbIndexRef.current - 1 : allPhotos.length - 1;
@@ -272,7 +396,6 @@ export default function DepartmentDetail() {
     setLbIndex(i);
     setLightbox(allPhotos[i]);
   };
-
   const nextImage = () => {
     const allPhotos = dept?.photos || [];
     const i = lbIndexRef.current < allPhotos.length - 1 ? lbIndexRef.current + 1 : 0;
@@ -281,13 +404,29 @@ export default function DepartmentDetail() {
     setLightbox(allPhotos[i]);
   };
 
+  if (notFound && !dept) {
+    return (
+      <div className="dept-not-found">
+        <h2>Department Not Found</h2>
+        <p>The department you are looking for does not exist.</p>
+        <Link to="/" className="dept-not-found-link">Go to Home</Link>
+      </div>
+    );
+  }
+
   if (!dept) return <DepartmentsSkeleton />;
 
-  const heroBg = dept.photos.length > 0 ? dept.photos[0].url : null;
+  const hodRaw = dept.description
+    ? dept.description.split(/\n\n+/).filter(Boolean)
+    : [];
+  const hodParagraphs = [];
+  for (let i = 0; i < hodRaw.length; i += 2) {
+    hodParagraphs.push(hodRaw.slice(i, i + 2));
+  }
+
   const perPage = 3;
   const totalGalPages = Math.max(1, Math.ceil(dept.photos.length / perPage));
-  const galStart = galPage * perPage;
-  const galPhotos = dept.photos.slice(galStart, galStart + perPage);
+  const galStart = 0;
   const castOptions = [...new Set(dept.cutoffs.map((c) => c.cast).filter(Boolean))].sort();
   const yearOptions = [...new Set(dept.cutoffs.map((c) => c.year).filter(Boolean))].sort((a, b) => b - a);
   const filteredCutoffs = dept.cutoffs.filter((c) => {
@@ -299,136 +438,110 @@ export default function DepartmentDetail() {
   return (
     <>
       {/* ═══════════════════════════════════════════════════
-          HERO
+          DEPARTMENT NAME — above hero slider
          ═══════════════════════════════════════════════════ */}
-      <div className="dept-hero">
-  {heroBg && (
-    <div
-      className="dept-hero-bg-img"
-      style={{ backgroundImage: `url(${heroBg})` }}
-    />
-  )}
+      <div className="dept-name-bar">
+        <div className="container">
+          <motion.div
+            className="dept-name-bar-row"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+          >
+            <Link to="/" className="dept-name-bar-back">
+              <HiOutlineArrowLeft />
+            </Link>
+            <div className="dept-name-bar-text">
+              <h1 className="dept-name-bar-title">{dept.name}</h1>
+              {dept.location && (
+                <div className="dept-name-bar-location">
+                  <HiOutlineMapPin />
+                  <span>{dept.location}</span>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        </div>
+      </div>
 
-  <div className="dept-hero-overlay" />
-
-  <div className="dept-hero-shape shape1"></div>
-  <div className="dept-hero-shape shape2"></div>
-
-  <div className="container">
-    <div className="dept-hero-content">
-
-      <motion.div variants={fadeUp} initial="hidden" animate="visible">
-        <Link to="/departments" className="dept-hero-back">
-          <HiOutlineArrowLeft />
-          Back to Departments
-        </Link>
-      </motion.div>
-
-      <motion.h1
-        variants={fadeUp}
-        initial="hidden"
-        animate="visible"
-        transition={{ delay: 0.15 }}
-      >
-        {dept.name}
-      </motion.h1>
-
-      {dept.location && (
-        <motion.div
-          className="dept-hero-location-pill"
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 0.3 }}
+      {/* ═══════════════════════════════════════════════════
+          HERO SLIDER — Homepage style
+         ═══════════════════════════════════════════════════ */}
+      {heroLen > 0 ? (
+        <section
+          className="hero-section dept-hero-section"
+          onMouseEnter={pauseHeroAutoPlay}
+          onMouseLeave={handleHeroMouseLeave}
         >
-          <HiOutlineMapPin />
-          <span>{dept.location}</span>
-        </motion.div>
-      )}
+          <div className="hero-slides-container">
+            <AnimatePresence>
+              <motion.div
+                key={heroIdx}
+                className="hero-slide"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: FADE_DURATION, ease: [0.4, 0, 0.2, 1] }}
+              >
+                <motion.img
+                  src={heroSlides[heroIdx % heroLen].url}
+                  alt={heroSlides[heroIdx % heroLen].alt}
+                  className="hero-image"
+                  draggable={false}
+                  animate={KEN_BURNS_VARIANTS[heroIdx % KEN_BURNS_VARIANTS.length]}
+                  transition={{ duration: KEN_BURNS_DURATION, ease: [0.25, 0.1, 0.25, 1] }}
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
-    </div>
-  </div>
-</div>
+          <div className="hero-overlay" />
+          <div className="hero-vignette" />
+          <div className="hero-color-grade" />
+
+          {heroLen > 1 && (
+            <>
+              <button className="hero-nav-btn hero-nav-prev" onClick={handleHeroPrev} aria-label="Previous slide">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+              </button>
+              <button className="hero-nav-btn hero-nav-next" onClick={handleHeroNext} aria-label="Next slide">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+              </button>
+            </>
+          )}
+
+          {heroLen > 1 && (
+            <div className="hero-progress-track">
+              {heroSlides.map((_, index) => (
+                <button
+                  key={index}
+                  className={`hero-progress-segment${heroIdx === index ? " active" : ""}${heroIdx > index ? " completed" : ""}`}
+                  onClick={() => handleHeroDot(index)}
+                  aria-label={`Go to slide ${index + 1}`}
+                >
+                  <span className="hero-progress-fill" />
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+      ) : (
+        <div className="dept-hero-static">
+          <div className="dept-hero-static-bg" />
+        </div>
+      )}
 
       {/* ═══════════════════════════════════════════════════
           BODY
          ═══════════════════════════════════════════════════ */}
       <section className="dept-body">
+        <div className="dept-body-bg-orb dept-body-bg-orb--1" />
+        <div className="dept-body-bg-orb dept-body-bg-orb--2" />
+        <div className="dept-body-bg-dots" />
+
         <div className="container">
 
-          {/* ──── GALLERY — 1 top + 2 bottom + arrows ── */}
-          {dept.photos.length > 0 && (
-            <motion.div
-              className="dept-block"
-              variants={sectionFade}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-40px" }}
-            >
-              <div className="dept-section-head">
-                <span className="dept-section-bar" />
-                <HiOutlinePhoto />
-                <h2>Department Gallery</h2>
-              </div>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={galPage}
-                  className="dept-gal-group"
-                  initial={{ opacity: 0, x: 30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -30 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  {/* Main image */}
-                  {galPhotos[0] && (
-                    <div className="dept-gal-main" onClick={() => openLightbox(galPhotos[0], galStart)}>
-                      <img src={galPhotos[0].url} alt={galPhotos[0].alt} loading="lazy" />
-                      <div className="dept-gal-overlay"><HiOutlineEye /></div>
-                    </div>
-                  )}
-                  {/* Two smaller images */}
-                  <div className="dept-gal-thumbs">
-                    {galPhotos[1] && (
-                      <div className="dept-gal-thumb" onClick={() => openLightbox(galPhotos[1], galStart + 1)}>
-                        <img src={galPhotos[1].url} alt={galPhotos[1].alt} loading="lazy" />
-                        <div className="dept-gal-overlay"><HiOutlineEye /></div>
-                      </div>
-                    )}
-                    {galPhotos[2] && (
-                      <div className="dept-gal-thumb" onClick={() => openLightbox(galPhotos[2], galStart + 2)}>
-                        <img src={galPhotos[2].url} alt={galPhotos[2].alt} loading="lazy" />
-                        <div className="dept-gal-overlay"><HiOutlineEye /></div>
-                      </div>
-                    )}
-                  </div>
-                  {/* Nav bar below all images */}
-                  <div className="dept-gal-nav">
-                    <button
-                      className="dept-gal-nav-btn"
-                      onClick={() => setGalPage((prv) => Math.max(0, prv - 1))}
-                      disabled={galPage === 0}
-                    >
-                      <HiOutlineChevronLeft />
-                    </button>
-                    <div className="dept-gal-nav-track">
-                      {Array.from({ length: totalGalPages }).map((_, i) => (
-                        <span key={i} className={`dept-gal-nav-dot ${i === galPage ? "is-active" : ""}`} />
-                      ))}
-                    </div>
-                    <button
-                      className="dept-gal-nav-btn"
-                      onClick={() => setGalPage((prv) => Math.min(totalGalPages - 1, prv + 1))}
-                      disabled={galPage >= totalGalPages - 1}
-                    >
-                      <HiOutlineChevronRight />
-                    </button>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </motion.div>
-          )}
-
-          {/* ──── ABOUT — enhanced ────────────────────── */}
+          {/* ──── HOD — IQAC Slider Panel ────────────── */}
           {(dept.headPhoto || dept.description) && (
             <motion.div
               className="dept-block"
@@ -442,28 +555,182 @@ export default function DepartmentDetail() {
                 <HiOutlineUserGroup />
                 <h2 className="dept-section-head--lg">About the Department</h2>
               </div>
-              <div className="dept-about-card-wrap">
-                <div className="dept-about-grid">
-                  {dept.headPhoto && (
-                    <motion.div className="dept-about-left" variants={scaleIn} custom={0}>
-                      <div className="dept-about-img-wrap">
-                        <img src={dept.headPhoto} alt={dept.headName} />
+              <div className="dept-hod-card">
+                {dept.headPhoto && (
+                  <motion.div
+                    className="dept-hod-left"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, ease: EASE }}
+                  >
+                    <div className="dept-hod-photo">
+                      <img src={dept.headPhoto} alt={dept.headName} />
+                      <div className="dept-hod-photo-glow" />
+                    </div>
+                    <div className="dept-hod-identity">
+                      <h3 className="dept-hod-name">{dept.headName}</h3>
+                      <div className="dept-hod-badge">Head of Department</div>
+                    </div>
+                  </motion.div>
+                )}
+                <div className="dept-hod-info">
+                  {hodParagraphs.length > 0 && (
+                    <div className="dept-hod-slider">
+                      <div className="dept-hod-slider-head">
+                        <HiOutlineUserGroup />
+                        <span>About {dept.name}</span>
                       </div>
-                      <span className="dept-about-badge">Head of Department</span>
-                      <h3 className="dept-about-name">{dept.headName}</h3>
-                    </motion.div>
-                  )}
-                  {dept.description && (
-                    <motion.div className="dept-about-right" variants={itemFade}>
-                      <p className="dept-about-text">{dept.description}</p>
-                    </motion.div>
+                      <div className="dept-hod-slider-viewport">
+                        <AnimatePresence mode="wait" custom={hodDir}>
+                          <motion.div
+                            key={hodIdx}
+                            custom={hodDir}
+                            initial={(d) => ({ opacity: 0, x: d > 0 ? 60 : -60 })}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={(d) => ({ opacity: 0, x: d > 0 ? -60 : 60 })}
+                            transition={{ duration: 0.35, ease: EASE }}
+                            className="dept-hod-slider-text"
+                          >
+                            {hodParagraphs[hodIdx].map((para, pi) => (
+                              <p key={pi} style={{ margin: pi < hodParagraphs[hodIdx].length - 1 ? "0 0 16px" : "0" }}>{para}</p>
+                            ))}
+                          </motion.div>
+                        </AnimatePresence>
+                      </div>
+                      <div className="dept-hod-slider-controls">
+                        <button
+                          className="dept-hod-slider-btn"
+                          onClick={() => { setHodDir(-1); setHodIdx((i) => Math.max(0, i - 1)); }}
+                          disabled={hodIdx === 0}
+                        >
+                          <HiOutlineChevronLeft /> Prev
+                        </button>
+                        <div className="dept-hod-slider-dots">
+                          {hodParagraphs.map((_, i) => (
+                            <button
+                              key={i}
+                              className={`dept-hod-slider-dot ${i === hodIdx ? "is-active" : ""}`}
+                              onClick={() => { setHodDir(i > hodIdx ? 1 : -1); setHodIdx(i); }}
+                            />
+                          ))}
+                        </div>
+                        <button
+                          className="dept-hod-slider-btn"
+                          onClick={() => { setHodDir(1); setHodIdx((i) => Math.min(hodParagraphs.length - 1, i + 1)); }}
+                          disabled={hodIdx === hodParagraphs.length - 1}
+                        >
+                          Next <HiOutlineChevronRight />
+                        </button>
+                      </div>
+                      <div className="dept-hod-slider-counter">
+                        {hodIdx + 1} / {hodParagraphs.length}
+                      </div>
+                    </div>
                   )}
                 </div>
               </div>
             </motion.div>
           )}
 
-          {/* ──── STATS — always full ──────────────────── */}
+          {/* ──── BANNER CAROUSEL ─────────────────── */}
+          {dept.banners.length > 0 && (
+            <motion.div
+              className="dept-block"
+              variants={sectionFade}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-40px" }}
+            >
+              <div className="dept-section-head">
+                <span className="dept-section-bar" />
+                <HiOutlinePhoto />
+                <h2>Department Banners</h2>
+              </div>
+              <motion.div
+                className="dept-banner-carousel"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+              >
+                {dept.banners.length > 2 && (
+                  <button
+                    className="dept-banner-btn dept-banner-prev"
+                    onClick={() => {
+                      setBannerDir(-1);
+                      setBannerIndex((p) => (p > 0 ? p - 1 : dept.banners.length - 2));
+                    }}
+                  >
+                    <HiOutlineChevronLeft />
+                  </button>
+                )}
+                <div className="dept-banner-viewport">
+                  <AnimatePresence mode="wait" custom={bannerDir}>
+                    <motion.div
+                      key={bannerIndex}
+                      custom={bannerDir}
+                      variants={bannerSlide}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      transition={{
+                        x: { type: "spring", stiffness: 300, damping: 30 },
+                        opacity: { duration: 0.2 },
+                      }}
+                      className="dept-banner-pair"
+                    >
+                      <img
+                        src={dept.banners[bannerIndex].url}
+                        alt={dept.banners[bannerIndex].alt}
+                        className="dept-banner-img"
+                      />
+                      {dept.banners.length > 1 && dept.banners[(bannerIndex + 1) % dept.banners.length] && (
+                        <img
+                          src={dept.banners[(bannerIndex + 1) % dept.banners.length].url}
+                          alt={dept.banners[(bannerIndex + 1) % dept.banners.length].alt}
+                          className="dept-banner-img"
+                        />
+                      )}
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+                {dept.banners.length > 2 && (
+                  <button
+                    className="dept-banner-btn dept-banner-next"
+                    onClick={() => {
+                      setBannerDir(1);
+                      setBannerIndex((p) => (p < dept.banners.length - 2 ? p + 1 : 0));
+                    }}
+                  >
+                    <HiOutlineChevronRight />
+                  </button>
+                )}
+              </motion.div>
+              {dept.banners.length > 2 && (
+                <div className="dept-banner-controls">
+                  <div className="dept-banner-dots">
+                    {dept.banners.slice(0, Math.max(1, dept.banners.length - 1)).map((_, i) => (
+                      <button
+                        key={i}
+                        className={`dept-banner-dot ${i === bannerIndex ? "is-active" : ""}`}
+                        onClick={() => {
+                          setBannerDir(i > bannerIndex ? 1 : -1);
+                          setBannerIndex(i);
+                        }}
+                      />
+                    ))}
+                  </div>
+                  <button className="dept-banner-toggle" onClick={() => setBannerPaused((p) => !p)}>
+                    {bannerPaused ? <HiOutlinePlay /> : <HiOutlinePause />}
+                  </button>
+                  <span className="dept-banner-counter">{bannerIndex + 1}–{Math.min(bannerIndex + 2, dept.banners.length)} / {dept.banners.length}</span>
+                </div>
+              )}
+            </motion.div>
+          )}
+
+          {/* ──── STATS ───────────────────────────── */}
           <motion.div
             className="dept-block"
             variants={sectionFade}
@@ -500,7 +767,7 @@ export default function DepartmentDetail() {
             </motion.div>
           </motion.div>
 
-          {/* ──── VISION & MISSION — full width accordion ── */}
+          {/* ──── VISION & MISSION ─────────────────── */}
           {(dept.vision.length > 0 || dept.mission.length > 0) && (
             <motion.div
               className="dept-block"
@@ -517,28 +784,14 @@ export default function DepartmentDetail() {
               <div className="dept-vm-list">
                 {dept.vision.length > 0 && (
                   <div className={`dept-vm-item ${vmOpen === "vision" ? "is-open" : ""}`}>
-                    <button
-                      className="dept-vm-btn"
-                      onClick={() => setVmOpen(vmOpen === "vision" ? null : "vision")}
-                    >
+                    <button className="dept-vm-btn" onClick={() => setVmOpen(vmOpen === "vision" ? null : "vision")}>
                       <span className="dept-vm-btn-label">Vision</span>
                       <span className="dept-vm-btn-icon">{vmOpen === "vision" ? <HiMinus /> : <HiPlus />}</span>
                     </button>
                     <AnimatePresence initial={false}>
                       {vmOpen === "vision" && (
-                        <motion.div
-                          className="dept-vm-content"
-                          key="vision"
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                        >
-                          <ul>
-                            {dept.vision.map((v, i) => (
-                              <li key={i}>{v}</li>
-                            ))}
-                          </ul>
+                        <motion.div className="dept-vm-content" key="vision" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
+                          <ul>{dept.vision.map((v, i) => <li key={i}>{v}</li>)}</ul>
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -546,28 +799,14 @@ export default function DepartmentDetail() {
                 )}
                 {dept.mission.length > 0 && (
                   <div className={`dept-vm-item ${vmOpen === "mission" ? "is-open" : ""}`}>
-                    <button
-                      className="dept-vm-btn"
-                      onClick={() => setVmOpen(vmOpen === "mission" ? null : "mission")}
-                    >
+                    <button className="dept-vm-btn" onClick={() => setVmOpen(vmOpen === "mission" ? null : "mission")}>
                       <span className="dept-vm-btn-label">Mission</span>
                       <span className="dept-vm-btn-icon">{vmOpen === "mission" ? <HiMinus /> : <HiPlus />}</span>
                     </button>
                     <AnimatePresence initial={false}>
                       {vmOpen === "mission" && (
-                        <motion.div
-                          className="dept-vm-content"
-                          key="mission"
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                        >
-                          <ul>
-                            {dept.mission.map((m, i) => (
-                              <li key={i}>{m}</li>
-                            ))}
-                          </ul>
+                        <motion.div className="dept-vm-content" key="mission" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
+                          <ul>{dept.mission.map((m, i) => <li key={i}>{m}</li>)}</ul>
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -577,14 +816,8 @@ export default function DepartmentDetail() {
             </motion.div>
           )}
 
-          {/* ──── COURSES — formal table ──────────────── */}
-          <motion.div
-            className="dept-block"
-            variants={sectionFade}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-40px" }}
-          >
+          {/* ──── COURSES ─────────────────────────── */}
+          <motion.div className="dept-block" variants={sectionFade} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-40px" }}>
             <div className="dept-section-head">
               <span className="dept-section-bar" />
               <HiOutlineAcademicCap />
@@ -596,13 +829,7 @@ export default function DepartmentDetail() {
               <div className="dept-courses-wrap">
                 <table className="dept-courses-table">
                   <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>Course Name</th>
-                      <th>Duration</th>
-                      <th>Intake</th>
-                      <th>Eligibility</th>
-                    </tr>
+                    <tr><th>#</th><th>Course Name</th><th>Duration</th><th>Intake</th><th>Eligibility</th></tr>
                   </thead>
                   <tbody>
                     {dept.courses.map((c, i) => (
@@ -620,76 +847,55 @@ export default function DepartmentDetail() {
             )}
           </motion.div>
 
-          {/* ──── FACULTY — bigger cards, 3 per row ────── */}
-          <motion.div
-  className="dept-block"
-  variants={sectionFade}
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true, margin: "-40px" }}
->
-  <div className="dept-section-head">
-    <span className="dept-section-bar" />
-    <HiOutlineUserGroup />
-    <h2>Our Faculty</h2>
-  </div>
-
-  {faculties.length === 0 ? (
-    <p className="dept-empty">No faculty data available.</p>
-  ) : (
-    <div className="dept-faculty-grid">
-      {faculties.map((f) => (
-        <motion.div
-          key={f.id}
-          className="dept-faculty-card"
-          variants={itemFade}
-        >
-          <div className="dept-faculty-top">
-            <div className="dept-faculty-img">
-              {f.Profile_photo?.[0] ? (
-                <img
-                  src={`${config.BASE_URL}${f.Profile_photo[0].url}`}
-                  alt={f.Name || ""}
-                />
-              ) : (
-                <span>{(f.Name || "?").charAt(0)}</span>
-              )}
+          {/* ──── FACULTY ─────────────────────────── */}
+          <motion.div className="dept-block" variants={sectionFade} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-40px" }}>
+            <div className="dept-section-head">
+              <span className="dept-section-bar" />
+              <HiOutlineUserGroup />
+              <h2>Our Faculty</h2>
             </div>
-
-            <h3>{f.Name || "Faculty Member"}</h3>
-
-            {f.designation && (
-              <span className="faculty-designation">
-                {f.designation}
-              </span>
+            {faculties.length === 0 ? (
+              <p className="dept-empty">No faculty data available.</p>
+            ) : (
+              <div className="dept-faculty-grid">
+                {faculties.map((f) => {
+                  const fPhoto = f.Profile_photo?.[0] ? `${config.BASE_URL}${f.Profile_photo[0].url}` : null;
+                  const fInitials = (f.Name || "?").split(" ").filter(Boolean).slice(-2).map((w) => w[0]).join("").toUpperCase();
+                  return (
+                    <motion.div key={f.id} className="dept-faculty-card" variants={itemFade}>
+                      <div className="dept-faculty-dot dept-faculty-dot-1" />
+                      <div className="dept-faculty-dot dept-faculty-dot-2" />
+                      <div className="dept-faculty-dot dept-faculty-dot-3" />
+                      <div className="dept-faculty-top">
+                        <div className="dept-faculty-photo-ring">
+                          <div className="dept-faculty-photo">
+                            {fPhoto ? (
+                              <img src={fPhoto} alt={f.Name || ""} />
+                            ) : (
+                              <div className="dept-faculty-photo-placeholder">{fInitials}</div>
+                            )}
+                          </div>
+                        </div>
+                        <h3>{f.Name || "Faculty Member"}</h3>
+                        {f.designation && <span className="faculty-designation">{f.designation}</span>}
+                      </div>
+                      <div className="faculty-divider" />
+                      {f.qualification && (
+                        <div className="faculty-info">
+                          <p className="faculty-label">Qualification</p>
+                          <p className="dept-faculty-qualification">{f.qualification}</p>
+                        </div>
+                      )}
+                    </motion.div>
+                  );
+                })}
+              </div>
             )}
-          </div>
+          </motion.div>
 
-          <div className="faculty-divider"></div>
-
-          {f.qualification && (
-            <div className="faculty-info">
-              <p className="faculty-label">Qualification</p>
-              <p className="dept-faculty-qualification">
-                {f.qualification}
-              </p>
-            </div>
-          )}
-        </motion.div>
-      ))}
-    </div>
-  )}
-</motion.div>
-
-          {/* ──── ACHIEVEMENTS — zigzag ────────────────── */}
+          {/* ──── ACHIEVEMENTS ────────────────────── */}
           {dept.achievements.length > 0 && (
-            <motion.div
-              className="dept-block"
-              variants={sectionFade}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-40px" }}
-            >
+            <motion.div className="dept-block" variants={sectionFade} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-40px" }}>
               <div className="dept-section-head">
                 <span className="dept-section-bar" />
                 <HiOutlineTrophy />
@@ -708,17 +914,13 @@ export default function DepartmentDetail() {
                           </div>
                           <span className="dept-ach-zz-conn" />
                         </div>
-                        <div className="dept-ach-zz-center">
-                          <span className="dept-ach-zz-dot" />
-                        </div>
+                        <div className="dept-ach-zz-center"><span className="dept-ach-zz-dot" /></div>
                         <div className="dept-ach-zz-right" />
                       </>
                     ) : (
                       <>
                         <div className="dept-ach-zz-left" />
-                        <div className="dept-ach-zz-center">
-                          <span className="dept-ach-zz-dot" />
-                        </div>
+                        <div className="dept-ach-zz-center"><span className="dept-ach-zz-dot" /></div>
                         <div className="dept-ach-zz-right">
                           <span className="dept-ach-zz-conn" />
                           <div className="dept-ach-zz-box">
@@ -734,14 +936,8 @@ export default function DepartmentDetail() {
             </motion.div>
           )}
 
-          {/* ──── CUTOFFS ──────────────────────────────── */}
-          <motion.div
-            className="dept-block"
-            variants={sectionFade}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-40px" }}
-          >
+          {/* ──── CUTOFFS ─────────────────────────── */}
+          <motion.div className="dept-block" variants={sectionFade} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-40px" }}>
             <div className="dept-section-head">
               <span className="dept-section-bar" />
               <HiOutlineClock />
@@ -752,45 +948,23 @@ export default function DepartmentDetail() {
             ) : (
               <>
                 <div className="dept-cutoff-filters">
-                  <select
-                    value={cutoffCast}
-                    onChange={(e) => setCutoffCast(e.target.value)}
-                    className="dept-cutoff-select"
-                  >
+                  <select value={cutoffCast} onChange={(e) => setCutoffCast(e.target.value)} className="dept-cutoff-select">
                     <option value="">All Castes</option>
-                    {castOptions.map((c) => (
-                      <option key={c} value={c}>{c}</option>
-                    ))}
+                    {castOptions.map((c) => <option key={c} value={c}>{c}</option>)}
                   </select>
-                  <select
-                    value={cutoffYear}
-                    onChange={(e) => setCutoffYear(e.target.value)}
-                    className="dept-cutoff-select"
-                  >
+                  <select value={cutoffYear} onChange={(e) => setCutoffYear(e.target.value)} className="dept-cutoff-select">
                     <option value="">All Years</option>
-                    {yearOptions.map((y) => (
-                      <option key={y} value={y}>{y}</option>
-                    ))}
+                    {yearOptions.map((y) => <option key={y} value={y}>{y}</option>)}
                   </select>
                 </div>
                 <div className="dept-cutoffs-wrap">
                   <table className="dept-cutoffs-table">
                     <thead>
-                      <tr>
-                        <th>Year</th>
-                        <th>Category</th>
-                        <th>Round 1</th>
-                        <th>Round 2</th>
-                        <th>Round 3</th>
-                      </tr>
+                      <tr><th>Year</th><th>Category</th><th>Round 1</th><th>Round 2</th><th>Round 3</th></tr>
                     </thead>
                     <tbody>
                       {filteredCutoffs.length === 0 ? (
-                        <tr>
-                          <td colSpan={5} className="dept-empty" style={{ textAlign: "center", padding: "24px" }}>
-                            No matching cutoffs found.
-                          </td>
-                        </tr>
+                        <tr><td colSpan={5} className="dept-empty" style={{ textAlign: "center", padding: "24px" }}>No matching cutoffs found.</td></tr>
                       ) : (
                         filteredCutoffs.map((co) => (
                           <tr key={co.id}>
@@ -809,14 +983,8 @@ export default function DepartmentDetail() {
             )}
           </motion.div>
 
-          {/* ──── REVIEWS — bigger, attractive ────────── */}
-          <motion.div
-            className="dept-block"
-            variants={sectionFade}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-40px" }}
-          >
+          {/* ──── REVIEWS ─────────────────────────── */}
+          <motion.div className="dept-block" variants={sectionFade} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-40px" }}>
             <div className="dept-section-head">
               <span className="dept-section-bar" />
               <HiOutlineStar />
@@ -826,21 +994,11 @@ export default function DepartmentDetail() {
               <p className="dept-empty">No reviews yet for this department.</p>
             ) : (
               <div className="dept-rev-wrap">
-                <button
-                  className="dept-rev-arrow dept-rev-arrow--left"
-                  onClick={() => setRevIndex((p) => (p > 0 ? p - 1 : testimonials.length - 1))}
-                >
+                <button className="dept-rev-arrow dept-rev-arrow--left" onClick={() => setRevIndex((p) => (p > 0 ? p - 1 : testimonials.length - 1))}>
                   <HiOutlineChevronLeft />
                 </button>
                 <AnimatePresence mode="wait">
-                  <motion.div
-                    key={revIndex}
-                    className="dept-rev-card"
-                    initial={{ opacity: 0, x: 50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -50 }}
-                    transition={{ duration: 0.3 }}
-                  >
+                  <motion.div key={revIndex} className="dept-rev-card" initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50 }} transition={{ duration: 0.3 }}>
                     <div className="dept-rev-photo">
                       {testimonials[revIndex].photo ? (
                         <img src={testimonials[revIndex].photo} alt={testimonials[revIndex].name} />
@@ -851,9 +1009,7 @@ export default function DepartmentDetail() {
                     <div className="dept-rev-stars">
                       {[1, 2, 3, 4, 5].map((s) => (
                         <span key={s} className={`dept-rev-star ${s <= testimonials[revIndex].stars ? "is-filled" : ""}`}>
-                          <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor">
-                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
-                          </svg>
+                          <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" /></svg>
                         </span>
                       ))}
                     </div>
@@ -867,16 +1023,94 @@ export default function DepartmentDetail() {
                     </div>
                   </motion.div>
                 </AnimatePresence>
-                <button
-                  className="dept-rev-arrow dept-rev-arrow--right"
-                  onClick={() => setRevIndex((p) => (p < testimonials.length - 1 ? p + 1 : 0))}
-                >
+                <button className="dept-rev-arrow dept-rev-arrow--right" onClick={() => setRevIndex((p) => (p < testimonials.length - 1 ? p + 1 : 0))}>
                   <HiOutlineChevronRight />
                 </button>
                 <div className="dept-rev-counter">{revIndex + 1} / {testimonials.length}</div>
               </div>
             )}
           </motion.div>
+
+          {/* ──── CAREER PERSPECTIVE ───────────────── */}
+          {dept.careerPerspective.length > 0 && (
+            <motion.div className="dept-block" variants={sectionFade} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-40px" }}>
+              <div className="dept-section-head">
+                <span className="dept-section-bar" />
+                <HiOutlineSparkles />
+                <h2>Career Perspective</h2>
+              </div>
+              <div className="dept-career-list">
+                {dept.careerPerspective.map((cp, i) => (
+                  <div key={cp.id} className={`dept-career-item ${careerOpen === cp.id ? "is-open" : ""}`}>
+                    <button
+                      className="dept-career-header"
+                      onClick={() => setCareerOpen(careerOpen === cp.id ? null : cp.id)}
+                    >
+                      <div className="dept-career-header-left">
+                        <span className="dept-career-num">{String(i + 1).padStart(2, "0")}</span>
+                        <h3 className="dept-career-title">{cp.title}</h3>
+                      </div>
+                      <span className="dept-career-toggle">
+                        {careerOpen === cp.id ? <HiMinus /> : <HiPlus />}
+                      </span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {careerOpen === cp.id && (
+                        <motion.div
+                          key="content"
+                          className="dept-career-body"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                        >
+                          <p className="dept-career-desc">{cp.description}</p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {/* ──── QUICK LINKS ─────────────────────── */}
+          {dept.quickLinks.length > 0 && (
+            <motion.div className="dept-block" variants={sectionFade} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-40px" }}>
+              <div className="dept-section-head">
+                <span className="dept-section-bar" />
+                <HiOutlineLink />
+                <h2>Quick Links</h2>
+              </div>
+              <div className="dept-quick-list">
+                {dept.quickLinks.map((ql, idx) => (
+                  <div key={ql.id} className="dept-quick-parent">
+                    <div className="dept-quick-parent-head">
+                      <span className="dept-quick-parent-num">{String(idx + 1).padStart(2, "0")}</span>
+                      <div className="dept-quick-parent-info">
+                        <h4 className="dept-quick-parent-name">
+                          {ql.link ? <a href={ql.link} target="_blank" rel="noopener noreferrer">{ql.name}</a> : ql.name}
+                        </h4>
+                        {ql.subLinks.length > 0 && (
+                          <span className="dept-quick-parent-count">{ql.subLinks.length} link{ql.subLinks.length > 1 ? "s" : ""}</span>
+                        )}
+                      </div>
+                    </div>
+                    {ql.subLinks.length > 0 && (
+                      <ul className="dept-quick-children">
+                        {ql.subLinks.map((sq) => (
+                          <li key={sq.id} className="dept-quick-child">
+                            <span className="dept-quick-child-dot" />
+                            {sq.link ? <a href={sq.link} target="_blank" rel="noopener noreferrer">{sq.name}</a> : <span>{sq.name}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
 
         </div>
       </section>
@@ -885,14 +1119,7 @@ export default function DepartmentDetail() {
           LIGHTBOX
          ═══════════════════════════════════════════════════ */}
       {lightbox && (
-        <motion.div
-          className="dept-lb-overlay"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          onClick={() => setLightbox(null)}
-        >
+        <motion.div className="dept-lb-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onClick={() => setLightbox(null)}>
           <button className="dept-lb-close" onClick={() => setLightbox(null)}><HiOutlineXMark /></button>
           {dept.photos.length > 1 && (
             <>
@@ -900,15 +1127,7 @@ export default function DepartmentDetail() {
               <button className="dept-lb-arrow dept-lb-arrow--right" onClick={(e) => { e.stopPropagation(); nextImage(); }}><HiOutlineChevronRight /></button>
             </>
           )}
-          <motion.img
-            key={lightbox.url}
-            src={lightbox.url}
-            alt={lightbox.alt}
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3 }}
-            onClick={(e) => e.stopPropagation()}
-          />
+          <motion.img key={lightbox.url} src={lightbox.url} alt={lightbox.alt} initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3 }} onClick={(e) => e.stopPropagation()} />
           <div className="dept-lb-counter">{lbIndex + 1} / {dept.photos.length}</div>
         </motion.div>
       )}

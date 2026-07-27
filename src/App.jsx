@@ -3,7 +3,6 @@ import { ThemeProvider } from "./context/ThemeContext";
 import Layout from "./components/Layout/Layout";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
-import DepartmentsPage from "./pages/DepartmentsPage";
 import DepartmentPage from "./pages/DepartmentPage";
 import CoursesPage from "./pages/CoursesPage";
 import GalleryPage from "./pages/GalleryPage";
@@ -65,30 +64,21 @@ import VocationalCourses from "./components/Admission/VocationalCourses";
 import Scholarship from "./components/Admission/Scholarship";
 import Enquiry from "./components/Admission/Enquiry";
 
-import BiotechDept from "./components/Departments/BiotechDept";
-import CivilDept from "./components/Departments/CivilDept";
-import CivilEnvDept from "./components/Departments/CivilEnvDept";
-import CSEDept from "./components/Departments/CSEDept";
-import CSBSDept from "./components/Departments/CSBSDept";
-import CSAIMLDept from "./components/Departments/CSAIMLDept";
-import ElectricalDept from "./components/Departments/ElectricalDept";
-import EandTDept from "./components/Departments/EandTDept";
-import MechanicalDept from "./components/Departments/MechanicalDept";
-import BasicSciencesDept from "./components/Departments/BasicSciencesDept";
 
-import RulesRegUG from "./components/Academics/RulesRegUG";
-import RulesRegPG from "./components/Academics/RulesRegPG";
-import PolicyDocument from "./components/Academics/PolicyDocument";
-import OnlineSyllabus from "./components/Academics/OnlineSyllabus";
-import PaperPublication from "./components/Academics/PaperPublication";
-import IPR from "./components/Academics/IPR";
-import RnDPolicy from "./components/Academics/RnDPolicy";
-import InternshipPolicy from "./components/Academics/InternshipPolicy";
-import UGInternPolicy2024 from "./components/Academics/UGInternPolicy2024";
-import UGInternPolicyNEP from "./components/Academics/UGInternPolicyNEP";
-import PGInternshipPolicy from "./components/Academics/PGInternshipPolicy";
-import InternshipGuidelines from "./components/Academics/InternshipGuidelines";
-import StudentClubs from "./components/Academics/StudentClubs";
+import RulesRegUG from "./components/Academics/RulesRegulations/RulesRegUG";
+import RulesRegPG from "./components/Academics/RulesRegulations/RulesRegPG";
+import PolicyDocument from "./components/Academics/PolicyDocument/PolicyDocument";
+import OnlineSyllabus from "./components/Academics/OnlineSyllabus/OnlineSyllabus";
+import PaperPublication from "./components/Academics/ResearchDevelopment/PaperPublication";
+import IPR from "./components/Academics/ResearchDevelopment/IPR";
+import RnDPolicy from "./components/Academics/ResearchDevelopment/RnDPolicy";
+import InternshipPolicy from "./components/Academics/Internship/InternshipPolicy";
+import UGInternPolicy2024 from "./components/Academics/Internship/UGInternPolicy2024";
+import UGInternPolicyNEP from "./components/Academics/Internship/UGInternPolicyNEP";
+import PGInternshipPolicy from "./components/Academics/Internship/PGInternshipPolicy";
+import InternshipGuidelines from "./components/Academics/Internship/InternshipGuidelines";
+import AcademicCalendar from "./components/Academics/AcademicCalendar/AcademicCalendar";
+import StudentClubs from "./components/Academics/StudentClubs/StudentClubs";
 import VirtualLab from "./components/Academics/VirtualLab";
 
 import AdminStaff from "./components/ExamCell/AdminStaff";
@@ -117,8 +107,6 @@ function App() {
             <Route path="/faculty-register" element={<FacultyRegister />} />
             <Route path="/hod-dashboard" element={<HODDashboard />} />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/departments" element={<DepartmentsPage />} />
-            <Route path="/department/:id" element={<DepartmentPage />} />
             <Route path="/courses" element={<CoursesPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/videos" element={<VideoGalleryPage />} />
@@ -157,16 +145,6 @@ function App() {
             <Route path="/sholarship" element={<Scholarship />} />
             <Route path="/enquiry" element={<Enquiry />} />
 
-            <Route path="/biotechnolofy" element={<BiotechDept />} />
-            <Route path="/civilEngineerning" element={<CivilDept />} />
-            <Route path="/civil_env" element={<CivilEnvDept />} />
-            <Route path="/CS_eng" element={<CSEDept />} />
-            <Route path="/Comp_business" element={<CSBSDept />} />
-            <Route path="/CS_AI_ML" element={<CSAIMLDept />} />
-            <Route path="/electrical" element={<ElectricalDept />} />
-            <Route path="/electronics_telecomm" element={<EandTDept />} />
-            <Route path="/Mechanical" element={<MechanicalDept />} />
-            <Route path="/basic_science_humanities" element={<BasicSciencesDept />} />
 
             <Route path="/Rules_reg_UG_NEP_2020" element={<RulesRegUG />} />
             <Route path="/Rules_reg_PG_NEP_2020" element={<RulesRegPG />} />
@@ -182,6 +160,7 @@ function App() {
             <Route path="/guidelines_for _intership" element={<InternshipGuidelines />} />
             <Route path="/studnet_clubs" element={<StudentClubs />} />
             <Route path="/virtual_lab" element={<VirtualLab />} />
+            <Route path="/academic_calendar" element={<AcademicCalendar />} />
 
             <Route path="/admin_staff" element={<AdminStaff />} />
             <Route path="/examtimetable" element={<ExamTimetable />} />
@@ -193,6 +172,8 @@ function App() {
             <Route path="/apply" element={<CareerApply />} />
             <Route path="/alumini" element={<Alumni />} />
             <Route path="/placement" element={<PlacementPage />} />
+
+            <Route path="/*" element={<DepartmentPage />} />
           </Route>
           <Route path="/dashboard" element={<FacultyLayout />}>
             <Route index element={<FacultyDashboard />} />
