@@ -137,75 +137,104 @@ display:grid;
 grid-template-columns:repeat(3,1fr);
 gap:35px;
 }
-/* ================= CARD ================= */
+/* ================= CARD — Flip Card ================= */
 .ca-card {
-background:
-rgba(255,255,255,.75);
-border-radius:24px;
-overflow:hidden;
-border:1px solid rgba(184,138,61,.12);
-box-shadow:
-0 15px 35px rgba(0,0,0,.05);
-transition:.45s ease;
-position:relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  perspective: 1000px;
+  cursor: pointer;
 }
-.ca-card:hover {
-transform:translateY(-10px);
-box-shadow:
-0 25px 60px rgba(0,0,0,.12);
+.ca-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
 }
-/* gold side line */
-.ca-card::before {
-content:"";
-position:absolute;
-left:0;
-top:0;
-height:100%;
-width:4px;
-background:#B88A3D;
-transform:scaleY(0);
-transition:.4s;
+.ca-card:hover .ca-card-inner {
+  transform: rotateY(180deg);
 }
-.ca-card:hover::before {
-transform:scaleY(1);
+.ca-card-front,
+.ca-card-back {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,.08);
 }
-.ca-card-photo {
-background:#eee;
+.ca-card-front {
+  background: #eee;
 }
-.ca-card-photo img {
-width:100%;
-aspect-ratio:1/1;
-object-fit:cover;
-transition:.6s ease;
+.ca-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.ca-card:hover img {
-transform:scale(1.06);
+.ca-card:hover .ca-card-front img {
+  transform: scale(1.05);
 }
-.ca-card-info {
-padding:30px 25px;
-text-align:center;
+.ca-card-back {
+  background: linear-gradient(135deg, #B88A3D, #E6C982);
+  transform: rotateY(180deg);
+}
+.ca-card-back-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.ca-card-back-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 48px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  background: linear-gradient(
+    to top,
+    rgba(21, 21, 21, 0.88) 0%,
+    rgba(21, 21, 21, 0.6) 40%,
+    transparent 100%
+  );
 }
 .ca-card-name {
-font-size:17px;
-font-weight:750;
-margin-bottom:12px;
+  font-size: 16px;
+  font-weight: 750;
+  color: #ffffff;
+  margin: 0 0 6px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 .ca-card-divider {
-height:2px;
-width:35px;
-background:#B88A3D;
-margin:15px auto;
-transition:.3s;
-}
-.ca-card:hover .ca-card-divider {
-width:65px;
+  height: 2px;
+  width: 32px;
+  background: linear-gradient(90deg, transparent, #E6C982, transparent);
+  border-radius: 99px;
+  margin-bottom: 6px;
 }
 .ca-card-role {
-font-size:12px;
-letter-spacing:1.5px;
-text-transform:uppercase;
-color:#77716A;
-line-height:1.6;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #E6C982;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 /* ================= FALLBACK ================= */
 .ca-photo-fallback {

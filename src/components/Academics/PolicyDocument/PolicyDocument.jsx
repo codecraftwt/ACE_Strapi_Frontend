@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import config from "../../../config";
+import PdfViewer from "../../common/PdfViewer/PdfViewer";
 import "./PolicyDocument.css";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -56,38 +57,6 @@ export default function PolicyDocument() {
 
   return (
     <div className="pd">
-      {/* PDF Overlay */}
-      <AnimatePresence>
-        {activePdf && (
-          <motion.div
-            className="pd-pdf-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <div className="pd-pdf-bar">
-              <button
-                className="pd-pdf-back"
-                onClick={() => setActivePdf(null)}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M19 12H5" />
-                  <path d="M12 19l-7-7 7-7" />
-                </svg>
-                Back to Policy Documents
-              </button>
-              <span className="pd-pdf-label">{activePdf.title}</span>
-            </div>
-            <iframe
-              src={activePdf.Link}
-              title={activePdf.title}
-              className="pd-pdf-frame"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Hero */}
       <section className="pd-hero">
         <div className="pd-hero-bg">
@@ -173,6 +142,8 @@ export default function PolicyDocument() {
           )}
         </div>
       </section>
+
+      <PdfViewer url={activePdf?.Link} title={activePdf?.title} onClose={() => setActivePdf(null)} />
     </div>
   );
 }

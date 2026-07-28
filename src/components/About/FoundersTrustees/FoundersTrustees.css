@@ -1,23 +1,28 @@
 /* ==========================================================================
-   FOUNDERS & TRUSTEES — Ultra-Premium Glassmorphic Theme
-   Colors: Navy (#0B1F4D, #1E3A8A), Gold (#F59E0B, #D97706)
+   FOUNDERS & TRUSTEES — Flip Card · Photo Front / Info Back · Orange Theme
    ========================================================================== */
 
 .ft-section {
   position: relative;
   padding: 120px 0 100px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 0%, #132d6b 0%, #0f2557 50%, #0B1F4D 100%);
+  background: linear-gradient(160deg, #fff8f0 0%, #ffffff 40%, #fff5eb 100%);
 }
 
 .ft-section::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 15% 10%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
-    radial-gradient(ellipse at 85% 90%, rgba(217, 119, 6, 0.06) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 50%, rgba(30, 58, 138, 0.25) 0%, transparent 70%);
+    radial-gradient(ellipse at 15% 10%, rgba(240, 124, 0, 0.06) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 90%, rgba(230, 107, 0, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.ft-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f07c00' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   pointer-events: none;
 }
 
@@ -43,35 +48,34 @@
   font-weight: 700;
   letter-spacing: 5px;
   text-transform: uppercase;
-  color: #F59E0B;
+  color: #f07c00;
   margin-bottom: 16px;
 }
 
 .ft-label::before,
 .ft-label::after {
-  content: '';
+  content: "";
   width: 50px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.5));
+  background: linear-gradient(90deg, transparent, rgba(240, 124, 0, 0.4));
 }
 
 .ft-label::after {
-  background: linear-gradient(90deg, rgba(245, 158, 11, 0.5), transparent);
+  background: linear-gradient(90deg, rgba(240, 124, 0, 0.4), transparent);
 }
 
 .ft-title {
   font-size: clamp(32px, 4vw, 48px);
   font-weight: 800;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0 0 12px;
   letter-spacing: -0.5px;
   line-height: 1.15;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
 .ft-subtitle {
   font-size: 16px;
-  color: rgba(255, 255, 255, 0.65);
+  color: #64748b;
   margin: 0 auto;
   font-weight: 400;
   max-width: 560px;
@@ -82,155 +86,73 @@
 .ft-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 24px;
+  gap: 28px;
 }
 
-/* ================= CARD ================= */
+/* ================= FLIP CARD ================= */
 .ft-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 36px 18px 30px;
-  border-radius: 24px;
-
-  /* Premium Deep Navy Glass Layering */
-  background: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.07) 0%,
-    rgba(255, 255, 255, 0.02) 40%,
-    rgba(11, 31, 77, 0.4) 100%
-  );
-
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-
-  border: 1px solid rgba(245, 158, 11, 0.18);
-  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  perspective: 1000px;
   cursor: pointer;
-
-  box-shadow:
-    0 20px 40px -15px rgba(0, 0, 0, 0.5),
-    inset 0 1px 1px rgba(255, 255, 255, 0.25),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.4);
-
-  transition:
-    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    background 0.4s ease;
 }
 
-/* Card Hover Ambient Light */
-.ft-card::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: 24px;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(245, 158, 11, 0.6),
-    transparent 50%,
-    rgba(217, 119, 6, 0.3)
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-
-.ft-card:hover {
-  transform: translateY(-8px) scale(1.01);
-  background: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(245, 158, 11, 0.05) 50%,
-    rgba(11, 31, 77, 0.6) 100%
-  );
-  border-color: rgba(245, 158, 11, 0.4);
-  box-shadow:
-    0 30px 60px -12px rgba(0, 0, 0, 0.65),
-    0 0 30px rgba(245, 158, 11, 0.15),
-    inset 0 1px 2px rgba(255, 255, 255, 0.4);
-}
-
-.ft-card:hover::before {
-  opacity: 1;
-}
-
-/* Luxury Glass Sweep Light */
-.ft-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -150%;
-  width: 70%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.15),
-    rgba(245, 158, 11, 0.08),
-    transparent
-  );
-  transform: skewX(-25deg);
-  transition: left 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
-}
-
-.ft-card:hover::after {
-  left: 150%;
-}
-
-/* ================= PHOTO ================= */
-.ft-card-photo-wrap {
+.ft-card-inner {
   position: relative;
-  margin-bottom: 22px;
-}
-
-.ft-card-photo-ring {
-  width: 136px;
-  height: 136px;
-  border-radius: 50%;
-  padding: 3px;
-  background: linear-gradient(135deg, #F59E0B 0%, #D97706 60%, rgba(245, 158, 11, 0.2) 100%);
-  box-shadow:
-    0 0 0 4px rgba(245, 158, 11, 0.08),
-    0 12px 24px rgba(0, 0, 0, 0.4);
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
-}
-
-.ft-card:hover .ft-card-photo-ring {
-  transform: scale(1.05);
-  box-shadow:
-    0 0 0 6px rgba(245, 158, 11, 0.18),
-    0 0 25px rgba(245, 158, 11, 0.3),
-    0 18px 36px rgba(0, 0, 0, 0.5);
-}
-
-.ft-card-photo {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  overflow: hidden;
-  background: #0B1F4D;
+  text-align: center;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
 }
 
-.ft-card-photo img {
+.ft-card:hover .ft-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* ================= FRONT & BACK shared ================= */
+.ft-card-front,
+.ft-card-back {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 8px 30px rgba(240, 124, 0, 0.12),
+    0 0 0 4px rgba(255, 255, 255, 0.6);
+  transition: box-shadow 0.4s ease;
+}
+
+.ft-card:hover .ft-card-front,
+.ft-card:hover .ft-card-back {
+  box-shadow:
+    0 16px 48px rgba(240, 124, 0, 0.2),
+    0 0 0 4px rgba(240, 124, 0, 0.2);
+}
+
+/* ================= FRONT — full photo ================= */
+.ft-card-front {
+  background: #f1f5f9;
+}
+
+.ft-card-front img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   display: block;
-  filter: grayscale(15%) contrast(1.05);
-  transition: filter 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.ft-card:hover .ft-card-photo img {
-  filter: grayscale(0%) contrast(1.1);
-  transform: scale(1.08);
+.ft-card:hover .ft-card-front img {
+  transform: scale(1.05);
 }
 
 .ft-card-avatar {
@@ -239,119 +161,90 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #1E3A8A, #0B1F4D);
-  color: #F59E0B;
-  font-size: 30px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f07c00;
+  font-size: 36px;
   font-weight: 800;
   letter-spacing: 1px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
-/* Floating Orbit Dots */
-.ft-card-dot {
+/* ================= BACK — photo bg + overlay text ================= */
+.ft-card-back {
+  background: linear-gradient(135deg, rgb(255, 140, 50), #f07c00);
+  transform: rotateY(180deg);
+}
+
+.ft-card-back-bg {
   position: absolute;
-  border-radius: 50%;
-  background: #F59E0B;
-  box-shadow: 0 0 8px #F59E0B;
-  opacity: 0;
-  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ft-card:hover .ft-card-dot {
-  opacity: 0.85;
-}
-
-.ft-dot-1 {
-  width: 6px;
-  height: 6px;
-  top: 6px;
-  right: 6px;
-  transition-delay: 0s;
-}
-
-.ft-dot-2 {
-  width: 4px;
-  height: 4px;
-  bottom: 12px;
-  right: 0px;
-  transition-delay: 0.06s;
-}
-
-.ft-dot-3 {
-  width: 5px;
-  height: 5px;
-  top: 24px;
-  left: -2px;
-  transition-delay: 0.12s;
-}
-
-.ft-card:hover .ft-dot-1 { transform: translate(5px, -5px); }
-.ft-card:hover .ft-dot-2 { transform: translate(6px, 4px); }
-.ft-card:hover .ft-dot-3 { transform: translate(-6px, -4px); }
-
-/* ================= TEXT ================= */
-.ft-card-info {
-  text-align: center;
-  position: relative;
-  z-index: 2;
+  inset: 0;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.ft-card-back-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 48px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.88) 0%,
+    rgba(15, 23, 42, 0.6) 40%,
+    transparent 100%
+  );
 }
 
 .ft-card-name {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   color: #ffffff;
   margin: 0 0 8px;
   line-height: 1.3;
-  letter-spacing: 0.2px;
-  transition: color 0.3s ease;
-}
-
-.ft-card:hover .ft-card-name {
-  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  text-align: center;
 }
 
 .ft-card-divider {
-  width: 24px;
+  width: 32px;
   height: 2px;
-  margin: 0 auto 10px;
-  background: linear-gradient(90deg, transparent, #F59E0B, transparent);
+  margin: 0 auto 8px;
+  background: linear-gradient(90deg, transparent, #f07c00, transparent);
   border-radius: 99px;
-  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease;
-}
-
-.ft-card:hover .ft-card-divider {
-  width: 44px;
-  background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), #F59E0B, rgba(245, 158, 11, 0.2));
 }
 
 .ft-card-role {
   display: block;
   font-size: 11px;
   font-weight: 600;
-  color: rgba(245, 158, 11, 0.9);
+  color: #f07c00;
   letter-spacing: 1.5px;
   text-transform: uppercase;
+  text-align: center;
   line-height: 1.4;
-  transition: color 0.3s ease;
-}
-
-.ft-card:hover .ft-card-role {
-  color: #F59E0B;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1200px) {
   .ft-grid {
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    gap: 24px;
   }
 }
 
 @media (max-width: 992px) {
   .ft-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    gap: 20px;
   }
 
   .ft-section {
@@ -362,20 +255,11 @@
 @media (max-width: 768px) {
   .ft-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    gap: 18px;
   }
 
   .ft-header {
     margin-bottom: 44px;
-  }
-
-  .ft-card {
-    padding: 28px 14px 24px;
-  }
-
-  .ft-card-photo-ring {
-    width: 98px;
-    height: 98px;
   }
 
   .ft-card-name {
@@ -383,7 +267,7 @@
   }
 
   .ft-card-role {
-    font-size: 10px;
+    font-size: 9.5px;
     letter-spacing: 1.2px;
   }
 }
@@ -391,13 +275,8 @@
 @media (max-width: 480px) {
   .ft-grid {
     grid-template-columns: repeat(1, 1fr);
-    max-width: 320px;
+    max-width: 280px;
     margin: 0 auto;
-    gap: 18px;
-  }
-
-  .ft-card-photo-ring {
-    width: 106px;
-    height: 106px;
+    gap: 20px;
   }
 }

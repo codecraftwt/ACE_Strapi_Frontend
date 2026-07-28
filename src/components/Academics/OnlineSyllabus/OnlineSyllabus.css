@@ -915,70 +915,6 @@
 }
 
 /* ═══════════════════════════════════════════
-   PDF OVERLAY — Professional Toolbar
-   ═══════════════════════════════════════════ */
-.os-pdf-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: #f8fafc;
-  display: flex;
-  flex-direction: column;
-}
-
-.os-pdf-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 28px;
-  background: rgba(12, 18, 34, 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  flex-shrink: 0;
-  gap: 16px;
-}
-
-.os-pdf-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 22px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.85rem;
-  font-weight: 500;
-  font-family: 'Inter', inherit;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.os-pdf-back:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.18);
-}
-
-.os-pdf-label {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.45);
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.os-pdf-frame {
-  flex: 1;
-  width: 100%;
-  border: none;
-}
-
-/* ═══════════════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════════════ */
 @media (max-width: 768px) {
@@ -1026,8 +962,6 @@
 
   .os-page-btn { padding: 10px 16px; font-size: 0.78rem; }
   .os-page-num { min-width: 36px; height: 36px; font-size: 0.8rem; }
-
-  .os-pdf-label { display: none; }
 }
 
 @media (max-width: 480px) {

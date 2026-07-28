@@ -1,0 +1,205 @@
+/* ==========================================================================
+   SHARED BUTTONS — Two reusable patterns
+   1. .download-btn  → Slide-reveal download button (orange/green)
+   2. .btn-skew      → Skew-fill action button (orange/white)
+   Typography: Inter | Palette: Orange (#f97316), Navy (#0f172a)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   PATTERN 1 — SLIDE-REVEAL DOWNLOAD BUTTON
+   Structure:
+     <a class="download-btn" href="..." download>
+       <span class="download-btn-slide"></span>
+       <span class="download-btn-docs">
+         <svg>...</svg> Download
+       </span>
+     </a>
+
+   On hover: the colored layer (.download-btn-slide) slides up from
+   below the text layer (.download-btn-docs), creating a reveal effect.
+   ========================================================================== */
+
+.download-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+/* Colored background layer (slides up on hover) */
+.download-btn-slide {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  border-radius: inherit;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+/* Visible text/icon layer (sits on top) */
+.download-btn-docs {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+.download-btn-docs svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Hover: slide color up, change text to white */
+.download-btn:hover .download-btn-slide {
+  transform: translateY(0);
+}
+
+.download-btn:hover .download-btn-docs {
+  color: #fff;
+}
+
+.download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.35);
+}
+
+.download-btn:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+}
+
+/* Focus accessibility */
+.download-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(249, 115, 22, 0.2),
+    0 8px 24px rgba(249, 115, 22, 0.35);
+}
+
+
+/* ==========================================================================
+   PATTERN 2 — SKEW-FILL ACTION BUTTON
+   Structure:
+     <button class="btn-skew" onClick={...}>
+       <svg>...</svg> View Document
+     </button>
+
+   On hover: an orange pseudo-element sweeps in from left via skewX,
+   filling the button with color. Text transitions to white.
+   ========================================================================== */
+
+.btn-skew {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.08), rgba(234, 88, 12, 0.04));
+  color: #f97316;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.3s ease;
+}
+
+/* Skew sweep pseudo-element — oversized to cover every corner when skewed */
+.btn-skew::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -10%;
+  width: 140%;
+  height: 200%;
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  border-radius: inherit;
+  transform: skewX(-45deg) scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+/* Text & icon sit above the sweep */
+.btn-skew svg,
+.btn-skew span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-skew svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+/* Hover: sweep fills, text goes white */
+.btn-skew:hover::after {
+  transform: skewX(-45deg) scaleX(1);
+}
+
+.btn-skew:hover {
+  color: #fff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.35);
+}
+
+.btn-skew:hover svg {
+  transform: translateX(3px);
+}
+
+.btn-skew:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+}
+
+/* Focus accessibility */
+.btn-skew:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(249, 115, 22, 0.2),
+    0 8px 24px rgba(249, 115, 22, 0.35);
+}
+
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .btn-skew {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .download-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,5 +1,5 @@
-import Placements from "../components/Placements/Placements";
+import PlacementPage from "../components/Placements/PlacementPage";
 
 export default function PlacementsPage() {
-  return <Placements />;
+  return <PlacementPage />;
 }

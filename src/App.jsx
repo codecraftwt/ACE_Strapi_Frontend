@@ -81,10 +81,15 @@ import AcademicCalendar from "./components/Academics/AcademicCalendar/AcademicCa
 import StudentClubs from "./components/Academics/StudentClubs/StudentClubs";
 import VirtualLab from "./components/Academics/VirtualLab";
 
-import AdminStaff from "./components/ExamCell/AdminStaff";
-import ExamTimetable from "./components/ExamCell/ExamTimetable";
-import ExamNotice from "./components/ExamCell/ExamNotice";
-import ExamResult from "./components/ExamCell/ExamResult";
+import AdminStaff from "./components/ExamCell/AdminStaff/AdminStaff";
+import ExamTimetable from "./components/ExamCell/ExamTimetable/ExamTimetable";
+import ExamNotice from "./components/ExamCell/ExamNotice/ExamNotice";
+import ExamResult from "./components/ExamCell/ExamResult/ExamResult";
+import ExamCalendar from "./components/ExamCell/ExamCalendar/ExamCalendar";
+import ExamRulesRegulations from "./components/ExamCell/ExamRulesRegulations/ExamRulesRegulations";
+import ExamPaperSetting from "./components/ExamCell/ExamPaperSetting/ExamPaperSetting";
+import ExamFacultyRemuneration from "./components/ExamCell/ExamFacultyRemuneration/ExamFacultyRemuneration";
+import ExamOldQuestionPapers from "./components/ExamCell/ExamOldQuestionPapers/ExamOldQuestionPapers";
 
 import ContactUs from "./components/Contact/ContactUs";
 import CareerApply from "./components/Contact/CareerApply";
@@ -166,6 +171,11 @@ function App() {
             <Route path="/examtimetable" element={<ExamTimetable />} />
             <Route path="/exam_notice" element={<ExamNotice />} />
             <Route path="/result" element={<ExamResult />} />
+            <Route path="/exam_Calendar" element={<ExamCalendar />} />
+            <Route path="/revised_rules_regulations" element={<ExamRulesRegulations />} />
+            <Route path="/paper_setting" element={<ExamPaperSetting />} />
+            <Route path="/facultyRemuneration" element={<ExamFacultyRemuneration />} />
+            <Route path="/old_question_papers" element={<ExamOldQuestionPapers />} />
 
             <Route path="/admission_enquiry" element={<Enquiry />} />
             <Route path="/contact_us" element={<ContactUs />} />

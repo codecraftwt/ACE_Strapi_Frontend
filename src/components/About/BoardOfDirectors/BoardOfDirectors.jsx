@@ -135,33 +135,49 @@ export default function BoardOfDirectors() {
               whileInView="visible"
               viewport={{ once: true, margin: "-40px" }}
             >
-              {directors.map((person) => (
-                <motion.div
-                  className="bod-card"
-                  key={person.id}
-                  variants={cardUp}
-                  whileHover={{ y: -10, transition: { duration: 0.35, ease } }}
-                >
-                  <div className="bod-card-photo">
-                    {person.photo?.url ? (
-                      <img
-                        src={`${config.BASE_URL}${person.photo.url}`}
-                        alt={person.photo.alternativeText || person.personName}
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="bod-card-avatar">
-                        {person.personName?.split(" ").map(w => w[0]).join("").slice(0, 2)}
+              {directors.map((person) => {
+                const imgUrl = person.photo?.url
+                  ? `${config.BASE_URL}${person.photo.url}`
+                  : null;
+                return (
+                  <motion.div
+                    className="bod-card"
+                    key={person.id}
+                    variants={cardUp}
+                  >
+                    <div className="bod-card-inner">
+                      <div className="bod-card-front">
+                        {imgUrl ? (
+                          <img
+                            src={imgUrl}
+                            alt={person.photo.alternativeText || person.personName}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="bod-card-avatar">
+                            {person.personName?.split(" ").map(w => w[0]).join("").slice(0, 2)}
+                          </div>
+                        )}
                       </div>
-                    )}
-                    <div className="bod-card-overlay" />
-                  </div>
-                  <div className="bod-card-info">
-                    <h4 className="bod-card-name">{person.personName}</h4>
-                    <span className="bod-card-role">{person.designation}</span>
-                  </div>
-                </motion.div>
-              ))}
+                      <div className="bod-card-back">
+                        {imgUrl && (
+                          <img
+                            src={imgUrl}
+                            alt=""
+                            className="bod-card-back-bg"
+                            loading="lazy"
+                          />
+                        )}
+                        <div className="bod-card-back-content">
+                          <h4 className="bod-card-name">{person.personName}</h4>
+                          <div className="bod-card-divider" />
+                          <span className="bod-card-role">{person.designation}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
             </motion.div>
           </>
         )}

@@ -1,0 +1,410 @@
+/* ==========================================================================
+   EXAM PAPER SETTING — Card Grid (Orange + Navy Glassmorphism)
+   Prefix: eps- | Typography: Inter | Card grid layout
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+.eps {
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Loading ─── */
+.eps-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  gap: 20px;
+  color: rgba(100, 116, 139, 0.7);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.eps-spinner {
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid rgba(249, 115, 22, 0.12);
+  border-top-color: #f97316;
+  border-radius: 50%;
+  animation: eps-spin 0.7s linear infinite;
+}
+
+@keyframes eps-spin {
+  to { transform: rotate(360deg); }
+}
+
+.eps-error {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.eps-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ═══════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════ */
+
+.eps-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 40px 80px;
+  text-align: center;
+  background: linear-gradient(165deg, #0f172a 0%, #0c1222 50%, #111827 100%);
+}
+
+.eps-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.eps-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: eps-float 12s ease-in-out infinite;
+}
+
+.eps-orb-1 {
+  width: 500px;
+  height: 500px;
+  top: -200px;
+  right: -150px;
+  background: rgba(249, 115, 22, 0.08);
+  animation-delay: 0s;
+}
+
+.eps-orb-2 {
+  width: 350px;
+  height: 350px;
+  bottom: -120px;
+  left: -80px;
+  background: rgba(234, 88, 12, 0.05);
+  animation-delay: -4s;
+}
+
+.eps-orb-3 {
+  width: 200px;
+  height: 200px;
+  top: 40%;
+  left: 15%;
+  background: rgba(249, 115, 22, 0.04);
+  animation-delay: -8s;
+}
+
+@keyframes eps-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+.eps-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.eps-line-accent {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.2), transparent);
+}
+
+.eps-line-1 {
+  width: 400px;
+  top: 35%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+}
+
+.eps-line-2 {
+  width: 300px;
+  bottom: 30%;
+  left: 50%;
+  transform: translateX(-50%) rotate(5deg);
+}
+
+.eps-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.eps-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  color: #fdba74;
+  margin-bottom: 16px;
+  padding: 6px 16px;
+  border: 1px solid rgba(253, 186, 116, 0.2);
+  border-radius: 40px;
+  background: rgba(249, 115, 22, 0.06);
+}
+
+.eps-hero-title {
+  font-size: clamp(2rem, 5.5vw, 3rem);
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 18px;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+}
+
+.eps-hero-highlight {
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fdba74 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.eps-hero-divider {
+  width: 60px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f97316, #fb923c);
+  margin: 0 auto 18px;
+  transform-origin: center;
+}
+
+.eps-hero-sub {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════
+   CONTENT — Card Grid
+   ═══════════════════════════════════════════ */
+
+.eps-content {
+  padding: 48px 0 80px;
+}
+
+.eps-section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.eps-section-label {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #f97316;
+  margin-bottom: 12px;
+}
+
+.eps-section-title {
+  font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 14px;
+  letter-spacing: -0.3px;
+}
+
+.eps-section-rule {
+  width: 48px;
+  height: 2.5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f97316, #fb923c);
+  margin: 0 auto;
+}
+
+/* ─── Single column ─── */
+.eps-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ─── Card ─── */
+.eps-card {
+  position: relative;
+  border-radius: 18px;
+  border: 1.5px solid rgba(249, 115, 22, 0.45);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eps-card:hover {
+  border-color: #f97316;
+  box-shadow: 0 12px 40px rgba(249, 115, 22, 0.12);
+}
+
+.eps-card-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+  padding: 24px 28px;
+  box-shadow:
+    0 2px 16px rgba(0, 0, 0, 0.04),
+    0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eps-card:hover .eps-card-inner {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.08),
+    0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+/* Left icon */
+.eps-card-icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 88, 12, 0.04));
+  border: 1.5px solid rgba(249, 115, 22, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f97316;
+  transition: all 0.35s ease;
+}
+
+.eps-card:hover .eps-card-icon {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Middle info */
+.eps-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.eps-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.eps-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.eps-card-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.eps-card-desc {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Download button — uses shared .download-btn from SharedButtons.css */
+
+/* ─── Empty ─── */
+.eps-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 24px;
+}
+
+.eps-empty-icon {
+  color: #cbd5e1;
+  margin-bottom: 16px;
+}
+
+.eps-empty p {
+  color: #94a3b8;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .eps-hero {
+    padding: 64px 20px 56px;
+  }
+
+  .eps-container {
+    padding: 0 20px;
+  }
+
+  .eps-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .eps-card-inner {
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .eps-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .eps-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .eps-btn {
+    padding: 9px 16px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .eps-hero {
+    padding: 52px 16px 44px;
+  }
+
+  .eps-hero-title {
+    font-size: 1.6rem;
+  }
+
+  .eps-hero-sub {
+    font-size: 0.9rem;
+  }
+
+  .eps-section-title {
+    font-size: 1.3rem;
+  }
+}

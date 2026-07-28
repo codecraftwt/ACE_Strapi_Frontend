@@ -108,33 +108,49 @@ export default function CollegeAdministration() {
             whileInView="visible"
             viewport={{ once: true, margin: "-40px" }}
           >
-            {members.map((person) => (
-              <motion.div
-                className="ca-card"
-                key={person.id}
-                variants={cardUp}
-                whileHover={{ y: -10, transition: { duration: 0.35, ease } }}
-              >
-                <div className="ca-card-photo">
-                  {person.photo?.url ? (
-                    <img
-                      src={`${config.BASE_URL}${person.photo.url}`}
-                      alt={person.photo.alternativeText || person.personName}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="ca-photo-fallback">
-                      {person.personName?.split(" ").map(w => w[0]).join("").slice(0, 2)}
+            {members.map((person) => {
+              const imgUrl = person.photo?.url
+                ? `${config.BASE_URL}${person.photo.url}`
+                : null;
+              return (
+                <motion.div
+                  className="ca-card"
+                  key={person.id}
+                  variants={cardUp}
+                >
+                  <div className="ca-card-inner">
+                    <div className="ca-card-front">
+                      {imgUrl ? (
+                        <img
+                          src={imgUrl}
+                          alt={person.photo.alternativeText || person.personName}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="ca-photo-fallback">
+                          {person.personName?.split(" ").map(w => w[0]).join("").slice(0, 2)}
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-                <div className="ca-card-info">
-                  <h3 className="ca-card-name">{person.personName}</h3>
-                  <div className="ca-card-divider" />
-                  <span className="ca-card-role">{person.designation}</span>
-                </div>
-              </motion.div>
-            ))}
+                    <div className="ca-card-back">
+                      {imgUrl && (
+                        <img
+                          src={imgUrl}
+                          alt=""
+                          className="ca-card-back-bg"
+                          loading="lazy"
+                        />
+                      )}
+                      <div className="ca-card-back-content">
+                        <h3 className="ca-card-name">{person.personName}</h3>
+                        <div className="ca-card-divider" />
+                        <span className="ca-card-role">{person.designation}</span>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </motion.div>
         </div>
       )}

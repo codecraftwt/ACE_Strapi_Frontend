@@ -1,0 +1,365 @@
+/* ==========================================================================
+   EXAM OLD QUESTION PAPERS — Google Drive Card (Orange + Navy)
+   Prefix: eoq- | Single large card with Drive open button
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+.eoq {
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Loading ─── */
+.eoq-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  gap: 20px;
+  color: rgba(100, 116, 139, 0.7);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.eoq-spinner {
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid rgba(249, 115, 22, 0.12);
+  border-top-color: #f97316;
+  border-radius: 50%;
+  animation: eoq-spin 0.7s linear infinite;
+}
+
+@keyframes eoq-spin {
+  to { transform: rotate(360deg); }
+}
+
+.eoq-error {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.eoq-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ═══════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════ */
+
+.eoq-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 40px 80px;
+  text-align: center;
+  background: linear-gradient(165deg, #0f172a 0%, #0c1222 50%, #111827 100%);
+}
+
+.eoq-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.eoq-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: eoq-float 12s ease-in-out infinite;
+}
+
+.eoq-orb-1 {
+  width: 500px;
+  height: 500px;
+  top: -200px;
+  right: -150px;
+  background: rgba(249, 115, 22, 0.08);
+}
+
+.eoq-orb-2 {
+  width: 350px;
+  height: 350px;
+  bottom: -120px;
+  left: -80px;
+  background: rgba(234, 88, 12, 0.05);
+  animation-delay: -4s;
+}
+
+.eoq-orb-3 {
+  width: 200px;
+  height: 200px;
+  top: 40%;
+  left: 15%;
+  background: rgba(249, 115, 22, 0.04);
+  animation-delay: -8s;
+}
+
+@keyframes eoq-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+.eoq-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.eoq-line-accent {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.2), transparent);
+}
+
+.eoq-line-1 {
+  width: 400px;
+  top: 35%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+}
+
+.eoq-line-2 {
+  width: 300px;
+  bottom: 30%;
+  left: 50%;
+  transform: translateX(-50%) rotate(5deg);
+}
+
+.eoq-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.eoq-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  color: #fdba74;
+  margin-bottom: 16px;
+  padding: 6px 16px;
+  border: 1px solid rgba(253, 186, 116, 0.2);
+  border-radius: 40px;
+  background: rgba(249, 115, 22, 0.06);
+}
+
+.eoq-hero-title {
+  font-size: clamp(2rem, 5.5vw, 3rem);
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 18px;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+}
+
+.eoq-hero-highlight {
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fdba74 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.eoq-hero-divider {
+  width: 60px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f97316, #fb923c);
+  margin: 0 auto 18px;
+  transform-origin: center;
+}
+
+.eoq-hero-sub {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════
+   CONTENT — Drive Card
+   ═══════════════════════════════════════════ */
+
+.eoq-content {
+  padding: 60px 0 80px;
+}
+
+.eoq-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ─── Card ─── */
+.eoq-card {
+  position: relative;
+  border-radius: 22px;
+  border: 2px solid rgba(249, 115, 22, 0.35);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eoq-card:hover {
+  border-color: #f97316;
+  box-shadow: 0 16px 48px rgba(249, 115, 22, 0.12);
+}
+
+.eoq-card-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: 23px;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.15), transparent 50%, rgba(249, 115, 22, 0.1));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.eoq-card:hover .eoq-card-glow {
+  opacity: 1;
+}
+
+.eoq-card-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 22px;
+  padding: 32px 36px;
+  transition: background 0.35s ease;
+}
+
+.eoq-card:hover .eoq-card-inner {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.eoq-card-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Icon */
+.eoq-card-icon {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.12), rgba(234, 88, 12, 0.04));
+  border: 1.5px solid rgba(249, 115, 22, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f97316;
+  transition: all 0.35s ease;
+}
+
+.eoq-card:hover .eoq-card-icon {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  border-color: transparent;
+  color: #fff;
+  transform: scale(1.06);
+}
+
+/* Info */
+.eoq-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.eoq-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+.eoq-card-sub {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Button — uses shared .btn-skew from SharedButtons.css */
+
+/* ─── Empty ─── */
+.eoq-empty {
+  text-align: center;
+  padding: 80px 24px;
+}
+
+.eoq-empty-icon {
+  color: #cbd5e1;
+  margin-bottom: 16px;
+}
+
+.eoq-empty p {
+  color: #94a3b8;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .eoq-hero {
+    padding: 64px 20px 56px;
+  }
+
+  .eoq-container {
+    padding: 0 20px;
+  }
+
+  .eoq-card-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 24px;
+    gap: 20px;
+  }
+
+  .eoq-card-left {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .eoq-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .eoq-hero {
+    padding: 52px 16px 44px;
+  }
+
+  .eoq-hero-title {
+    font-size: 1.6rem;
+  }
+
+  .eoq-hero-sub {
+    font-size: 0.9rem;
+  }
+
+  .eoq-card-inner {
+    padding: 22px 18px;
+  }
+}

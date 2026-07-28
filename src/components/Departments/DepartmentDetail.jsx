@@ -863,29 +863,30 @@ export default function DepartmentDetail() {
                   const fInitials = (f.Name || "?").split(" ").filter(Boolean).slice(-2).map((w) => w[0]).join("").toUpperCase();
                   return (
                     <motion.div key={f.id} className="dept-faculty-card" variants={itemFade}>
-                      <div className="dept-faculty-dot dept-faculty-dot-1" />
-                      <div className="dept-faculty-dot dept-faculty-dot-2" />
-                      <div className="dept-faculty-dot dept-faculty-dot-3" />
-                      <div className="dept-faculty-top">
-                        <div className="dept-faculty-photo-ring">
-                          <div className="dept-faculty-photo">
-                            {fPhoto ? (
-                              <img src={fPhoto} alt={f.Name || ""} />
-                            ) : (
-                              <div className="dept-faculty-photo-placeholder">{fInitials}</div>
+                      <div className="dept-faculty-card-inner">
+                        <div className="dept-faculty-front">
+                          {fPhoto ? (
+                            <img src={fPhoto} alt={f.Name || ""} />
+                          ) : (
+                            <div className="dept-faculty-photo-placeholder">{fInitials}</div>
+                          )}
+                        </div>
+                        <div className="dept-faculty-back">
+                          {fPhoto && (
+                            <img src={fPhoto} alt="" className="dept-faculty-back-bg" />
+                          )}
+                          <div className="dept-faculty-back-content">
+                            <h3>{f.Name || "Faculty Member"}</h3>
+                            {f.designation && <span className="faculty-designation">{f.designation}</span>}
+                            {f.qualification && (
+                              <div className="faculty-info">
+                                <p className="faculty-label">Qualification</p>
+                                <p className="dept-faculty-qualification">{f.qualification}</p>
+                              </div>
                             )}
                           </div>
                         </div>
-                        <h3>{f.Name || "Faculty Member"}</h3>
-                        {f.designation && <span className="faculty-designation">{f.designation}</span>}
                       </div>
-                      <div className="faculty-divider" />
-                      {f.qualification && (
-                        <div className="faculty-info">
-                          <p className="faculty-label">Qualification</p>
-                          <p className="dept-faculty-qualification">{f.qualification}</p>
-                        </div>
-                      )}
                     </motion.div>
                   );
                 })}

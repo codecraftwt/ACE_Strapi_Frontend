@@ -29,8 +29,8 @@ export default function FoundersTrustees() {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.06, delayChildren: 0.1 }
-    }
+      transition: { staggerChildren: 0.07, delayChildren: 0.1 },
+    },
   };
 
   const cardUp = {
@@ -39,15 +39,14 @@ export default function FoundersTrustees() {
       opacity: 1,
       y: 0,
       scale: 1,
-      transition: { duration: 0.7, ease }
-    }
+      transition: { duration: 0.7, ease },
+    },
   };
 
   return (
     <section className="ft-section">
       <div className="ft-bg-pattern" />
       <div className="ft-container">
-
         <motion.div
           className="ft-header"
           initial={{ opacity: 0, y: 24 }}
@@ -69,45 +68,58 @@ export default function FoundersTrustees() {
           whileInView="visible"
           viewport={{ once: true, margin: "-40px" }}
         >
-          {people.map((person) => (
-            <motion.div
-              className="ft-card"
-              key={person.id}
-              variants={cardUp}
-              whileHover={{ y: -12, transition: { duration: 0.35, ease } }}
-            >
-              <div className="ft-card-shine" />
+          {people.map((person) => {
+            const initials = person.PersonName
+              ?.split(" ")
+              .map((w) => w[0])
+              .join("")
+              .slice(0, 2);
 
-              <div className="ft-card-photo-wrap">
-                <div className="ft-card-photo-ring">
-                  <div className="ft-card-photo">
-                    {person.Photo?.url ? (
+            const imgUrl = person.Photo?.url
+              ? `${config.BASE_URL}${person.Photo.url}`
+              : null;
+
+            return (
+              <motion.div
+                className="ft-card"
+                key={person.id}
+                variants={cardUp}
+              >
+                <div className="ft-card-inner">
+                  {/* FRONT — full photo only */}
+                  <div className="ft-card-front">
+                    {imgUrl ? (
                       <img
-                        src={`${config.BASE_URL}${person.Photo.url}`}
+                        src={imgUrl}
                         alt={person.Photo.alternativeText || person.PersonName}
                         loading="lazy"
                       />
                     ) : (
-                      <div className="ft-card-avatar">
-                        {person.PersonName?.split(" ").map(w => w[0]).join("").slice(0, 2)}
-                      </div>
+                      <div className="ft-card-avatar">{initials}</div>
                     )}
                   </div>
+
+                  {/* BACK — photo bg + name & designation */}
+                  <div className="ft-card-back">
+                    {imgUrl && (
+                      <img
+                        src={imgUrl}
+                        alt=""
+                        className="ft-card-back-bg"
+                        loading="lazy"
+                      />
+                    )}
+                    <div className="ft-card-back-content">
+                      <h3 className="ft-card-name">{person.PersonName}</h3>
+                      <div className="ft-card-divider" />
+                      <span className="ft-card-role">{person.Designation}</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="ft-card-dot ft-dot-1" />
-                <div className="ft-card-dot ft-dot-2" />
-                <div className="ft-card-dot ft-dot-3" />
-              </div>
-
-              <div className="ft-card-info">
-                <h3 className="ft-card-name">{person.PersonName}</h3>
-                <div className="ft-card-divider" />
-                <span className="ft-card-role">{person.Designation}</span>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </motion.div>
-
       </div>
     </section>
   );

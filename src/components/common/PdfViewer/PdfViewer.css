@@ -1,0 +1,196 @@
+/* ==========================================================================
+   PDF VIEWER — Shared Popup Modal
+   Typography: Inter | Palette: Orange, Navy, White
+   ========================================================================== */
+
+.pdfv-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 20px;
+}
+
+.pdfv-modal {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  height: 88vh;
+  max-height: 800px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.3),
+    0 8px 32px rgba(249, 115, 22, 0.08);
+}
+
+/* ─── Bar ─── */
+.pdfv-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  border-bottom: 1px solid rgba(249, 115, 22, 0.15);
+  flex-shrink: 0;
+}
+
+.pdfv-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-family: 'Inter', inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.pdfv-back:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.pdfv-title {
+  flex: 1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.pdfv-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pdfv-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-family: 'Inter', inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.pdfv-action-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.pdfv-action-btn--primary {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  border-color: transparent;
+  color: #fff;
+}
+
+.pdfv-action-btn--primary:hover {
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+  transform: translateY(-1px);
+}
+
+.pdfv-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pdfv-close:hover {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: rgba(220, 38, 38, 0.3);
+  color: #fca5a5;
+}
+
+/* ─── Body ─── */
+.pdfv-body {
+  flex: 1;
+  min-height: 0;
+  background: #e2e8f0;
+}
+
+.pdfv-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 768px) {
+  .pdfv-overlay {
+    padding: 10px;
+  }
+
+  .pdfv-modal {
+    height: 92vh;
+    max-height: none;
+    border-radius: 14px;
+  }
+
+  .pdfv-bar {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .pdfv-back {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .pdfv-action-label {
+    display: none;
+  }
+
+  .pdfv-action-btn {
+    padding: 6px 8px;
+  }
+
+  .pdfv-title {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pdfv-back span {
+    display: none;
+  }
+
+  .pdfv-back {
+    padding: 6px 8px;
+  }
+}

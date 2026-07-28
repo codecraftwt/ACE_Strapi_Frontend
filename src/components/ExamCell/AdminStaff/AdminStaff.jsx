@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import config from "../../config";
+import config from "../../../config";
 import "./AdminStaff.css";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -346,6 +346,7 @@ export default function AdminStaff() {
               {examCell.map((member, idx) => {
                 const memberPhoto = member.Photo?.formats?.small?.url || member.Photo?.url || "";
                 const initials = (member.Name || "").split(" ").filter(Boolean).slice(-2).map((w) => w[0]).join("").toUpperCase();
+                const imgUrl = memberPhoto ? `${config.BASE_URL}${memberPhoto}` : null;
                 return (
                   <motion.div
                     key={member.id}
@@ -355,26 +356,23 @@ export default function AdminStaff() {
                     viewport={{ once: true, margin: "-40px" }}
                     transition={{ duration: 0.45, delay: idx * 0.08, ease }}
                   >
-                    <div className="ec-team-card-dot ec-team-dot-1" />
-                    <div className="ec-team-card-dot ec-team-dot-2" />
-                    <div className="ec-team-card-dot ec-team-dot-3" />
                     <div className="ec-team-card-inner">
-                      <div className="ec-team-photo-ring">
-                        <div className="ec-team-photo">
-                          {memberPhoto ? (
-                            <img
-                              src={`${config.BASE_URL}${memberPhoto}`}
-                              alt={member.Name}
-                            />
-                          ) : (
-                            <div className="ec-team-photo-placeholder">{initials}</div>
-                          )}
-                        </div>
+                      <div className="ec-team-front">
+                        {imgUrl ? (
+                          <img src={imgUrl} alt={member.Name} />
+                        ) : (
+                          <div className="ec-team-photo-placeholder">{initials}</div>
+                        )}
                       </div>
-                      <div className="ec-team-info">
-                        <h3 className="ec-team-name">{member.Name}</h3>
-                        <div className="ec-team-divider" />
-                        <p className="ec-team-desig">{member.designation}</p>
+                      <div className="ec-team-back">
+                        {imgUrl && (
+                          <img src={imgUrl} alt="" className="ec-team-back-bg" />
+                        )}
+                        <div className="ec-team-back-content">
+                          <h3 className="ec-team-name">{member.Name}</h3>
+                          <div className="ec-team-divider" />
+                          <p className="ec-team-desig">{member.designation}</p>
+                        </div>
                       </div>
                     </div>
                   </motion.div>

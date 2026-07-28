@@ -256,65 +256,6 @@
   font-size: 1rem;
 }
 
-/* ═══ PDF OVERLAY ═══ */
-.rr-pdf-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: var(--bg);
-  display: flex;
-  flex-direction: column;
-}
-
-.rr-pdf-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 24px;
-  background: #0c1222;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  flex-shrink: 0;
-  gap: 16px;
-}
-
-.rr-pdf-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.85rem;
-  font-weight: 500;
-  font-family: inherit;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-.rr-pdf-back:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-}
-
-.rr-pdf-label {
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.45);
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.rr-pdf-frame {
-  flex: 1;
-  width: 100%;
-  border: none;
-}
-
 /* ═══ RESPONSIVE ═══ */
 @media (max-width: 768px) {
   .rr-hero {
@@ -339,10 +280,6 @@
   .rr-doc-btn {
     width: 100%;
     justify-content: center;
-  }
-
-  .rr-pdf-label {
-    display: none;
   }
 }
 

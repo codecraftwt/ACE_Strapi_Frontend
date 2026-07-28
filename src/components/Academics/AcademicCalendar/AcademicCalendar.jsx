@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import config from "../../../config";
+import PdfViewer from "../../common/PdfViewer/PdfViewer";
 import "./AcademicCalendar.css";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -53,36 +54,6 @@ export default function AcademicCalendar() {
 
   return (
     <div className="ac">
-      <AnimatePresence>
-        {activePdf && (
-          <motion.div
-            className="ac-pdf-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <div className="ac-pdf-bar">
-              <button
-                className="ac-pdf-back"
-                onClick={() => setActivePdf(null)}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M19 12H5" /><path d="M12 19l-7-7 7-7" />
-                </svg>
-                Back
-              </button>
-              <span className="ac-pdf-label">{activePdf.title || activePdf.Tilte}</span>
-            </div>
-            <iframe
-              src={activePdf.Link}
-              title={activePdf.title || activePdf.Tilte}
-              className="ac-pdf-frame"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       <section className="ac-hero">
         <div className="ac-hero-bg">
           <div className="ac-shape ac-shape-1" />
@@ -231,6 +202,8 @@ export default function AcademicCalendar() {
           )}
         </div>
       </section>
+
+      <PdfViewer url={activePdf?.Link} title={activePdf?.title || activePdf?.Tilte} onClose={() => setActivePdf(null)} />
     </div>
   );
 }

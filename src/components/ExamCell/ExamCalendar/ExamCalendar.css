@@ -1,0 +1,722 @@
+/* ==========================================================================
+   EXAM CALENDAR — Premium Orange + Navy Glassmorphism
+   Typography: Inter | Palette: Orange, Navy, White, Slate
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+.ecal {
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Loading ─── */
+.ecal-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  gap: 20px;
+  color: rgba(100, 116, 139, 0.7);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.ecal-spinner {
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid rgba(249, 115, 22, 0.12);
+  border-top-color: #f97316;
+  border-radius: 50%;
+  animation: ecal-spin 0.7s linear infinite;
+}
+
+@keyframes ecal-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ecal-error {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.ecal-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ═══════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════ */
+
+.ecal-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 40px 80px;
+  text-align: center;
+  background: linear-gradient(165deg, #0f172a 0%, #0c1222 50%, #111827 100%);
+}
+
+.ecal-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ecal-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.ecal-shape-1 {
+  width: 500px;
+  height: 500px;
+  top: -180px;
+  right: -120px;
+  background: rgba(249, 115, 22, 0.08);
+  animation: ecal-float 20s ease-in-out infinite;
+}
+
+.ecal-shape-2 {
+  width: 350px;
+  height: 350px;
+  bottom: -100px;
+  left: -60px;
+  background: rgba(30, 58, 138, 0.06);
+  animation: ecal-float 25s ease-in-out infinite reverse;
+}
+
+.ecal-shape-3 {
+  width: 200px;
+  height: 200px;
+  top: 25%;
+  left: 12%;
+  background: rgba(251, 146, 60, 0.04);
+  animation: ecal-float 18s ease-in-out infinite 2s;
+}
+
+@keyframes ecal-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(12px, -18px) scale(1.03); }
+  66% { transform: translate(-8px, 12px) scale(0.97); }
+}
+
+.ecal-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+.ecal-grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+}
+
+.ecal-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.ecal-tag {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 50px;
+  background: rgba(249, 115, 22, 0.12);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  color: #fb923c;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.ecal-hero-title {
+  font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 20px;
+  line-height: 1.08;
+  letter-spacing: -1px;
+}
+
+.ecal-hero-rule {
+  width: 56px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f97316, #fb923c, #fdba74);
+  margin: 0 auto 20px;
+  transform-origin: center;
+}
+
+.ecal-hero-sub {
+  color: rgba(203, 213, 225, 0.65);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* ═══════════════════════════════════════════
+   CALENDAR SECTION
+   ═══════════════════════════════════════════ */
+
+.ecal-section {
+  padding: 60px 0 100px;
+}
+
+/* ─── Toolbar ─── */
+.ecal-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.ecal-toolbar-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ecal-toolbar-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ecal-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ecal-toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ─── Search (compact) ─── */
+.ecal-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+  max-width: 320px;
+}
+
+.ecal-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.ecal-search {
+  width: 100%;
+  padding: 9px 36px 9px 38px;
+  border: 1.5px solid rgba(249, 115, 22, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-family: 'Inter', inherit;
+  font-size: 0.82rem;
+  color: #0f172a;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.ecal-search:focus {
+  outline: none;
+  border-color: #f97316;
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1), 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.ecal-search::placeholder {
+  color: #94a3b8;
+}
+
+.ecal-search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(249, 115, 22, 0.08);
+  color: #f97316;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ecal-search-clear:hover {
+  background: rgba(249, 115, 22, 0.15);
+}
+
+/* ─── Result Count ─── */
+.ecal-result-count {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #94a3b8;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ─── Pagination (compact, inline) ─── */
+.ecal-pagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ecal-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(249, 115, 22, 0.12);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #64748b;
+  font-family: 'Inter', inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ecal-page-btn:hover:not(:disabled) {
+  border-color: rgba(249, 115, 22, 0.25);
+  color: #f97316;
+  background: rgba(249, 115, 22, 0.06);
+}
+
+.ecal-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ecal-page-info {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #94a3b8;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+/* ─── Year Pills (compact) ─── */
+.ecal-year-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ecal-year-pill {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(249, 115, 22, 0.12);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #64748b;
+  font-family: 'Inter', inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+.ecal-year-pill:hover {
+  border-color: rgba(249, 115, 22, 0.25);
+  color: #f97316;
+  background: rgba(249, 115, 22, 0.06);
+}
+
+.ecal-year-pill.is-active {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.3);
+}
+
+/* ─── Month Select (compact) ─── */
+.ecal-month-select {
+  padding: 8px 28px 8px 12px;
+  border: 1.5px solid rgba(249, 115, 22, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-family: 'Inter', inherit;
+  font-size: 0.78rem;
+  color: #0f172a;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.ecal-month-select:focus {
+  outline: none;
+  border-color: #f97316;
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1), 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+/* ─── Sort Button (compact) ─── */
+.ecal-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border: 1.5px solid rgba(249, 115, 22, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-family: 'Inter', inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+.ecal-sort-btn:hover {
+  border-color: rgba(249, 115, 22, 0.25);
+  color: #f97316;
+  background: rgba(249, 115, 22, 0.06);
+}
+
+/* ─── Clear All (compact) ─── */
+.ecal-clear-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1.5px solid rgba(220, 38, 38, 0.15);
+  border-radius: 8px;
+  background: rgba(220, 38, 38, 0.04);
+  color: #dc2626;
+  font-family: 'Inter', inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.ecal-clear-all:hover {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.25);
+}
+
+/* ═══════════════════════════════════════════
+   TABLE
+   ═══════════════════════════════════════════ */
+
+.ecal-table-wrap {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(249, 115, 22, 0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ─── Table Head ─── */
+.ecal-table-head {
+  display: grid;
+  grid-template-columns: 48px 140px 1fr 110px;
+  align-items: center;
+  padding: 10px 24px;
+  background: rgba(15, 23, 42, 0.03);
+  border-bottom: 1px solid rgba(249, 115, 22, 0.06);
+}
+
+.ecal-th {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.ecal-th:nth-child(3) {
+  padding-left: 4px;
+}
+
+.ecal-th:last-child {
+  text-align: center;
+}
+
+/* ─── Table Body ─── */
+.ecal-table-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.ecal-table-row {
+  display: grid;
+  grid-template-columns: 48px 140px 1fr 110px;
+  align-items: center;
+  padding: 0 24px;
+  min-height: 64px;
+  border-bottom: 1px solid rgba(249, 115, 22, 0.04);
+  transition: background 0.2s ease;
+}
+
+.ecal-table-row:last-child {
+  border-bottom: none;
+}
+
+.ecal-table-row:hover {
+  background: rgba(249, 115, 22, 0.03);
+}
+
+/* ─── Table Cells ─── */
+.ecal-td {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.ecal-td-num {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94a3b8;
+  justify-content: center;
+}
+
+.ecal-td-year {
+  justify-content: center;
+}
+
+.ecal-td-title {
+  padding-left: 4px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.ecal-td-action {
+  justify-content: center;
+}
+
+/* ─── Year Badge (compact pill) ─── */
+.ecal-year-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* ─── Row Title / Desc ─── */
+.ecal-row-title {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.4;
+  letter-spacing: -0.1px;
+}
+
+.ecal-row-desc {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #64748b;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* PDF Button — uses shared .btn-skew from SharedButtons.css */
+
+/* ─── Empty ─── */
+.ecal-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 64px 24px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.ecal-empty svg {
+  opacity: 0.4;
+}
+
+.ecal-empty p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .ecal-table-head {
+    grid-template-columns: 40px 120px 1fr 90px;
+    gap: 8px;
+    padding: 10px 18px;
+  }
+
+  .ecal-table-row {
+    grid-template-columns: 40px 120px 1fr 90px;
+    gap: 8px;
+    padding: 0 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ecal-hero {
+    padding: 72px 20px 56px;
+  }
+
+  .ecal-container {
+    padding: 0 20px;
+  }
+
+  .ecal-section {
+    padding: 40px 0 72px;
+  }
+
+  /* Stack toolbar */
+  .ecal-toolbar-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ecal-search-wrap {
+    max-width: none;
+  }
+
+  .ecal-toolbar-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ecal-toolbar-right {
+    justify-content: center;
+  }
+
+  .ecal-toolbar-controls {
+    justify-content: center;
+  }
+
+  .ecal-pagination {
+    justify-content: center;
+  }
+
+  /* Hide table headers, show cards */
+  .ecal-table-head {
+    display: none;
+  }
+
+  .ecal-table-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 0;
+  }
+
+  .ecal-td-num {
+    display: none;
+  }
+
+  .ecal-td-year {
+    justify-content: flex-start;
+  }
+
+  .ecal-td-title {
+    width: 100%;
+    padding-left: 0;
+  }
+
+  .ecal-td-action {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  /* btn-skew responsive handled in SharedButtons.css */
+
+  .ecal-table-wrap {
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ecal-hero-title {
+    font-size: 1.8rem;
+  }
+
+  .ecal-year-pill {
+    padding: 5px 12px;
+    font-size: 0.72rem;
+  }
+
+  .ecal-page-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+  }
+
+  .ecal-table-row {
+    padding: 12px 14px;
+  }
+}

@@ -5,13 +5,13 @@ import {
   HiOutlineXMark,
   HiOutlinePaperClip,
   HiOutlineDocumentArrowDown,
-  HiOutlineArrowDownTray,
   HiOutlineEye,
 } from "react-icons/hi2";
 import config from "../../config.js";
 import { NoticesSkeleton } from "../Loader/Loader";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import ComingSoon from "../ComingSoon/ComingSoon";
+import PdfViewer from "../common/PdfViewer/PdfViewer";
 import "./Notices.css";
 
 function extractText(blocks) {
@@ -282,30 +282,11 @@ export default function Notices() {
         </div>
       )}
 
-      {pdfModal && (
-        <div className="pdf-overlay" onClick={() => setPdfModal(null)}>
-          <div className="pdf-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="pdf-modal-header">
-              <span className="pdf-modal-title">{pdfModal.name}</span>
-              <div className="pdf-modal-actions">
-                <a href={pdfModal.url} download={pdfModal.name} className="pdf-action-btn" title="Download">
-                  <HiOutlineArrowDownTray />
-                </a>
-                <button className="pdf-action-btn pdf-close" onClick={() => setPdfModal(null)}>
-                  <HiOutlineXMark />
-                </button>
-              </div>
-            </div>
-            <div className="pdf-modal-body">
-              {pdfBlobUrl ? (
-                <iframe src={pdfBlobUrl} title={pdfModal.name} className="pdf-iframe" />
-              ) : (
-                <div className="pdf-loading"><span className="pdf-spinner" /> Loading...</div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+      <PdfViewer
+        url={pdfBlobUrl}
+        title={pdfModal?.name}
+        onClose={() => { setPdfModal(null); setPdfBlobUrl(null); }}
+      />
     </>
   );
 }
