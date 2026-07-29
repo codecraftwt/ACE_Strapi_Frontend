@@ -26,7 +26,7 @@ import {
   HiOutlineMapPin,
   HiOutlineCheckCircle,
 } from "react-icons/hi2";
-import config from "../../config";
+import config from "../../../config";
 import "./StudentHallTicket.css";
 
 const PRIMARY = "#1a1a2e";

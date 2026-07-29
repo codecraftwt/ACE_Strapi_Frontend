@@ -25,6 +25,7 @@ export const facultyTabs = [
   { key: "exams", label: "Exams", icon: HiOutlineDocumentText, path: "/dashboard/exams" },
   { key: "fee-structure", label: "Fee Structure", icon: HiOutlineCreditCard, path: "/dashboard/fee-structure" },
   { key: "results", label: "Results", icon: HiOutlineDocumentText, path: "/dashboard/results" },
+  { key: "career-applications", label: "Career Applications", icon: HiOutlineClipboardDocumentCheck, path: "/dashboard/career-applications" },
 ];
 
 export const hodTabs = [
@@ -43,4 +44,5 @@ export const hodTabs = [
   { key: "results", label: "Results", icon: HiOutlineDocumentText },
   { key: "fee-structure", label: "Fee Structure", icon: HiOutlineCreditCard },
   { key: "release-results", label: "Release Results", icon: HiOutlineCheckBadge },
+  { key: "career-applications", label: "Career Applications", icon: HiOutlineClipboardDocumentCheck },
 ];

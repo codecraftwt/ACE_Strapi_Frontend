@@ -2,20 +2,16 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
-import {
-  HiOutlineAcademicCap,
-  HiOutlineIdentification,
-  HiOutlineCalendarDays,
-  HiOutlineArrowRightCircle,
-} from "react-icons/hi2";
-import config from "../../config";
-import "./StudentPortal.css";
+import { HiOutlineIdentification, HiOutlineCalendarDays } from "react-icons/hi2";
+import config from "../../../config";
+import "./StudentLogin.css";
 
 export default function StudentLogin() {
   const [applicationId, setApplicationId] = useState("");
   const [dateOfBirth, setDateOfBirth] = useState("");
   const [loading, setLoading] = useState(false);
   const [collegeData, setCollegeData] = useState(null);
+  const [bgUrl, setBgUrl] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -31,10 +27,12 @@ export default function StudentLogin() {
         const navData = res?.data?.data?.[0];
         if (navData) {
           const logo = res?.data?.data?.[0]?.logo?.url;
+          const fullLogo = logo ? (logo.startsWith("http") ? logo : `${config.BASE_URL}${logo}`) : null;
           setCollegeData({
             name: navData.collegeName || "",
-            logo: logo ? `${config.BASE_URL}${logo}` : null,
+            logo: fullLogo,
           });
+          setBgUrl(fullLogo);
         }
       })
       .catch(() => {});
@@ -79,52 +77,41 @@ export default function StudentLogin() {
   };
 
   return (
-    <div className="sp-login-page">
+    <div className="sp-login-page" style={bgUrl ? { "--login-bg": `url(${bgUrl})` } : {}}>
       <div className="sp-login-card">
-        <div className="sp-login-header">
-          <div className="sp-login-logo">
-            {collegeData?.logo ? (
-              <img src={collegeData.logo} alt={collegeData.name || "College"} />
-            ) : (
-              <span>{collegeData?.name?.charAt(0) || "C"}</span>
-            )}
-          </div>
-          <h2>Student Portal</h2>
-          <p>{collegeData?.name || "College Administration"}</p>
-        </div>
 
-        <div className="sp-login-divider" />
+        <div className="heading">Student Portal</div>
+        <p className="sp-login-subhead">{collegeData?.name || "College Administration"}</p>
 
-        <div className="sp-login-body">
+        <form className="form" onSubmit={(e) => { e.preventDefault(); handleLogin(); }}>
           <div className="sp-login-field">
-            <label htmlFor="sp-appid">
-              <HiOutlineIdentification /> Application ID
-            </label>
+            <label htmlFor="sp-appid"><HiOutlineIdentification /> Application ID</label>
             <input
               id="sp-appid"
               type="text"
               placeholder="e.g. ACSID10001"
               value={applicationId}
               onChange={(e) => setApplicationId(e.target.value.toUpperCase())}
+              required
             />
           </div>
 
           <div className="sp-login-field">
-            <label htmlFor="sp-dob">
-              <HiOutlineCalendarDays /> Date of Birth
-            </label>
+            <label htmlFor="sp-dob"><HiOutlineCalendarDays /> Date of Birth</label>
             <input
               id="sp-dob"
               type="date"
               value={dateOfBirth}
               onChange={(e) => setDateOfBirth(e.target.value)}
+              required
             />
           </div>
 
+          {/* <span className="forgot-password"><a href="#">Forgot Application ID ?</a></span> */}
+
           <button
-            type="button"
-            className="sp-login-btn"
-            onClick={handleLogin}
+            type="submit"
+            className="login-button"
             disabled={loading}
           >
             {loading ? (
@@ -133,19 +120,11 @@ export default function StudentLogin() {
                 Verifying...
               </>
             ) : (
-              <>
-                Login <HiOutlineArrowRightCircle />
-              </>
+              "Login"
             )}
           </button>
-        </div>
+        </form>
 
-        <div className="sp-login-footer">
-          <p>
-            Use the Application ID and Date of Birth you provided during
-            admission registration.
-          </p>
-        </div>
       </div>
     </div>
   );

@@ -5,8 +5,8 @@ import {
   HiOutlineCheckCircle,
   HiOutlineDocumentText,
 } from "react-icons/hi2";
-import config from "../../config";
-import FeeReceiptPDF from "../FeeReceipt/FeeReceiptPDF";
+import config from "../../../config";
+import FeeReceiptPDF from "../../FeeReceipt/FeeReceiptPDF";
 
 export default function StudentFeePayment({ student }) {
   const [receipts, setReceipts] = useState([]);

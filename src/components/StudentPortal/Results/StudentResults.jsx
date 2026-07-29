@@ -22,8 +22,8 @@ import {
   HiOutlineBookOpen,
   HiOutlineShieldCheck,
 } from "react-icons/hi2";
-import config from "../../config";
-import "./StudentHallTicket.css";
+import config from "../../../config";
+import "../HallTicket/StudentHallTicket.css";
 import "./StudentResults.css";
 
 const PRIMARY = "#1a1a2e";

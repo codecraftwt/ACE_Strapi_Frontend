@@ -138,18 +138,18 @@
 }
 
 .courses-table thead {
-  background: var(--bg-alt);
-  border-bottom: 2px solid var(--border);
+  background: #0F4C81;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.15);
 }
 
 .courses-table thead th {
   text-align: left;
   padding: 18px 20px;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-muted);
+  letter-spacing: 0.8px;
+  color: #ffffff;
   white-space: nowrap;
   display: table-cell;
 }
@@ -172,12 +172,14 @@
 }
 
 .courses-table-row:hover {
-  background: var(--primary-light);
+  background: #F8FAFC;
 }
 
 .courses-table-row td {
   padding: 16px 20px;
-  color: var(--text);
+  color: #374151;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
   vertical-align: middle;
 }
 

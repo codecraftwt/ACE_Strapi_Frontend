@@ -7,9 +7,9 @@ import {
   HiOutlineCheckCircle,
   HiOutlineExclamationTriangle,
 } from "react-icons/hi2";
-import config from "../../config";
-import AdmissionReceipt from "../AdmissionReceipt/AdmissionReceipt";
-import { STATUS_CONFIG } from "./StudentWelcome";
+import config from "../../../config";
+import AdmissionReceipt from "../../AdmissionReceipt/AdmissionReceipt";
+import { STATUS_CONFIG } from "../Welcome/StudentWelcome";
 
 const STUDENT_CATEGORIES = [
   "Open", "OBC", "SC", "ST", "VJNT", "NT", "SBC", "EWS", "TFWS", "Other"

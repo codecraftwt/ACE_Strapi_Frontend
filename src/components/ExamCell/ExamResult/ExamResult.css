@@ -474,14 +474,14 @@
   grid-template-columns: 48px 90px 1fr 90px;
   align-items: center;
   padding: 10px 24px;
-  background: rgba(15, 23, 42, 0.03);
-  border-bottom: 1px solid rgba(249, 115, 22, 0.06);
+  background: #0F4C81;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .er-th {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  color: #94a3b8;
+  color: #ffffff;
   text-transform: uppercase;
   letter-spacing: 0.8px;
 }
@@ -515,7 +515,7 @@
 }
 
 .er-table-row:hover {
-  background: rgba(249, 115, 22, 0.03);
+  background: #F8FAFC;
 }
 
 /* ─── Table Cells ─── */
@@ -523,6 +523,9 @@
   min-width: 0;
   display: flex;
   align-items: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #374151;
 }
 
 .er-td-num {
@@ -553,31 +556,33 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  padding: 6px 4px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #0f172a, #1e293b);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   flex-shrink: 0;
+  line-height: 1.2;
 }
 
 .er-date-day {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: #fff;
-  line-height: 1;
+  font-size: 20px;
+  font-weight: 600;
+  color: #1E293B;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.1;
 }
 
-.er-date-meta {
-  font-size: 0.52rem;
+.er-date-month {
+  font-size: 14px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.55);
-  text-transform: uppercase;
-  letter-spacing: 0.2px;
-  margin-top: 2px;
-  text-align: center;
-  line-height: 1.2;
-  white-space: nowrap;
+  color: #64748B;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.1;
+  margin-top: 1px;
+}
+
+.er-date-year {
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748B;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.1;
 }
 
 /* ─── Row Title / Desc ─── */

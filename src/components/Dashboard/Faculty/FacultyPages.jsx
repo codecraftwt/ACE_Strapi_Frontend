@@ -9,6 +9,7 @@ import TimeTableManagement from "../TimeTableManagement/TimeTableManagement";
 import AttendanceRegister from "../AttendanceManagement/AttendanceRegister";
 import ResultEntry from "../ExamManagement/ResultEntry";
 import FeeStructure from "../FeeStructure/FeeStructure";
+import CareerApplications from "../CareerApplications/CareerApplications";
 
 function useFaculty() {
   return useOutletContext();
@@ -61,4 +62,9 @@ export function FeeStructurePage() {
 export function ResultsPage() {
   const { faculty } = useFaculty();
   return <ResultEntry faculty={faculty} />;
+}
+
+export function CareerApplicationsPage() {
+  const { faculty } = useFaculty();
+  return <CareerApplications faculty={faculty} />;
 }

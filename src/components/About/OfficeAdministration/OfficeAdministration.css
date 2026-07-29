@@ -78,16 +78,16 @@
 }
 
 .oa-table thead tr {
-  background: linear-gradient(135deg, rgba(184, 138, 61, 0.07), rgba(184, 138, 61, 0.03));
-  border-bottom: 1px solid rgba(184, 138, 61, 0.15);
+  background: #0F4C81;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .oa-table th {
-  font-size: 10px;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 3px;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #B88A3D;
+  color: #ffffff;
   padding: 16px 24px;
   text-align: left;
 }
@@ -112,7 +112,7 @@
 /* Left gold indicator — hidden by default */
 
 .oa-row:hover {
-  background: rgba(184, 138, 61, 0.03);
+  background: #F8FAFC;
 }
 
 .oa-row:hover::before {
@@ -126,6 +126,9 @@
 .oa-td-contact {
   padding: 0 24px;
   vertical-align: middle;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #374151;
 }
 
 /* Serial Number Badge */

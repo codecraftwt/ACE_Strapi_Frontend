@@ -1944,16 +1944,16 @@
 }
 
 .iqc-table thead {
-  background: linear-gradient(135deg, var(--iq-orange-dark), var(--iq-orange));
+  background: #0F4C81;
 }
 
 .iqc-table th {
   padding: 16px 24px;
-  font-size: 11px;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
+  color: #ffffff;
   text-align: left;
 }
 
@@ -1964,8 +1964,9 @@
 
 .iqc-table td {
   padding: 16px 24px;
-  font-size: 14px;
-  color: var(--iq-text);
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  color: #374151;
   border-bottom: 1px solid var(--iq-border);
 }
 
@@ -1981,7 +1982,7 @@
 }
 
 .iqc-table tbody tr:hover {
-  background: rgba(249, 115, 22, 0.03);
+  background: #F8FAFC;
 }
 
 .iqc-table tbody tr:last-child td {

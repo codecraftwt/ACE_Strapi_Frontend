@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { motion } from "framer-motion";
@@ -8,6 +8,8 @@ import {
   HiOutlineLockClosed,
   HiOutlineAcademicCap,
   HiOutlineArrowRight,
+  HiOutlineEye,
+  HiOutlineEyeSlash,
 } from "react-icons/hi2";
 import config from "../../config";
 import "./FacultyLogin.css";
@@ -16,7 +18,21 @@ export default function FacultyLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [bgUrl, setBgUrl] = useState(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    axios
+      .get(`${config.BASE_URL}/api/Navbars?populate=*`)
+      .then((res) => {
+        const logo = res?.data?.data?.[0]?.logo?.url;
+        if (logo) {
+          setBgUrl(logo.startsWith("http") ? logo : `${config.BASE_URL}${logo}`);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -49,7 +65,7 @@ export default function FacultyLogin() {
 
 
    return (
-  <section className="faculty-login-section">
+  <section className="faculty-login-section" style={bgUrl ? { "--faculty-login-bg": `url(${bgUrl})` } : {}}>
     <div className="faculty-login-container">
       <motion.div
         className="faculty-login-card"
@@ -102,11 +118,20 @@ export default function FacultyLogin() {
                   <HiOutlineLockClosed />
                   <input
                     id="fl-password"
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     placeholder="Enter password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                   />
+                  <button
+                    type="button"
+                    className="faculty-login-pw-toggle"
+                    onClick={() => setShowPassword((p) => !p)}
+                    tabIndex={-1}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? <HiOutlineEyeSlash /> : <HiOutlineEye />}
+                  </button>
                 </div>
               </div>
             </div>

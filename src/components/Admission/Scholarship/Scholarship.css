@@ -390,7 +390,7 @@
 }
 
 .sch-table thead {
-  background: linear-gradient(135deg, var(--sch-navy) 0%, #1a3060 100%);
+  background: #0F4C81;
 }
 
 .sch-th-num,
@@ -421,7 +421,7 @@
   padding: 14px 16px;
   font-size: 0.72rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   text-align: left;
@@ -430,7 +430,9 @@
 .sch-table td {
   padding: 14px 16px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.03);
-  font-size: 0.88rem;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  color: #374151;
   vertical-align: middle;
 }
 
@@ -439,7 +441,7 @@
 }
 
 .sch-table tbody tr:hover {
-  background: rgba(249, 115, 22, 0.02);
+  background: #F8FAFC;
 }
 
 .sch-table tbody tr:last-child td {

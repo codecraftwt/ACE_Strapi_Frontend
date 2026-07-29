@@ -186,13 +186,13 @@
 
 /* ─── Thead ─── */
 .ai-table thead tr {
-  background: linear-gradient(135deg, var(--fl-orange, #f97316), #ea580c);
+  background: #0F4C81;
 }
 
 .ai-table thead th {
-  color: #fff;
-  font-size: 0.78rem;
-  font-weight: 600;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
   padding: 14px 20px;
@@ -231,13 +231,7 @@
 }
 
 .ai-table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow:
-    inset 0 0 0 1px rgba(249, 115, 22, 0.08),
-    0 4px 20px rgba(0, 0, 0, 0.04);
-  transform: translateX(4px);
+  background: #F8FAFC;
 }
 
 .ai-table tbody tr:last-child {
@@ -247,8 +241,9 @@
 /* ─── Cells ─── */
 .ai-table tbody td {
   padding: 14px 20px;
-  font-size: 0.9rem;
-  color: var(--fl-text, #0f172a);
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  color: #374151;
   vertical-align: middle;
 }
 

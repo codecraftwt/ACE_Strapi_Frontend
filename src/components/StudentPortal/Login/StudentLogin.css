@@ -1,0 +1,229 @@
+.sp-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f7fa;
+  padding: 85px 24px 40px;
+  font-family: 'Share Tech', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  position: relative;
+  isolation: isolate;
+}
+
+.sp-login-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: var(--login-bg);
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.sp-login-card {
+  width: 100%;
+  max-width: 380px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px 32px 28px;
+  border: 1px solid rgba(240, 124, 0, 0.25);
+  box-shadow:5px 5px 15px #000000af;
+  margin: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sp-login-header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.sp-login-logo {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(240, 124, 0, 0.12);
+  border: 2px solid rgba(240, 124, 0, 0.15);
+}
+
+.sp-login-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sp-login-logo span {
+  font-size: 28px;
+  font-weight: 800;
+  color: #F07C00;
+}
+
+.sp-login-card .heading {
+  text-align: center;
+  font-weight: 800;
+  font-size: 24px;
+  color: #111827;
+  margin: 12px 0 2px;
+  letter-spacing: -0.02em;
+}
+
+.sp-login-subhead {
+  font-size: 13px;
+  color: #94a3b8;
+  margin: 0 0 8px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.sp-login-card .form {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.sp-login-field {
+  margin-bottom: 10px;
+}
+
+.sp-login-field label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 5px;
+  margin-left: 2px;
+}
+
+.sp-login-field label svg {
+  width: 14px;
+  height: 14px;
+  color: #F07C00;
+}
+
+.sp-login-field input {
+  width: 100%;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  padding: 11px 16px;
+  border-radius: 12px;
+  margin-top: 2px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #111827;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.sp-login-field input::placeholder {
+  color: #94a3b8;
+}
+
+.sp-login-field input:focus {
+  outline: none;
+  border-color: #F07C00;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(240, 124, 0, 0.08);
+}
+
+.sp-login-field input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
+  color-scheme: light;
+}
+
+.sp-login-card .forgot-password {
+  display: block;
+  margin-top: 10px;
+  margin-left: 4px;
+}
+
+.sp-login-card .forgot-password a {
+  font-size: 12px;
+  color: #F07C00;
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.sp-login-card .forgot-password a:hover {
+  opacity: 0.7;
+}
+
+.sp-login-card .login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  font-weight: 700;
+  background: linear-gradient(135deg, #F07C00, #e06a00);
+  color: white;
+  padding: 11px;
+  margin: 20px auto 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(240, 124, 0, 0.25);
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.01em;
+}
+
+.sp-login-card .login-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(240, 124, 0, 0.3);
+}
+
+.sp-login-card .login-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(240, 124, 0, 0.2);
+}
+
+.sp-login-card .login-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.sp-login-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: sp-spin 0.6s linear infinite;
+}
+
+@keyframes sp-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .sp-login-page {
+    padding: 80px 16px 30px;
+  }
+
+  .sp-login-card {
+    max-width: 340px;
+    padding: 24px 24px 24px;
+    margin: 10px;
+  }
+
+  .sp-login-logo {
+    width: 100px;
+    height: 100px;
+  }
+}

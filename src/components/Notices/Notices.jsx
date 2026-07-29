@@ -47,7 +47,7 @@ function extractBlocks(blocks) {
 function formatDate(dateStr) {
   if (!dateStr) return "\u2014";
   const d = new Date(dateStr);
-  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
 }
 
 function formatSize(bytes) {
@@ -167,28 +167,32 @@ export default function Notices() {
             <table className="nt-table">
               <thead>
                 <tr>
+                  <th>Sr No</th>
                   <th>Date</th>
-                  <th>Title</th>
-                  <th>Type</th>
-                  <th>Description</th>
-                  <th>Attachment</th>
+                  <th>Notice Title</th>
+                  <th className="nt-th-dept">Department</th>
+                  <th>Download</th>
                   <th>Action</th>
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((notice) => (
+                {filtered.map((notice, idx) => (
                   <tr key={notice.id}>
+                    <td className="nt-srno">{String(idx + 1).padStart(2, "0")}</td>
                     <td className="nt-date">{notice.date ? formatDate(notice.date) : "\u2014"}</td>
-                    <td className="nt-title">{notice.title}</td>
-                    <td><span className={`nt-type nt-type-${notice.type.toLowerCase()}`}>{notice.type}</span></td>
-                    <td className="nt-desc">{notice.description || "\u2014"}</td>
+                    <td className="nt-title">
+                      <span className="nt-title-text">{notice.title}</span>
+                      <span className={`nt-type nt-type-${notice.type.toLowerCase()}`}>{notice.type}</span>
+                    </td>
+                    <td className="nt-dept">{notice.department || "\u2014"}</td>
                     <td>
                       {notice.attachment ? (
-                        <button className="nt-attach-btn" onClick={() => setPdfModal(notice.attachment)}>
-                          <HiOutlinePaperClip /> View
+                        <button className="nt-download-btn" onClick={() => setPdfModal(notice.attachment)} title="Download PDF">
+                          <HiOutlineDocumentArrowDown />
+                          <span>PDF</span>
                         </button>
                       ) : (
-                        "\u2014"
+                        <span className="nt-na">\u2014</span>
                       )}
                     </td>
                     <td>
@@ -222,14 +226,13 @@ export default function Notices() {
                   </svg>
                 </div>
                 <div className="nt-letter-college">
-                  <span className="nm-letter-college-name">Arora COllege of Enginnering</span>
+                  <span className="nm-letter-college-name">KIT College of Engineering</span>
                 </div>
               </div>
 
               <div className="nt-letter-stripe" />
 
               <div className="nt-letter-ref">
-                
                 <div className="nt-letter-ref-right">
                   <span className="nt-letter-ref-label">Date</span>
                   <span className="nt-letter-ref-val">{viewItem.date ? formatDate(viewItem.date) : "\u2014"}</span>
@@ -269,7 +272,7 @@ export default function Notices() {
               <div className="nt-letter-footer-line" />
 
               <div className="nt-letter-footer">
-                <span>Issued by the  Arora COllege of Enginnering</span>
+                <span>Issued by KIT College of Engineering</span>
               </div>
             </div>
 

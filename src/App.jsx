@@ -32,6 +32,7 @@ import {
   AttendancePage,
   FeeStructurePage,
   ResultsPage,
+  CareerApplicationsPage,
 } from "./components/Dashboard/Faculty/FacultyPages";
 import HODDashboard from "./components/Dashboard/HOD/HODDashboard";
 import ExamManagement from "./components/Dashboard/ExamManagement/ExamManagement";
@@ -202,6 +203,7 @@ function App() {
             </Route>
             <Route path="fee-structure" element={<FeeStructurePage />} />
             <Route path="results" element={<ResultsPage />} />
+            <Route path="career-applications" element={<CareerApplicationsPage />} />
           </Route>
         </Routes>
       </ThemeProvider>

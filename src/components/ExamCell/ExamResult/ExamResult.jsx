@@ -379,8 +379,11 @@ export default function ExamResult() {
                         <span className="er-date-day">
                           {new Date(n.date).getDate()}
                         </span>
-                        <span className="er-date-meta">
-                          {new Date(n.date).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}
+                        <span className="er-date-month">
+                          {new Date(n.date).toLocaleDateString("en-US", { month: "short" })}
+                        </span>
+                        <span className="er-date-year">
+                          {new Date(n.date).getFullYear()}
                         </span>
                       </span>
                     </div>

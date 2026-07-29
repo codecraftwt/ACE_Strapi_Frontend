@@ -20,10 +20,10 @@ import {
   HiOutlineArrowDownTray,
   HiOutlineXMark,
 } from "react-icons/hi2";
-import config from "../../config";
+import config from "../../../config";
 import "./StudentInternalResults.css";
-import "./StudentHallTicket.css";
-import "./StudentResults.css";
+import "../HallTicket/StudentHallTicket.css";
+import "../Results/StudentResults.css";
 
 const PRIMARY = "#1a1a2e";
 const SECONDARY = "#4a4a5a";

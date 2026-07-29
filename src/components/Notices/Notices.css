@@ -22,6 +22,7 @@
   border-radius: 6px;
   background: var(--card-bg);
   color: var(--text-light);
+  font-family: var(--font-section);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -57,75 +58,120 @@
   color: #ef4444;
 }
 
+/* ===== Table Wrap ===== */
 .nt-table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
   background: var(--card-bg);
 }
 
+/* ===== Table ===== */
 .nt-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-family: var(--font-ui);
 }
 
 .nt-table thead {
-  background: var(--bg);
+  background: #0F4C81;
 }
 
 .nt-table th {
   text-align: left;
-  padding: 12px 16px;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  border-bottom: 2px solid var(--border);
+  padding: 16px;
+  font-family: var(--font-section);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
   white-space: nowrap;
+  letter-spacing: 0.02em;
 }
 
 .nt-table td {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border);
-  color: var(--text-light);
-  vertical-align: top;
+  padding: 16px;
+  font-size: 15px;
+  color: #374151;
+  border-bottom: 1px solid #E5E7EB;
+  vertical-align: middle;
+}
+
+.nt-table tbody tr {
+  min-height: 60px;
+  transition: background 0.15s ease;
+}
+
+.nt-table tbody tr:hover {
+  background: #F8FAFC;
 }
 
 .nt-table tbody tr:last-child td {
   border-bottom: none;
 }
 
-.nt-table tbody tr:hover {
-  background: var(--bg);
+[data-theme="dark"] .nt-table thead {
+  background: #1e3a5f;
 }
 
-.nt-date {
-  white-space: nowrap;
+[data-theme="dark"] .nt-table td {
+  color: #e2e8f0;
+  border-bottom-color: #1e293b;
+}
+
+[data-theme="dark"] .nt-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ===== Sr No ===== */
+.nt-srno {
+  font-family: var(--font-ui);
+  font-size: 15px;
   font-weight: 600;
-  color: var(--text);
+  color: #6B7280;
+  width: 60px;
+  text-align: center;
 }
 
+/* ===== Date ===== */
+.nt-date {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .nt-date {
+  color: #e2e8f0;
+}
+
+/* ===== Title ===== */
 .nt-title {
-  font-weight: 700;
-  color: var(--text);
-  max-width: 220px;
+  max-width: 320px;
 }
 
-.nt-desc {
-  max-width: 300px;
-  line-height: 1.5;
-  color: var(--text-muted);
+.nt-title-text {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  color: #1F2937;
+  display: block;
+  margin-bottom: 4px;
+}
+
+[data-theme="dark"] .nt-title-text {
+  color: #f1f5f9;
 }
 
 .nt-type {
   display: inline-block;
-  padding: 3px 10px;
+  padding: 2px 10px;
   border-radius: 4px;
+  font-family: var(--font-section);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
+  letter-spacing: 0.02em;
 }
 
 .nt-type-general { background: #f3f4f6; color: #4b5563; }
@@ -138,46 +184,90 @@
 .nt-type-scholarship { background: #ecfdf5; color: #059669; }
 .nt-type-circular { background: #fff7ed; color: #9a3412; }
 
-.nt-attach-btn {
+/* ===== Department ===== */
+.nt-dept {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: #6B7280;
+}
+
+[data-theme="dark"] .nt-dept {
+  color: #94a3b8;
+}
+
+/* ===== Download ===== */
+.nt-download-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: var(--bg);
-  color: var(--primary);
-  font-size: 12px;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid #0F4C81;
+  border-radius: 6px;
+  background: transparent;
+  color: #0F4C81;
+  font-family: var(--font-section);
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 }
 
-.nt-attach-btn:hover {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
+.nt-download-btn svg {
+  font-size: 16px;
 }
 
+.nt-download-btn:hover {
+  background: #0F4C81;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .nt-download-btn {
+  border-color: #3b82f6;
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .nt-download-btn:hover {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+/* ===== View ===== */
 .nt-view-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 12px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: var(--bg);
-  color: var(--primary);
-  font-size: 12px;
+  padding: 6px 14px;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  background: transparent;
+  color: #6B7280;
+  font-family: var(--font-section);
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 }
 
 .nt-view-btn:hover {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
+  border-color: #0F4C81;
+  color: #0F4C81;
+  background: #F8FAFC;
+}
+
+[data-theme="dark"] .nt-view-btn {
+  border-color: #1e293b;
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .nt-view-btn:hover {
+  border-color: #3b82f6;
+  color: #60a5fa;
+}
+
+.nt-na {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: #9ca3af;
 }
 
 .nt-empty {
@@ -187,7 +277,7 @@
   font-size: 14px;
 }
 
-/* Official Letter Modal */
+/* ===== Official Letter Modal ===== */
 
 .nt-letter-modal {
   width: 100%;
@@ -242,13 +332,8 @@
   font-size: 16px;
   font-weight: 800;
   color: #111827;
+  font-family: var(--font-section);
   letter-spacing: 0.01em;
-}
-
-.nt-letter-college-sub {
-  font-size: 11px;
-  color: #6b7280;
-  margin-top: 1px;
 }
 
 .nt-letter-stripe {
@@ -260,12 +345,10 @@
 
 .nt-letter-ref {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  justify-content: flex-end;
   margin-bottom: 14px;
 }
 
-.nt-letter-ref-left,
 .nt-letter-ref-right {
   display: flex;
   flex-direction: column;
@@ -278,12 +361,14 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #9ca3af;
+  font-family: var(--font-section);
 }
 
 .nt-letter-ref-val {
   font-size: 13px;
   font-weight: 600;
   color: #374151;
+  font-family: var(--font-ui);
 }
 
 .nt-letter-subject {
@@ -301,12 +386,14 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-right: 6px;
+  font-family: var(--font-section);
 }
 
 .nt-letter-subject-text {
   font-size: 15px;
   font-weight: 700;
   color: #111827;
+  font-family: var(--font-ui);
 }
 
 .nt-letter-meta-row {
@@ -323,6 +410,7 @@
   border-radius: 4px;
   background: #eff6ff;
   color: #1e40af;
+  font-family: var(--font-section);
 }
 
 .nt-letter-body {
@@ -334,6 +422,7 @@
   color: #374151;
   margin: 0 0 10px;
   font-style: italic;
+  font-family: var(--font-body);
 }
 
 .nt-letter-text {
@@ -341,11 +430,11 @@
   line-height: 1.75;
   color: #1f2937;
   white-space: pre-wrap;
-  white-space: pre-wrap;
   padding: 12px 16px;
   background: #fafafa;
   border: 1px solid #e5e7eb;
   border-radius: 4px;
+  font-family: var(--font-body);
 }
 
 .nt-letter-attachment {
@@ -360,6 +449,7 @@
   color: #6b7280;
   margin-bottom: 6px;
   display: block;
+  font-family: var(--font-section);
 }
 
 .nt-letter-att-file {
@@ -372,6 +462,7 @@
   background: #f9fafb;
   font-size: 13px;
   color: #374151;
+  font-family: var(--font-ui);
 }
 
 .nt-letter-att-file svg { color: #1e3a8a; flex-shrink: 0; }
@@ -386,6 +477,7 @@
   font-weight: 600;
   border: none;
   cursor: pointer;
+  font-family: var(--font-section);
   transition: background 0.15s;
 }
 
@@ -404,6 +496,7 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #9ca3af;
+  font-family: var(--font-section);
 }
 
 .nt-letter-actions {
@@ -413,12 +506,20 @@
   justify-content: flex-end;
 }
 
-/* PDF Modal */
-
+/* ===== Responsive ===== */
 @media (max-width: 768px) {
-  .nt-table th:nth-child(4),
-  .nt-table td:nth-child(4) {
+  .nt-table th,
+  .nt-table td {
+    padding: 12px 14px;
+  }
+
+  .nt-th-dept,
+  .nt-dept {
     display: none;
+  }
+
+  .nt-title {
+    max-width: 220px;
   }
 }
 
@@ -427,9 +528,22 @@
   .nt-table td:nth-child(1) {
     display: none;
   }
+
+  .nt-table th:nth-child(4),
+  .nt-table td:nth-child(4) {
+    display: none;
+  }
+
+  .nt-title {
+    max-width: 160px;
+  }
 }
 
-/* Dark */
+/* ===== Dark ===== */
+
+[data-theme="dark"] .nt-table-wrap {
+  border-color: #1e293b;
+}
 
 [data-theme="dark"] .nt-letter-modal { background: #1a2332; border-color: rgba(148,163,184,0.22); }
 [data-theme="dark"] .nt-letter-college-name { color: #e2e8f0; }

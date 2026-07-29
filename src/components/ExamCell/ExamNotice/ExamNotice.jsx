@@ -379,8 +379,11 @@ export default function ExamNotice() {
                         <span className="en-date-day">
                           {new Date(n.date).getDate()}
                         </span>
-                        <span className="en-date-meta">
-                          {new Date(n.date).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}
+                        <span className="en-date-month">
+                          {new Date(n.date).toLocaleDateString("en-US", { month: "short" })}
+                        </span>
+                        <span className="en-date-year">
+                          {new Date(n.date).getFullYear()}
                         </span>
                       </span>
                     </div>

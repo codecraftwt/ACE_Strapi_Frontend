@@ -15,11 +15,27 @@ import {
   HiOutlineCheckCircle,
   HiOutlineXMark,
   HiOutlineArrowRight,
+  HiOutlineEye,
+  HiOutlineEyeSlash,
 } from "react-icons/hi2";
 import config from "../../config";
 import "./FacultyRegister.css";
 
 export default function FacultyRegister() {
+  const [bgUrl, setBgUrl] = useState(null);
+
+  useEffect(() => {
+    axios
+      .get(`${config.BASE_URL}/api/Navbars?populate=*`)
+      .then((res) => {
+        const logo = res?.data?.data?.[0]?.logo?.url;
+        if (logo) {
+          setBgUrl(logo.startsWith("http") ? logo : `${config.BASE_URL}${logo}`);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -29,6 +45,7 @@ export default function FacultyRegister() {
     qualification: "",
     Exprience: "",
   });
+  const [showPassword, setShowPassword] = useState(false);
   const [profilePhoto, setProfilePhoto] = useState(null);
   const [preview, setPreview] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -94,7 +111,7 @@ export default function FacultyRegister() {
 
   if (success) {
     return (
-      <section className="faculty-register-section">
+      <section className="faculty-register-section" style={bgUrl ? { "--faculty-register-bg": `url(${bgUrl})` } : {}}>
         <div className="faculty-register-bg-glow" />
         <div className="faculty-register-container">
           <motion.div
@@ -128,7 +145,7 @@ export default function FacultyRegister() {
   }
 
   return (
-    <section className="faculty-register-section">
+    <section className="faculty-register-section" style={bgUrl ? { "--faculty-register-bg": `url(${bgUrl})` } : {}}>
       <div className="faculty-register-bg-glow" />
       <div className="faculty-register-container">
         <motion.div
@@ -193,11 +210,20 @@ export default function FacultyRegister() {
                 <input
                   id="fr-password"
                   name="password"
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   placeholder="Create a strong password"
                   value={form.password}
                   onChange={handleChange}
                 />
+                <button
+                  type="button"
+                  className="faculty-register-pw-toggle"
+                  onClick={() => setShowPassword((p) => !p)}
+                  tabIndex={-1}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <HiOutlineEyeSlash /> : <HiOutlineEye />}
+                </button>
               </div>
             </div>
 

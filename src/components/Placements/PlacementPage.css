@@ -918,7 +918,7 @@
 }
 
 .plc-branch-table thead {
-  background: linear-gradient(135deg, var(--plc-orange) 0%, #e66b00 100%);
+  background: #0F4C81;
 }
 
 .plc-branch-table th {
@@ -940,7 +940,9 @@
 .plc-branch-table td {
   padding: 13px 20px;
   border-top: 1px solid var(--plc-border);
-  color: var(--plc-text-secondary);
+  color: #374151;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -955,7 +957,7 @@
 }
 
 .plc-branch-table tbody tr:hover {
-  background: rgba(240, 124, 0, 0.03);
+  background: #F8FAFC;
 }
 
 .plc-branch-name {

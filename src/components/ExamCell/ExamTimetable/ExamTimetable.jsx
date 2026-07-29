@@ -379,8 +379,11 @@ export default function ExamTimetable() {
                         <span className="et-date-day">
                           {new Date(t.date).getDate()}
                         </span>
-                        <span className="et-date-meta">
-                          {new Date(t.date).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}
+                        <span className="et-date-month">
+                          {new Date(t.date).toLocaleDateString("en-US", { month: "short" })}
+                        </span>
+                        <span className="et-date-year">
+                          {new Date(t.date).getFullYear()}
                         </span>
                       </span>
                     </div>

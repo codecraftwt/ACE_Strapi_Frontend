@@ -12,20 +12,20 @@ import {
   HiOutlineDocumentCheck,
   HiOutlineCurrencyRupee,
 } from "react-icons/hi2";
-import config from "../../config";
-import Sidebar from "../Dashboard/Sidebar/Sidebar";
-import StudentWelcome from "./StudentWelcome";
-import StudentInfo from "./StudentInfo";
-import StudentLocked from "./StudentLocked";
-import StudentNotifications from "./StudentNotifications";
-import Syllabus from "./syllabus/Syllabus";
-import TimeTable from "./timetable/TimeTable";
-import StudentAttendance from "./attendance/StudentAttendance";
-import StudentHallTicket from "./StudentHallTicket";
-import StudentResults from "./StudentResults";
-import StudentFeePayment from "./StudentFeePayment";
-import "../Dashboard/Dashboard.css";
-import "./StudentPortal.css";
+import config from "../../../config";
+import Sidebar from "../../Dashboard/Sidebar/Sidebar";
+import StudentWelcome from "../Welcome/StudentWelcome";
+import StudentInfo from "../Info/StudentInfo";
+import StudentLocked from "../Locked/StudentLocked";
+import StudentNotifications from "../Notifications/StudentNotifications";
+import Syllabus from "../syllabus/Syllabus";
+import TimeTable from "../timetable/TimeTable";
+import StudentAttendance from "../attendance/StudentAttendance";
+import StudentHallTicket from "../HallTicket/StudentHallTicket";
+import StudentResults from "../Results/StudentResults";
+import StudentFeePayment from "../FeePayment/StudentFeePayment";
+import "../../Dashboard/Dashboard.css";
+import "../StudentPortal.css";
 
 const examsUrl = `${config.BASE_URL}/api/exams?populate=*`;
 

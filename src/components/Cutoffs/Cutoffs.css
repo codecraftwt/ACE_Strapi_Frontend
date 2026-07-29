@@ -151,18 +151,18 @@
 }
 
 .cutoffs-table thead {
-  background: var(--bg-alt);
-  border-bottom: 1.5px solid var(--border);
+  background: #0F4C81;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.15);
 }
 
 .cutoffs-table thead th {
   text-align: left;
   padding: 16px 20px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  color: var(--text-muted);
+  color: #ffffff;
   white-space: nowrap;
 }
 
@@ -191,7 +191,9 @@
 
 .cutoffs-table-row td {
   padding: 16px 20px;
-  color: var(--text);
+  color: #374151;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
   vertical-align: middle;
 }
 

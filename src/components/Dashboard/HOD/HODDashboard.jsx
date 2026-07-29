@@ -2,6 +2,22 @@
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
+import {
+  HiOutlineUserGroup,
+  HiOutlineAcademicCap,
+  HiOutlineMegaphone,
+  HiOutlineBuildingLibrary,
+  HiOutlineCalendarDays,
+  HiOutlineBookOpen,
+  HiOutlineClipboardDocumentCheck,
+  HiOutlineDocumentText,
+  HiOutlineClipboardDocument,
+  HiOutlineCreditCard,
+  HiOutlineCheckBadge,
+  HiOutlineClipboardDocumentList,
+  HiOutlineUsers,
+  HiOutlineArrowRight,
+} from "react-icons/hi2";
 import config from "../../../config";
 import Sidebar from "../Sidebar/Sidebar";
 import { hodTabs } from "../navigationTabs";
@@ -20,6 +36,7 @@ import SemesterExamScheduler from "../ExamManagement/SemesterExamScheduler";
 import ResultEntry from "../ExamManagement/ResultEntry";
 import ResultRelease from "../ExamManagement/ResultRelease";
 import FeeStructure from "../FeeStructure/FeeStructure";
+import CareerApplications from "../CareerApplications/CareerApplications";
 import "./HODDashboard.css";
 
 export default function HODDashboard() {
@@ -155,12 +172,11 @@ export default function HODDashboard() {
 
       <div className="fd-content">
         {activeTab === "dashboard" && (
-          <div className="fd-welcome">
-            <div className="fd-welcome-card">
-              <h1>Welcome back, <span>{userName}</span>!</h1>
-              <p>HOD Panel — {faculty?.department?.deptName || "Department"}</p>
-            </div>
-          </div>
+          <HODDashboardWelcome
+            userName={userName}
+            dept={faculty?.department?.deptName || "Department"}
+            onTabClick={handleTabClick}
+          />
         )}
 
         {activeTab === "profile" && <Profile faculty={faculty} />}
@@ -192,7 +208,59 @@ export default function HODDashboard() {
         {activeTab === "results" && <ResultEntry faculty={faculty} />}
 
         {activeTab === "release-results" && <ResultRelease faculty={faculty} />}
+
+        {activeTab === "career-applications" && <CareerApplications faculty={faculty} />}
       </div>
     </section>
+  );
+}
+
+/* ─── HOD Dashboard Welcome (glassmorphism cards) ─── */
+const hodCards = [
+  { icon: HiOutlineBuildingLibrary, label: "Department", desc: "Manage department profile & gallery", key: "department" },
+  { icon: HiOutlineUsers, label: "Faculty", desc: "Manage faculty members", key: "faculty" },
+  { icon: HiOutlineMegaphone, label: "Notices", desc: "Create & manage notices", key: "notices" },
+  { icon: HiOutlineDocumentText, label: "Results", desc: "Enter & publish results", key: "results" },
+];
+
+function HODDashboardWelcome({ userName, dept, onTabClick }) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setVisible(true), 80);
+    return () => clearTimeout(t);
+  }, []);
+
+  return (
+    <div className={`hdg-wrap ${visible ? "hdg-visible" : ""}`}>
+      <div className="hdg-hero">
+        <div className="hdg-hero-content">
+          <h1 className="hdg-hero-title">Welcome back, <span>{userName}</span></h1>
+          <p className="hdg-hero-sub">HOD Panel &mdash; {dept}</p>
+        </div>
+      </div>
+
+      <div className="hdg-cards">
+        {hodCards.map((item, i) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.key}
+              className="hdg-card"
+              style={{ animationDelay: `${i * 100}ms` }}
+              onClick={() => onTabClick(item.key)}
+            >
+              <div className="hdg-card-icon">
+                <Icon />
+              </div>
+              <div className="hdg-card-body">
+                <h3 className="hdg-card-label">{item.label}</h3>
+                <p className="hdg-card-desc">{item.desc}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }

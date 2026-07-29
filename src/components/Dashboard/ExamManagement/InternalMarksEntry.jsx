@@ -22,7 +22,7 @@ import {
   showReleaseNotification,
   showReleaseSuccess,
   showReleaseError,
-} from "../../StudentPortal/ResultReleaseNotification";
+} from "../../StudentPortal/ResultReleaseNotification/ResultReleaseNotification";
 import "./ExamManagement.css";
 
 const STEP_META = [

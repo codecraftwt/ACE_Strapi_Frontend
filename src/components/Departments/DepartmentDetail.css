@@ -1641,7 +1641,7 @@
   font-size: 14px;
 }
 .dept-courses-table thead {
-  background: #0f172a;
+  background: #0F4C81;
 }
 .dept-courses-table th {
   padding: 16px 20px;
@@ -1651,7 +1651,7 @@
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: .8px;
-  border-bottom: 2px solid var(--dept-orange);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.15);
   position: sticky;
   top: 0;
   z-index: 1;
@@ -1659,11 +1659,13 @@
 .dept-courses-table td {
   padding: 16px 20px;
   border-bottom: 1px solid var(--dept-border-light);
-  color: var(--dept-text-secondary);
+  color: #374151;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
   transition: background .2s ease;
 }
 .dept-courses-table tbody tr:last-child td { border-bottom: none; }
-.dept-courses-table tbody tr:hover { background: var(--dept-orange-light); }
+.dept-courses-table tbody tr:hover { background: #F8FAFC; }
 
 .dept-course-name {
   font-weight: 700;
@@ -2000,7 +2002,7 @@
   font-size: 14px;
 }
 .dept-cutoffs-table thead {
-  background: #0f172a;
+  background: #0F4C81;
 }
 .dept-cutoffs-table th {
   padding: 16px 20px;
@@ -2010,15 +2012,17 @@
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: .8px;
-  border-bottom: 2px solid var(--dept-orange);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.15);
 }
 .dept-cutoffs-table td {
   padding: 16px 20px;
   border-bottom: 1px solid var(--dept-border-light);
-  color: var(--dept-text-secondary);
+  color: #374151;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
 }
 .dept-cutoffs-table tbody tr:last-child td { border-bottom: none; }
-.dept-cutoffs-table tbody tr:hover { background: var(--dept-orange-light); }
+.dept-cutoffs-table tbody tr:hover { background: #F8FAFC; }
 
 @media (max-width: 768px) {
   .dept-cutoffs-table thead { display: none; }

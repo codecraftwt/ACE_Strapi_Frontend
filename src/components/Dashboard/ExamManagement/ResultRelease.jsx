@@ -19,7 +19,7 @@ import {
   showReleaseSuccess,
   showReleaseError,
   ReleaseConfirmModal,
-} from "../../StudentPortal/ResultReleaseNotification";
+} from "../../StudentPortal/ResultReleaseNotification/ResultReleaseNotification";
 import "./ExamManagement.css";
 
 export default function ResultRelease({ faculty }) {

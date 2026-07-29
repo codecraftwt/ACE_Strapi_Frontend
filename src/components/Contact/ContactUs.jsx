@@ -1,4 +1,10 @@
 import ComingSoon from "../ComingSoon/ComingSoon";
+import Contact from "./Contact";
+
 export default function ContactUs() {
-  return <ComingSoon title="Contact Us" section="Contact" icon="📍" />;
+  return (
+    <>
+      <Contact />
+    </>
+  );
 }
