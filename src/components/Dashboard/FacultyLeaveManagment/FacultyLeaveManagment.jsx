@@ -16,7 +16,7 @@ import {
 } from "react-icons/hi2";
 import config from "../../../config";
 import usePermissions from "../../../hooks/usePermissions";
-import "./HODLeave.css";
+import "./FacultyLeaveManagment.css";
 
 const extractBlocksText = (blocks) => {
   if (!blocks || !Array.isArray(blocks)) return "";
@@ -36,9 +36,9 @@ const toBlocks = (text) => {
 };
 
 const STATUS_CONFIG = {
-  Pending: { icon: HiOutlineClock, className: "hl-status-pending" },
-  Approved: { icon: HiOutlineCheckCircle, className: "hl-status-approved" },
-  Rejected: { icon: HiOutlineXCircle, className: "hl-status-rejected" },
+  Pending: { icon: HiOutlineClock, className: "flm-status-pending" },
+  Approved: { icon: HiOutlineCheckCircle, className: "flm-status-approved" },
+  Rejected: { icon: HiOutlineXCircle, className: "flm-status-rejected" },
 };
 
 const calcNoOfDays = (start, end) => {
@@ -52,7 +52,7 @@ const getBalanceForFaculty = (balances, facultyDocId) => {
   return balances.find((b) => b.faculty?.documentId === facultyDocId) || null;
 };
 
-export default function HODLeave({ faculty }) {
+export default function FacultyLeaveManagment({ faculty }) {
   const [leaves, setLeaves] = useState([]);
   const [leaveBalances, setLeaveBalances] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -269,9 +269,9 @@ export default function HODLeave({ faculty }) {
 
   if (loading) {
     return (
-      <div className="hl-page">
-        <div className="hl-loader">
-          <div className="hl-spinner" />
+      <div className="flm-page">
+        <div className="flm-loader">
+          <div className="flm-spinner" />
           <p>Loading leaves...</p>
         </div>
       </div>
@@ -279,50 +279,19 @@ export default function HODLeave({ faculty }) {
   }
 
   return (
-    <div className="hl-page">
-      <div className="hl-header">
+    <div className="flm-page">
+      <div className="flm-header">
         <div>
-          <span className="hl-kicker">HOD Panel</span>
+          <span className="flm-kicker">HOD Panel</span>
           <h2>Faculty Leaves</h2>
-          <p className="hl-subtitle">
+          <p className="flm-subtitle">
             Review and manage leave applications from {deptName} department.
           </p>
         </div>
       </div>
 
-      <div className="hl-summary">
-        <div className="hl-summary-card">
-          <HiOutlineClipboardDocumentList />
-          <div>
-            <span>Total</span>
-            <strong>{summary.total}</strong>
-          </div>
-        </div>
-        <div className="hl-summary-card hl-summary-pending">
-          <HiOutlineClock />
-          <div>
-            <span>Pending</span>
-            <strong>{summary.pending}</strong>
-          </div>
-        </div>
-        <div className="hl-summary-card hl-summary-approved">
-          <HiOutlineCheckCircle />
-          <div>
-            <span>Approved</span>
-            <strong>{summary.approved}</strong>
-          </div>
-        </div>
-        <div className="hl-summary-card hl-summary-rejected">
-          <HiOutlineXCircle />
-          <div>
-            <span>Rejected</span>
-            <strong>{summary.rejected}</strong>
-          </div>
-        </div>
-      </div>
-
-      <div className="hl-toolbar">
-        <div className="hl-search">
+      <div className="flm-toolbar">
+        <div className="flm-search">
           <HiOutlineMagnifyingGlass />
           <input
             type="text"
@@ -331,19 +300,20 @@ export default function HODLeave({ faculty }) {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <div className="hl-filters">
+        <div className="flm-filters">
           {["All", "Pending", "Approved", "Rejected"].map((s) => (
             <button
               key={s}
               type="button"
-              className={`hl-filter-btn ${filterStatus === s ? "is-active" : ""}`}
+              className={`flm-filter-btn ${filterStatus === s ? "is-active" : ""}`}
               onClick={() => setFilterStatus(s)}
             >
               {s}
+              <span className="flm-tab-count">{s === "All" ? summary.total : (summary[s.toLowerCase()] || 0)}</span>
             </button>
           ))}
         </div>
-        <div className="hl-filter-pill">
+        <div className="flm-filter-pill">
           <HiOutlineFunnel />
           <span>
             {filtered.length} of {leaves.length}
@@ -351,9 +321,9 @@ export default function HODLeave({ faculty }) {
         </div>
       </div>
 
-      <div className="hl-leaves">
+      <div className="flm-table-wrap">
         {filtered.length === 0 ? (
-          <div className="hl-empty">
+          <div className="flm-empty">
             <HiOutlineDocumentText />
             <h4>No leaves found</h4>
             <p>
@@ -363,54 +333,112 @@ export default function HODLeave({ faculty }) {
             </p>
           </div>
         ) : (
-          filtered.map((leave) => (
-            <HODLeaveCard
-              key={leave.documentId || leave.id}
-              leave={leave}
-              onView={setViewTarget}
-              onApprove={canApproveOrReject ? openApproveModal : null}
-              onReject={canApproveOrReject ? openRejectModal : null}
-              leaveBalances={leaveBalances}
-              canApproveOrReject={canApproveOrReject}
-            />
-          ))
+          <table className="flm-table">
+            <thead>
+              <tr>
+                <th>Faculty</th>
+                <th>Leave Type</th>
+                <th>Period</th>
+                <th>Days</th>
+                <th>Status</th>
+                <th>Payment</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((leave) => {
+                const st = STATUS_CONFIG[leave.leaveStatus] || STATUS_CONFIG.Pending;
+                const StIcon = st.icon;
+                const isPending = leave.leaveStatus === "Pending";
+                const start = leave.startDate ? new Date(leave.startDate).toLocaleDateString() : "—";
+                const end = leave.endDate ? new Date(leave.endDate).toLocaleDateString() : "—";
+                const isSameDay = leave.startDate === leave.endDate;
+                const days = leave.noOfDays || calcNoOfDays(leave.startDate, leave.endDate);
+                return (
+                  <tr key={leave.documentId || leave.id}>
+                    <td className="flm-td-faculty">
+                      <HiOutlineUser />
+                      {leave.faculty?.Name || "—"}
+                    </td>
+                    <td>{leave.LeaveType || "—"}</td>
+                    <td className="flm-td-period">
+                      {isSameDay ? start : `${start} — ${end}`}
+                    </td>
+                    <td className="flm-td-days">{days}</td>
+                    <td>
+                      <span className={`flm-status-badge ${st.className}`}>
+                        <StIcon />
+                        {leave.leaveStatus}
+                      </span>
+                    </td>
+                    <td>
+                      {leave.paymentStatus ? (
+                        <span className={`flm-payment-badge ${leave.paymentStatus === "Paid" ? "flm-payment-paid" : "flm-payment-unpaid"}`}>
+                          {leave.paymentStatus}
+                        </span>
+                      ) : "—"}
+                    </td>
+                    <td>
+                      <div className="flm-table-actions">
+                        <button type="button" className="flm-action-btn flm-action-view" onClick={() => setViewTarget(leave)}>
+                          View
+                        </button>
+                        {isPending && canApproveOrReject && (
+                          <>
+                            <button type="button" className="flm-action-btn flm-action-approve" onClick={() => openApproveModal(leave)}>
+                              <HiOutlineCheckCircle />
+                              Approve
+                            </button>
+                            <button type="button" className="flm-action-btn flm-action-reject" onClick={() => openRejectModal(leave)}>
+                              <HiOutlineXCircle />
+                              Reject
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         )}
       </div>
 
       {approveModal && approveTarget && (
-        <div className="hl-modal-overlay" onClick={closeApproveModal}>
-          <div className="hl-modal" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="hl-modal-close" onClick={closeApproveModal}>
+        <div className="flm-modal-overlay" onClick={closeApproveModal}>
+          <div className="flm-modal" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="flm-modal-close" onClick={closeApproveModal}>
               <HiOutlineXMark />
             </button>
-            <div className="hl-modal-header hl-modal-header-approve">
+            <div className="flm-modal-header flm-modal-header-approve">
               <h3>Approve Leave</h3>
             </div>
-            <div className="hl-modal-body">
-              <div className="hl-approve-info-grid">
-                <div className="hl-approve-info-item">
-                  <span className="hl-approve-label">Faculty</span>
-                  <span className="hl-approve-value">{approveTarget.faculty?.Name || "—"}</span>
+            <div className="flm-modal-body">
+              <div className="flm-approve-info-grid">
+                <div className="flm-approve-info-item">
+                  <span className="flm-approve-label">Faculty</span>
+                  <span className="flm-approve-value">{approveTarget.faculty?.Name || "—"}</span>
                 </div>
-                <div className="hl-approve-info-item">
-                  <span className="hl-approve-label">Leave Type</span>
-                  <span className="hl-approve-value">{approveTarget.LeaveType || "—"}</span>
+                <div className="flm-approve-info-item">
+                  <span className="flm-approve-label">Leave Type</span>
+                  <span className="flm-approve-value">{approveTarget.LeaveType || "—"}</span>
                 </div>
-                <div className="hl-approve-info-item">
-                  <span className="hl-approve-label">Start Date</span>
-                  <span className="hl-approve-value">
+                <div className="flm-approve-info-item">
+                  <span className="flm-approve-label">Start Date</span>
+                  <span className="flm-approve-value">
                     {approveTarget.startDate ? new Date(approveTarget.startDate).toLocaleDateString() : "—"}
                   </span>
                 </div>
-                <div className="hl-approve-info-item">
-                  <span className="hl-approve-label">End Date</span>
-                  <span className="hl-approve-value">
+                <div className="flm-approve-info-item">
+                  <span className="flm-approve-label">End Date</span>
+                  <span className="flm-approve-value">
                     {approveTarget.endDate ? new Date(approveTarget.endDate).toLocaleDateString() : "—"}
                   </span>
                 </div>
-                <div className="hl-approve-info-item hl-approve-days">
-                  <span className="hl-approve-label">Total Days</span>
-                  <span className="hl-approve-value hl-approve-days-num">
+                <div className="flm-approve-info-item flm-approve-days">
+                  <span className="flm-approve-label">Total Days</span>
+                  <span className="flm-approve-value flm-approve-days-num">
                     {calcNoOfDays(approveTarget.startDate, approveTarget.endDate)}
                   </span>
                 </div>
@@ -421,7 +449,7 @@ export default function HODLeave({ faculty }) {
                 if (!bal) return null;
                 const isPaid = bal.paidLeavesRemaining >= days;
                 return (
-                  <div className={`hl-approve-payment-info ${isPaid ? "hl-approve-paid" : "hl-approve-unpaid"}`}>
+                  <div className={`flm-approve-payment-info ${isPaid ? "flm-approve-paid" : "flm-approve-unpaid"}`}>
                     <HiOutlineCurrencyDollar />
                     <span>
                       Payment: <strong>{isPaid ? "Paid" : "Unpaid"}</strong> —{" "}
@@ -433,13 +461,13 @@ export default function HODLeave({ faculty }) {
                 );
               })()}
             </div>
-            <div className="hl-modal-footer">
-              <button type="button" className="hl-btn hl-btn-secondary" onClick={closeApproveModal}>
+            <div className="flm-modal-footer">
+              <button type="button" className="flm-btn flm-btn-secondary" onClick={closeApproveModal}>
                 Cancel
               </button>
               <button
                 type="button"
-                className="hl-btn hl-btn-success"
+                className="flm-btn flm-btn-success"
                 onClick={handleApprove}
                 disabled={saving}
               >
@@ -451,20 +479,20 @@ export default function HODLeave({ faculty }) {
       )}
 
       {rejectModal && (
-        <div className="hl-modal-overlay" onClick={closeRejectModal}>
-          <div className="hl-modal" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="hl-modal-close" onClick={closeRejectModal}>
+        <div className="flm-modal-overlay" onClick={closeRejectModal}>
+          <div className="flm-modal" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="flm-modal-close" onClick={closeRejectModal}>
               <HiOutlineXMark />
             </button>
-            <div className="hl-modal-header">
+            <div className="flm-modal-header">
               <h3>Reject Leave</h3>
             </div>
-            <div className="hl-modal-body">
-              <p className="hl-modal-info">
+            <div className="flm-modal-body">
+              <p className="flm-modal-info">
                 Rejecting leave for <strong>{rejectTarget?.faculty?.Name || "faculty"}</strong> —{" "}
                 {rejectTarget?.LeaveType || "—"}
               </p>
-              <div className="hl-field">
+              <div className="flm-field">
                 <label>Remarks (optional)</label>
                 <textarea
                   rows={4}
@@ -474,13 +502,13 @@ export default function HODLeave({ faculty }) {
                 />
               </div>
             </div>
-            <div className="hl-modal-footer">
-              <button type="button" className="hl-btn hl-btn-secondary" onClick={closeRejectModal}>
+            <div className="flm-modal-footer">
+              <button type="button" className="flm-btn flm-btn-secondary" onClick={closeRejectModal}>
                 Cancel
               </button>
               <button
                 type="button"
-                className="hl-btn hl-btn-danger"
+                className="flm-btn flm-btn-danger"
                 onClick={handleReject}
                 disabled={saving}
               >
@@ -492,64 +520,62 @@ export default function HODLeave({ faculty }) {
       )}
 
       {viewTarget && (
-        <div className="hl-modal-overlay" onClick={() => setViewTarget(null)}>
-          <div className="hl-modal" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="hl-modal-close" onClick={() => setViewTarget(null)}>
-              <HiOutlineXMark />
-            </button>
-            <div className="hl-modal-header">
+        <div className="flm-drawer-overlay" onClick={() => setViewTarget(null)}>
+          <div className="flm-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="flm-drawer-header">
               <h3>Leave Details</h3>
+              <button type="button" className="flm-drawer-close" onClick={() => setViewTarget(null)}>
+                <HiOutlineXMark />
+              </button>
             </div>
-            <div className="hl-modal-body">
-              <div className="hl-approve-info-grid">
-                <div className="hl-approve-info-item">
-                  <span className="hl-approve-label">Faculty</span>
-                  <span className="hl-approve-value">{viewTarget.faculty?.Name || "—"}</span>
+            <div className="flm-drawer-body">
+              <div className="flm-drawer-row">
+                <div className="flm-drawer-field">
+                  <label>Faculty</label>
+                  <p>{viewTarget.faculty?.Name || "—"}</p>
                 </div>
-                <div className="hl-approve-info-item">
-                  <span className="hl-approve-label">Leave Type</span>
-                  <span className="hl-approve-value">{viewTarget.LeaveType || "—"}</span>
-                </div>
-                <div className="hl-approve-info-item">
-                  <span className="hl-approve-label">Status</span>
-                  <span className="hl-approve-value">{viewTarget.leaveStatus || "—"}</span>
-                </div>
-                <div className="hl-approve-info-item">
-                  <span className="hl-approve-label">Payment</span>
-                  <span className="hl-approve-value">{viewTarget.paymentStatus || "—"}</span>
-                </div>
-                <div className="hl-approve-info-item">
-                  <span className="hl-approve-label">Start Date</span>
-                  <span className="hl-approve-value">
-                    {viewTarget.startDate ? new Date(viewTarget.startDate).toLocaleDateString() : "—"}
-                  </span>
-                </div>
-                <div className="hl-approve-info-item">
-                  <span className="hl-approve-label">End Date</span>
-                  <span className="hl-approve-value">
-                    {viewTarget.endDate ? new Date(viewTarget.endDate).toLocaleDateString() : "—"}
-                  </span>
-                </div>
-                <div className="hl-approve-info-item hl-approve-days">
-                  <span className="hl-approve-label">Days</span>
-                  <span className="hl-approve-value hl-approve-days-num">
-                    {viewTarget.noOfDays || calcNoOfDays(viewTarget.startDate, viewTarget.endDate)}
-                  </span>
+                <div className="flm-drawer-field">
+                  <label>Leave Type</label>
+                  <p>{viewTarget.LeaveType || "—"}</p>
                 </div>
               </div>
-              <div className="hl-field" style={{ marginTop: 8 }}>
+              <div className="flm-drawer-row">
+                <div className="flm-drawer-field">
+                  <label>Status</label>
+                  <p>{viewTarget.leaveStatus || "—"}</p>
+                </div>
+                <div className="flm-drawer-field">
+                  <label>Payment</label>
+                  <p>{viewTarget.paymentStatus || "—"}</p>
+                </div>
+              </div>
+              <div className="flm-drawer-row">
+                <div className="flm-drawer-field">
+                  <label>Start Date</label>
+                  <p>{viewTarget.startDate ? new Date(viewTarget.startDate).toLocaleDateString() : "—"}</p>
+                </div>
+                <div className="flm-drawer-field">
+                  <label>End Date</label>
+                  <p>{viewTarget.endDate ? new Date(viewTarget.endDate).toLocaleDateString() : "—"}</p>
+                </div>
+              </div>
+              <div className="flm-drawer-field">
+                <label>Days</label>
+                <p className="flm-drawer-days">{viewTarget.noOfDays || calcNoOfDays(viewTarget.startDate, viewTarget.endDate)}</p>
+              </div>
+              <div className="flm-drawer-field">
                 <label>Reason</label>
-                <p className="hl-approve-value">{extractBlocksText(viewTarget.LeaveReason) || "—"}</p>
+                <p>{extractBlocksText(viewTarget.LeaveReason) || "—"}</p>
               </div>
               {extractBlocksText(viewTarget.remarks) && (
-                <div className="hl-field">
+                <div className="flm-drawer-field">
                   <label>Remarks</label>
-                  <p className="hl-approve-value">{extractBlocksText(viewTarget.remarks)}</p>
+                  <p>{extractBlocksText(viewTarget.remarks)}</p>
                 </div>
               )}
             </div>
-            <div className="hl-modal-footer">
-              <button type="button" className="hl-btn hl-btn-secondary" onClick={() => setViewTarget(null)}>
+            <div className="flm-drawer-footer">
+              <button type="button" className="flm-btn flm-btn-secondary" onClick={() => setViewTarget(null)}>
                 Close
               </button>
             </div>
@@ -560,122 +586,3 @@ export default function HODLeave({ faculty }) {
   );
 }
 
-function HODLeaveCard({ leave, onView, onApprove, onReject, leaveBalances, canApproveOrReject }) {
-  const [remarkExpanded, setRemarkExpanded] = useState(false);
-
-  const st = STATUS_CONFIG[leave.leaveStatus] || STATUS_CONFIG.Pending;
-  const StIcon = st.icon;
-  const reasonText = extractBlocksText(leave.LeaveReason);
-  const remarksText = extractBlocksText(leave.remarks);
-  const facultyName = leave.faculty?.Name || "—";
-  const facultyDocId = leave.faculty?.documentId;
-  const start = leave.startDate
-    ? new Date(leave.startDate).toLocaleDateString()
-    : "—";
-  const end = leave.endDate
-    ? new Date(leave.endDate).toLocaleDateString()
-    : "—";
-  const applied = leave.appliedOn
-    ? new Date(leave.appliedOn).toLocaleDateString()
-    : "—";
-  const isSameDay = leave.startDate === leave.endDate;
-  const isPending = leave.leaveStatus === "Pending";
-  const remarksLong = remarksText.length > 100;
-
-  const balance = getBalanceForFaculty(leaveBalances, facultyDocId);
-
-  return (
-    <div className="hl-leave-card">
-      <div className="hl-leave-top">
-        <div className="hl-leave-left">
-          <div className="hl-faculty-badge">
-            <HiOutlineUser />
-            {facultyName}
-          </div>
-          <div className="hl-leave-type-badge">{leave.LeaveType || "—"}</div>
-          {leave.paymentStatus && (
-            <span className={`hl-payment-badge ${leave.paymentStatus === "Paid" ? "hl-payment-paid" : "hl-payment-unpaid"}`}>
-              {leave.paymentStatus}
-            </span>
-          )}
-        </div>
-        <span className={`hl-status-badge ${st.className}`}>
-          <StIcon />
-          {leave.leaveStatus}
-        </span>
-      </div>
-
-      <div className="hl-leave-dates">
-        <span>
-          <HiOutlineCalendarDays />
-          {isSameDay ? start : `${start} — ${end}`}
-        </span>
-        <span className="hl-applied-label">Applied: {applied}</span>
-        {leave.noOfDays != null && (
-          <span className="hl-days-label">
-            {leave.noOfDays} day{leave.noOfDays !== 1 ? "s" : ""}
-          </span>
-        )}
-      </div>
-
-      {reasonText && <p className="hl-leave-reason">{reasonText}</p>}
-
-      {remarksText && (
-        <div className="hl-leave-remarks">
-          <strong>Remarks:</strong>{" "}
-          {remarksLong && !remarkExpanded
-            ? `${remarksText.slice(0, 100)}...`
-            : remarksText}
-          {remarksLong && (
-            <button
-              type="button"
-              className="hl-remark-toggle"
-              onClick={() => setRemarkExpanded(!remarkExpanded)}
-            >
-              {remarkExpanded ? "Show less" : "View more"}
-            </button>
-          )}
-        </div>
-      )}
-
-      {isPending && balance && (
-        <div className="hl-balance-info">
-          <HiOutlineCurrencyDollar />
-          <span>Paid Remaining: <strong>{balance.paidLeavesRemaining}</strong></span>
-          <span className="hl-balance-sep">|</span>
-          <span>Unpaid Taken: <strong>{balance.unpaidLeavesTaken}</strong></span>
-        </div>
-      )}
-
-      <div className="hl-leave-actions">
-        <button
-          type="button"
-          className="hl-action-btn hl-action-view"
-          onClick={() => onView(leave)}
-        >
-          View Details
-        </button>
-        {isPending && canApproveOrReject && (
-          <>
-            <button
-              type="button"
-              className="hl-action-btn hl-action-approve"
-              onClick={() => onApprove(leave)}
-            >
-              <HiOutlineCheckCircle />
-              Approve
-            </button>
-            <button
-              type="button"
-              className="hl-action-btn hl-action-reject"
-              onClick={() => onReject(leave)}
-            >
-              <HiOutlineXCircle />
-              Reject
-            </button>
-          </>
-        )}
-      </div>
-    </div>
-  );
-}

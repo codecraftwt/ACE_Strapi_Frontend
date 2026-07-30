@@ -240,8 +240,9 @@ export default function FeeStructure({ faculty }) {
           <h2>Fee Structure</h2>
         </div>
         <div style={{ display: "flex", gap: 10 }}>
-          <button className="fs-btn fs-btn-primary" onClick={openCreate}>
-            <HiOutlinePlus /> Add Fee Structure
+          <button className="fs-btn fs-btn-create" onClick={openCreate}>
+            <span className="fs-btn-create-icon"><HiOutlinePlus /></span>
+            <span className="fs-btn-create-text">Add Fee Structure</span>
           </button>
           <button className="fs-btn fs-btn-primary" onClick={openBaseModal}>
             <HiOutlineCurrencyDollar /> Set Base Amount

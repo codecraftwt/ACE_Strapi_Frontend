@@ -537,57 +537,57 @@ export default function FacultyLeave({ faculty }) {
       )}
 
       {viewTarget && (
-        <div className="fl-modal-overlay" onClick={() => setViewTarget(null)}>
-          <div className="fl-modal" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="fl-modal-close" onClick={() => setViewTarget(null)}>
-              <HiOutlineXMark />
-            </button>
-            <div className="fl-modal-header">
+        <div className="fl-drawer-overlay" onClick={() => setViewTarget(null)}>
+          <div className="fl-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="fl-drawer-header">
               <h3>Leave Details</h3>
+              <button type="button" className="fl-drawer-close" onClick={() => setViewTarget(null)}>
+                <HiOutlineXMark />
+              </button>
             </div>
-            <div className="fl-modal-body">
-              <div className="fl-row">
-                <div className="fl-field">
+            <div className="fl-drawer-body">
+              <div className="fl-drawer-row">
+                <div className="fl-drawer-field">
                   <label>Leave Type</label>
-                  <p className="fl-value-text">{viewTarget.LeaveType || "—"}</p>
+                  <p>{viewTarget.LeaveType || "—"}</p>
                 </div>
-                <div className="fl-field">
+                <div className="fl-drawer-field">
                   <label>Status</label>
-                  <p className="fl-value-text">{viewTarget.leaveStatus || "—"}</p>
+                  <p>{viewTarget.leaveStatus || "—"}</p>
                 </div>
               </div>
-              <div className="fl-row">
-                <div className="fl-field">
+              <div className="fl-drawer-row">
+                <div className="fl-drawer-field">
                   <label>Start Date</label>
-                  <p className="fl-value-text">{viewTarget.startDate ? new Date(viewTarget.startDate).toLocaleDateString() : "—"}</p>
+                  <p>{viewTarget.startDate ? new Date(viewTarget.startDate).toLocaleDateString() : "—"}</p>
                 </div>
-                <div className="fl-field">
+                <div className="fl-drawer-field">
                   <label>End Date</label>
-                  <p className="fl-value-text">{viewTarget.endDate ? new Date(viewTarget.endDate).toLocaleDateString() : "—"}</p>
-          </div>
+                  <p>{viewTarget.endDate ? new Date(viewTarget.endDate).toLocaleDateString() : "—"}</p>
+                </div>
               </div>
-              <div className="fl-row">
-                <div className="fl-field">
+              <div className="fl-drawer-row">
+                <div className="fl-drawer-field">
                   <label>Days</label>
-                  <p className="fl-value-text fl-lg-text">{viewTarget.noOfDays || calcNoOfDays(viewTarget.startDate, viewTarget.endDate)}</p>
+                  <p className="fl-drawer-lg">{viewTarget.noOfDays || calcNoOfDays(viewTarget.startDate, viewTarget.endDate)}</p>
                 </div>
-                <div className="fl-field">
+                <div className="fl-drawer-field">
                   <label>Payment</label>
-                  <p className="fl-value-text">{viewTarget.paymentStatus || "—"}</p>
+                  <p>{viewTarget.paymentStatus || "—"}</p>
                 </div>
               </div>
-              <div className="fl-field">
+              <div className="fl-drawer-field">
                 <label>Reason</label>
-                <p className="fl-value-text fl-wrap">{(extractBlocksText(viewTarget.LeaveReason) || "—")}</p>
+                <p>{extractBlocksText(viewTarget.LeaveReason) || "—"}</p>
               </div>
               {extractBlocksText(viewTarget.remarks) && (
-                <div className="fl-field">
+                <div className="fl-drawer-field">
                   <label>HOD Remarks</label>
-                  <p className="fl-value-text fl-wrap">{extractBlocksText(viewTarget.remarks)}</p>
-  </div>
+                  <p>{extractBlocksText(viewTarget.remarks)}</p>
+                </div>
               )}
             </div>
-            <div className="fl-modal-footer">
+            <div className="fl-drawer-footer">
               <button type="button" className="fl-btn fl-btn-secondary" onClick={() => setViewTarget(null)}>
                 Close
               </button>

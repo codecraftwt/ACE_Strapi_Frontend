@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
 import {
+  HiOutlineHome,
   HiOutlineSquares2X2,
   HiOutlineUser,
   HiOutlineBookOpen,
@@ -13,7 +14,7 @@ import {
   HiOutlineCurrencyRupee,
 } from "react-icons/hi2";
 import config from "../../../config";
-import Sidebar from "../../Dashboard/Sidebar/Sidebar";
+import DashboardLayout from "../../Dashboard/Layout/DashboardLayout";
 import StudentWelcome from "../Welcome/StudentWelcome";
 import StudentInfo from "../Info/StudentInfo";
 import StudentLocked from "../Locked/StudentLocked";
@@ -30,6 +31,7 @@ import "../StudentPortal.css";
 const examsUrl = `${config.BASE_URL}/api/exams?populate=*`;
 
 const tabs = [
+  { key: "home", label: "Home", icon: HiOutlineHome, path: "/" },
   { key: "dashboard", label: "Dashboard", icon: HiOutlineSquares2X2 },
   { key: "info", label: "My Info", icon: HiOutlineUser },
   { key: "pay-fees", label: "Pay Fees", icon: HiOutlineCurrencyRupee },
@@ -122,7 +124,11 @@ export default function StudentDashboard() {
       .catch(() => {});
   }, [navigate]);
 
-  const handleTabClick = (key) => {
+  const handleTabClick = (key, path) => {
+    if (path) {
+      navigate(path);
+      return;
+    }
     setActiveTab(key);
     sessionStorage.setItem("studentActiveTab", key);
   };
@@ -153,64 +159,60 @@ export default function StudentDashboard() {
     : null;
 
   return (
-    <section className="fd-section">
-      <Sidebar
-        tabs={tabs}
-        activeTab={activeTab}
-        onTabClick={handleTabClick}
-        userName={userName}
-        photoUrl={photoUrl}
-        onViewProfile={() => handleTabClick("info")}
-        onLogout={handleLogout}
-        collegeName={collegeData?.name}
-        collegeLogoUrl={collegeData?.logo}
-        studentExams={studentExams}
-      />
+    <DashboardLayout
+      tabs={tabs}
+      activeTab={activeTab}
+      onTabClick={handleTabClick}
+      onLogout={handleLogout}
+      userName={userName}
+      photoUrl={photoUrl}
+      onViewProfile={() => handleTabClick("info")}
+      onViewNotifications={() => handleTabClick("notifications")}
+      role="Student"
+      studentExams={studentExams}
+    >
+      {activeTab === "dashboard" && (
+        <StudentWelcome student={student} onTabClick={handleTabClick} />
+      )}
 
-      <div className="sp-content">
-        {activeTab === "dashboard" && (
-          <StudentWelcome student={student} onTabClick={handleTabClick} />
-        )}
+      {activeTab === "notifications" && (
+        <StudentNotifications studentExams={studentExams} />
+      )}
 
-        {activeTab === "notifications" && (
-          <StudentNotifications studentExams={studentExams} />
-        )}
+      {activeTab === "info" && (
+        <StudentInfo
+          student={student}
+          logoUrl={logoUrl}
+          collegeAddress={collegeAddress}
+        />
+      )}
 
-        {activeTab === "info" && (
-          <StudentInfo
-            student={student}
-            logoUrl={logoUrl}
-            collegeAddress={collegeAddress}
-          />
-        )}
+      {activeTab === "pay-fees" && (
+        <StudentFeePayment student={student} onRefresh={() => {
+          const stored = localStorage.getItem("student");
+          if (stored) setStudent(JSON.parse(stored));
+        }} />
+      )}
 
-        {activeTab === "pay-fees" && (
-          <StudentFeePayment student={student} onRefresh={() => {
-            const stored = localStorage.getItem("student");
-            if (stored) setStudent(JSON.parse(stored));
-          }} />
-        )}
+      {activeTab === "syllabus" && (
+        <Syllabus student={student} />
+      )}
 
-        {activeTab === "syllabus" && (
-          <Syllabus student={student} />
-        )}
+      {activeTab === "timetable" && (
+        <TimeTable student={student} />
+      )}
 
-        {activeTab === "timetable" && (
-          <TimeTable student={student} />
-        )}
+      {activeTab === "attendance" && (
+        <StudentAttendance />
+      )}
 
-        {activeTab === "attendance" && (
-          <StudentAttendance />
-        )}
+      {activeTab === "hallticket" && (
+        <StudentHallTicket student={student} />
+      )}
 
-        {activeTab === "hallticket" && (
-          <StudentHallTicket student={student} />
-        )}
-
-        {activeTab === "results" && (
-          <StudentResults student={student} />
-        )}
-      </div>
-    </section>
+      {activeTab === "results" && (
+        <StudentResults student={student} />
+      )}
+    </DashboardLayout>
   );
 }

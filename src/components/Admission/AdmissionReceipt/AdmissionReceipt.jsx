@@ -287,7 +287,7 @@ function ReceiptDocument({ applicationId, name, email, phone, dob, gender, addre
               </View>
             )}
             <View style={s.headerText}>
-              <Text style={s.collegeName}>AURORA COLLEGE</Text>
+              <Text style={s.collegeName}>KIT COLLEGE</Text>
               <Text style={s.collegeSub}>OF ENGINEERING & TECHNOLOGY</Text>
               <Text style={s.collegeAddress}>
                 {collegeAddress || ""}
@@ -359,8 +359,8 @@ function ReceiptDocument({ applicationId, name, email, phone, dob, gender, addre
 
         {/* Footer - pinned absolute bottom */}
         <View style={s.footer}>
-          <Text style={s.footerName}>Aurora College of Engineering & Technology</Text>
-          <Text style={s.footerSub}>Official Admission Application Receipt</Text>
+          <Text style={s.footerName}>KIT College of Engineering & Technology</Text>
+          <Text style={s.footerSub}>Official Admission Application Form</Text>
           <Text style={s.footerSub}>Computer Generated Document</Text>
         </View>
       </Page>

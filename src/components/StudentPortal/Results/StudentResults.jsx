@@ -135,7 +135,7 @@ function ResultPDF({ result, student, logoUrl, examType, hallTicket }) {
               </View>
             )}
             <View style={pdfStyles.headerText}>
-              <Text style={pdfStyles.collegeName}>AURORA COLLEGE OF ENGINEERING</Text>
+              <Text style={pdfStyles.collegeName}>KIT COLLEGE OF ENGINEERING</Text>
               <Text style={pdfStyles.collegeSub}>AND TECHNOLOGY</Text>
               <Text style={{ fontSize: 6.5, color: "#8892a4", textAlign: "center", marginTop: 2 }}>
                 Affiliated to JNTU | Approved by AICTE | NAAC Accredited
@@ -252,7 +252,7 @@ function ResultPDF({ result, student, logoUrl, examType, hallTicket }) {
         </View>
 
         <View style={pdfStyles.footer}>
-          <Text style={pdfStyles.footerText}>Aurora College of Engineering & Technology</Text>
+          <Text style={pdfStyles.footerText}>KIT College of Engineering & Technology</Text>
           <Text style={pdfStyles.footerText}>This is a computer-generated document. No signature required.</Text>
         </View>
       </Page>

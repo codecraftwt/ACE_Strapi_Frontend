@@ -19,13 +19,13 @@ import {
   HiOutlineArrowRight,
 } from "react-icons/hi2";
 import config from "../../../config";
-import Sidebar from "../Sidebar/Sidebar";
+import DashboardLayout from "../Layout/DashboardLayout";
 import { hodTabs } from "../navigationTabs";
 import Profile from "../Profile/Profile";
 import StudentEnquiry from "../StudentEnquiry/StudentEnquiry";
 import NoticeManagement from "../NoticeManagement/NoticeManagement";
 import DepartmentProfile from "../DepartmentProfile/DepartmentProfile";
-import HODLeave from "../HODLeave/HODLeave";
+import FacultyLeaveManagment from "../FacultyLeaveManagment/FacultyLeaveManagment";
 import SyllabusManagement from "../SyllabusManagement/SyllabusManagement";
 import TimeTableManagement from "../TimeTableManagement/TimeTableManagement";
 import StudentAdmissions from "../StudentAdmissions/StudentAdmissions";
@@ -157,61 +157,56 @@ export default function HODDashboard() {
   }
 
   return (
-    <section className="fd-section">
-      <Sidebar
-        tabs={hodTabs}
-        activeTab={activeTab}
-        onTabClick={handleTabClick}
-        userName={userName}
-        photoUrl={photoUrl}
-        onViewProfile={() => setActiveTab("profile")}
-        onLogout={handleLogout}
-        collegeName={collegeData?.name}
-        collegeLogoUrl={collegeData?.logo}
-      />
+    <DashboardLayout
+      tabs={hodTabs}
+      activeTab={activeTab}
+      onTabClick={handleTabClick}
+      onLogout={handleLogout}
+      userName={userName}
+      photoUrl={photoUrl}
+      role={faculty?.designation}
+      onViewProfile={() => setActiveTab("profile")}
+    >
+      {activeTab === "dashboard" && (
+        <HODDashboardWelcome
+          userName={userName}
+          dept={faculty?.department?.deptName || "Department"}
+          onTabClick={handleTabClick}
+        />
+      )}
 
-      <div className="fd-content">
-        {activeTab === "dashboard" && (
-          <HODDashboardWelcome
-            userName={userName}
-            dept={faculty?.department?.deptName || "Department"}
-            onTabClick={handleTabClick}
-          />
-        )}
+      {activeTab === "profile" && <Profile faculty={faculty} />}
 
-        {activeTab === "profile" && <Profile faculty={faculty} />}
+      {activeTab === "students" && <StudentEnquiry faculty={faculty} />}
 
-        {activeTab === "students" && <StudentEnquiry faculty={faculty} />}
+      {activeTab === "admissions" && <StudentAdmissions faculty={faculty} />}
 
-        {activeTab === "admissions" && <StudentAdmissions faculty={faculty} />}
+      {activeTab === "notices" && <NoticeManagement faculty={faculty} />}
 
-        {activeTab === "notices" && <NoticeManagement faculty={faculty} />}
+      {activeTab === "department" && <DepartmentProfile faculty={faculty} />}
 
-        {activeTab === "department" && <DepartmentProfile faculty={faculty} />}
+      {activeTab === "leaves" && <FacultyLeaveManagment faculty={faculty} />}
 
-        {activeTab === "leaves" && <HODLeave faculty={faculty} />}
+      {activeTab === "syllabus" && <SyllabusManagement faculty={faculty} />}
 
-        {activeTab === "syllabus" && <SyllabusManagement faculty={faculty} />}
+      {activeTab === "timetable" && <TimeTableManagement faculty={faculty} />}
 
-        {activeTab === "timetable" && <TimeTableManagement faculty={faculty} />}
+      {activeTab === "faculty" && <FacultyManagement faculty={faculty} />}
 
-        {activeTab === "faculty" && <FacultyManagement faculty={faculty} />}
+      {activeTab === "attendance" && <AttendanceRegister />}
 
-        {activeTab === "attendance" && <AttendanceRegister />}
+      {activeTab === "fee-structure" && <FeeStructure faculty={faculty} />}
 
-        {activeTab === "fee-structure" && <FeeStructure faculty={faculty} />}
+      {activeTab === "exams" && <ExamManagement />}
 
-        {activeTab === "exams" && <ExamManagement />}
+      {activeTab === "schedule-exam" && <SemesterExamScheduler faculty={faculty} />}
 
-        {activeTab === "schedule-exam" && <SemesterExamScheduler faculty={faculty} />}
+      {activeTab === "results" && <ResultEntry faculty={faculty} />}
 
-        {activeTab === "results" && <ResultEntry faculty={faculty} />}
+      {activeTab === "release-results" && <ResultRelease faculty={faculty} />}
 
-        {activeTab === "release-results" && <ResultRelease faculty={faculty} />}
-
-        {activeTab === "career-applications" && <CareerApplications faculty={faculty} />}
-      </div>
-    </section>
+      {activeTab === "career-applications" && <CareerApplications faculty={faculty} />}
+    </DashboardLayout>
   );
 }
 

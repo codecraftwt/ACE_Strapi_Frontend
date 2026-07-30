@@ -141,10 +141,10 @@ function HallTicketPDF({ ticket, student, logoUrl, collegeAddress }) {
               </View>
             )}
             <View style={pdfStyles.headerText}>
-              <Text style={pdfStyles.collegeName}>AURORA COLLEGE OF ENGINEERING</Text>
+              <Text style={pdfStyles.collegeName}>KIT COLLEGE OF ENGINEERING</Text>
               <Text style={pdfStyles.collegeSub}>AND TECHNOLOGY</Text>
               <Text style={pdfStyles.collegeAddress}>
-                {collegeAddress || "Aurora College of Engineering, Gokul Shirgaon, Kolhapur - 416234"}
+                {collegeAddress || "KIT College of Engineering, Gokul Shirgaon, Kolhapur - 416234"}
               </Text>
             </View>
             <View style={pdfStyles.headerSpacer} />
@@ -266,7 +266,7 @@ function HallTicketPDF({ ticket, student, logoUrl, collegeAddress }) {
 
         {/* Footer */}
         <View style={pdfStyles.footer}>
-          <Text style={pdfStyles.footerText}>Aurora College of Engineering & Technology</Text>
+          <Text style={pdfStyles.footerText}>KIT College of Engineering & Technology</Text>
           <Text style={pdfStyles.footerText}>This is a computer-generated document. No signature required.</Text>
         </View>
       </Page>

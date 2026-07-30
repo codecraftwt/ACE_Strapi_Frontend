@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
-import Sidebar from "../Sidebar/Sidebar";
+import DashboardLayout from "../Layout/DashboardLayout";
 import { facultyTabs, hodTabs } from "../navigationTabs";
 import config from "../../../config";
 import "../Dashboard.css";
@@ -140,31 +140,26 @@ export default function FacultyLayout() {
   }
 
   return (
-    <section className="fd-section">
-      <Sidebar
-        tabs={tabs}
-        activeTab={isHOD ? hodActive : "dashboard"}
-        onTabClick={handleTabClick}
-        userName={userName}
-        photoUrl={photoUrl}
-        onViewProfile={() => {
-          if (isHOD) {
-            sessionStorage.setItem("hodActiveTab", "profile");
-            navigate("/hod-dashboard");
-          } else {
-            navigate("/dashboard/profile");
-          }
-        }}
-        onLogout={handleLogout}
-        collegeName={collegeData?.name}
-        collegeLogoUrl={collegeData?.logo}
-        mobileOpen={mobileOpen}
-        onCloseMobile={() => setMobileOpen(false)}
-      />
-
-      <div className="fd-content">
-        <Outlet context={{ faculty, collegeData }} />
-      </div>
-    </section>
+    <DashboardLayout
+      tabs={tabs}
+      activeTab={isHOD ? hodActive : "dashboard"}
+      onTabClick={handleTabClick}
+      onLogout={handleLogout}
+      userName={userName}
+      photoUrl={photoUrl}
+      role={faculty?.designation}
+      onViewProfile={() => {
+        if (isHOD) {
+          sessionStorage.setItem("hodActiveTab", "profile");
+          navigate("/hod-dashboard");
+        } else {
+          navigate("/dashboard/profile");
+        }
+      }}
+      mobileOpen={mobileOpen}
+      onCloseMobile={() => setMobileOpen(false)}
+    >
+      <Outlet context={{ faculty, collegeData }} />
+    </DashboardLayout>
   );
 }

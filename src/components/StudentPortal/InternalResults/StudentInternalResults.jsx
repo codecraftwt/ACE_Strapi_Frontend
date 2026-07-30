@@ -117,7 +117,7 @@ function InternalResultPDF({ result, student, logoUrl }) {
               </View>
             )}
             <View style={pdfStyles.headerText}>
-              <Text style={pdfStyles.collegeName}>AURORA COLLEGE OF ENGINEERING</Text>
+              <Text style={pdfStyles.collegeName}>KIT COLLEGE OF ENGINEERING</Text>
               <Text style={pdfStyles.collegeSub}>AND TECHNOLOGY</Text>
             </View>
             <View style={pdfStyles.headerSpacer} />
@@ -219,7 +219,7 @@ function InternalResultPDF({ result, student, logoUrl }) {
         </View>
 
         <View style={pdfStyles.footer}>
-          <Text style={pdfStyles.footerText}>Aurora College of Engineering & Technology</Text>
+          <Text style={pdfStyles.footerText}>KIT College of Engineering & Technology</Text>
           <Text style={pdfStyles.footerText}>This is a computer-generated document. No signature required.</Text>
         </View>
       </Page>

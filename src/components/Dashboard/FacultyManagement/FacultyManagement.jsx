@@ -393,34 +393,11 @@ export default function FacultyManagement({ faculty }) {
           <p className="fm-subtitle">Manage faculty records for your department.</p>
         </div>
         {canCreateFaculty && (
-          <button className="fm-btn fm-btn-primary" onClick={openCreate}>
-            <HiOutlinePlus /> Add Faculty
+          <button type="button" className="fm-btn fm-btn-primary fm-btn-create" onClick={openCreate}>
+            <span className="fm-btn-create-icon"><HiOutlinePlus /></span>
+            <span className="fm-btn-create-text">Add Faculty</span>
           </button>
         )}
-      </div>
-
-      <div className="fm-summary">
-        <div className="fm-summary-card">
-          <div className="fm-summary-icon fm-summary-icon-blue"><HiOutlineUserGroup /></div>
-          <div>
-            <div className="fm-summary-value">{summary.total}</div>
-            <div className="fm-summary-label">Total Faculty</div>
-          </div>
-        </div>
-        <div className="fm-summary-card">
-          <div className="fm-summary-icon fm-summary-icon-green"><HiOutlineBriefcase /></div>
-          <div>
-            <div className="fm-summary-value">{summary.designations}</div>
-            <div className="fm-summary-label">Designations</div>
-          </div>
-        </div>
-        <div className="fm-summary-card">
-          <div className="fm-summary-icon fm-summary-icon-purple"><HiOutlineBuildingOffice2 /></div>
-          <div>
-            <div className="fm-summary-value">{summary.experienced}</div>
-            <div className="fm-summary-label">5+ Years Exp.</div>
-          </div>
-        </div>
       </div>
 
       <div className="fm-filters">
@@ -441,6 +418,7 @@ export default function FacultyManagement({ faculty }) {
               onClick={() => setFilterDesignation(d)}
             >
               {d}
+              <span className="fm-chip-count">{d === "All" ? items.length : items.filter((i) => i.designation === d).length}</span>
             </button>
           ))}
         </div>
@@ -466,6 +444,7 @@ export default function FacultyManagement({ faculty }) {
               <table className="fm-table">
                 <thead>
                   <tr>
+                    <th>#</th>
                     <th>Photo</th>
                     <th>Name</th>
                     <th>Phone</th>
@@ -475,8 +454,9 @@ export default function FacultyManagement({ faculty }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {paged.map((item) => (
+                  {paged.map((item, idx) => (
                     <tr key={item.documentId}>
+                      <td className="fm-srno">{(page - 1) * PER_PAGE + idx + 1}</td>
                       <td>
                         {item.Profile_photo?.[0]?.url ? (
                           <img
@@ -681,56 +661,60 @@ export default function FacultyManagement({ faculty }) {
       )}
 
       {viewItem && (
-        <div className="fm-modal-overlay" onClick={() => setViewItem(null)}>
-          <div className="fm-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="fm-modal-header">
+        <div className="fm-drawer-overlay" onClick={() => setViewItem(null)}>
+          <div className="fm-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="fm-drawer-header">
               <h3>Faculty Details</h3>
-              <button className="fm-modal-close" onClick={() => setViewItem(null)}><HiOutlineXMark /></button>
+              <button className="fm-drawer-close" onClick={() => setViewItem(null)}><HiOutlineXMark /></button>
             </div>
-            <div className="fm-modal-body">
-              <div className="fm-view-grid">
-                <div className="fm-view-field fm-view-field-full" style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 8 }}>
-                  {viewItem.Profile_photo?.[0]?.url ? (
-                    <img src={`${config.BASE_URL}${viewItem.Profile_photo[0].url}`} alt={viewItem.Name} className="fm-view-photo" />
-                  ) : (
-                    <div className="fm-avatar-placeholder" style={{ width: 80, height: 80, fontSize: 28 }}>{getInitials(viewItem.Name)}</div>
-                  )}
-                  <div>
-                    <div style={{ fontSize: 18, fontWeight: 700, color: "var(--fd-text, #111827)" }}>{viewItem.Name}</div>
-                    <div style={{ fontSize: 13, color: "var(--fd-text-secondary, #6b7280)" }}>{viewItem.Email}</div>
-                  </div>
-                </div>
-                <div className="fm-view-field">
-                  <span className="fm-view-label">Phone</span>
-                  <span className="fm-view-value">{viewItem.Phone ?? "\u2014"}</span>
-                </div>
-                <div className="fm-view-field">
-                  <span className="fm-view-label">Designation</span>
-                  <span className={`fm-badge ${getDesignationBadge(viewItem.designation)}`}>{viewItem.designation || "\u2014"}</span>
-                </div>
-                <div className="fm-view-field">
-                  <span className="fm-view-label">Qualification</span>
-                  <span className="fm-view-value">{viewItem.qualification || "\u2014"}</span>
-                </div>
-                <div className="fm-view-field">
-                  <span className="fm-view-label">Experience</span>
-                  <span className="fm-view-value">{viewItem.Exprience != null ? `${viewItem.Exprience} years` : "\u2014"}</span>
-                </div>
-                <div className="fm-view-field">
-                  <span className="fm-view-label">Joining Date</span>
-                  <span className="fm-view-value">{formatDateDisplay(viewItem.Joining_date)}</span>
-                </div>
-                <div className="fm-view-field">
-                  <span className="fm-view-label">Department</span>
-                  <span className="fm-view-value">{viewItem.department?.deptName || "\u2014"}</span>
-                </div>
-                <div className="fm-view-field fm-view-field-full">
-                  <span className="fm-view-label">Address</span>
-                  <span className="fm-view-value">{viewItem.Address || "\u2014"}</span>
+            <div className="fm-drawer-body">
+              <div className="fm-drawer-profile">
+                {viewItem.Profile_photo?.[0]?.url ? (
+                  <img src={`${config.BASE_URL}${viewItem.Profile_photo[0].url}`} alt={viewItem.Name} className="fm-drawer-photo" />
+                ) : (
+                  <div className="fm-drawer-avatar">{getInitials(viewItem.Name)}</div>
+                )}
+                <div>
+                  <div className="fm-drawer-name">{viewItem.Name}</div>
+                  <div className="fm-drawer-email">{viewItem.Email}</div>
                 </div>
               </div>
+              <div className="fm-drawer-row">
+                <div className="fm-drawer-field">
+                  <label>Phone</label>
+                  <p>{viewItem.Phone ?? "\u2014"}</p>
+                </div>
+                <div className="fm-drawer-field">
+                  <label>Designation</label>
+                  <p>{viewItem.designation || "\u2014"}</p>
+                </div>
+              </div>
+              <div className="fm-drawer-row">
+                <div className="fm-drawer-field">
+                  <label>Qualification</label>
+                  <p>{viewItem.qualification || "\u2014"}</p>
+                </div>
+                <div className="fm-drawer-field">
+                  <label>Experience</label>
+                  <p>{viewItem.Exprience != null ? `${viewItem.Exprience} years` : "\u2014"}</p>
+                </div>
+              </div>
+              <div className="fm-drawer-row">
+                <div className="fm-drawer-field">
+                  <label>Joining Date</label>
+                  <p>{formatDateDisplay(viewItem.Joining_date)}</p>
+                </div>
+                <div className="fm-drawer-field">
+                  <label>Department</label>
+                  <p>{viewItem.department?.deptName || "\u2014"}</p>
+                </div>
+              </div>
+              <div className="fm-drawer-field">
+                <label>Address</label>
+                <p>{viewItem.Address || "\u2014"}</p>
+              </div>
             </div>
-            <div className="fm-modal-footer">
+            <div className="fm-drawer-footer">
               <button className="fm-btn fm-btn-secondary" onClick={() => setViewItem(null)}>Close</button>
               {canEditFaculty && (
                 <button className="fm-btn fm-btn-primary" onClick={() => { setViewItem(null); openEdit(viewItem); }}>

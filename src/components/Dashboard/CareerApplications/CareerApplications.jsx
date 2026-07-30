@@ -62,9 +62,9 @@ export default function CareerApplications({ faculty }) {
 
   if (loading) {
     return (
-      <div className="fd-career-page">
-        <div className="fd-loading" style={{ minHeight: 200 }}>
-          <div className="fd-spinner" />
+      <div className="ca-career-page">
+        <div className="ca-career-loader" style={{ minHeight: 200 }}>
+          <div className="ca-career-spinner" />
           <p>Loading applications...</p>
         </div>
       </div>
@@ -72,19 +72,19 @@ export default function CareerApplications({ faculty }) {
   }
 
   return (
-    <div className="fd-career-page">
-      <div className="fd-page-header">
+    <div className="ca-career-page">
+      <div className="ca-career-header">
         <div>
-          <span className="fd-page-kicker">Faculty Panel</span>
+          <span className="ca-career-kicker">Faculty Panel</span>
           <h2>Career Applications</h2>
-          <p className="subtitle">
-            Applications received for department: {faculty?.department?.deptName || "—"}
+          <p className="ca-career-subtitle">
+            Applications received for department: {faculty?.department?.deptName || "\u2014"}
           </p>
         </div>
       </div>
 
-      <div className="fd-career-toolbar">
-        <div className="fd-career-search">
+      <div className="ca-career-toolbar">
+        <div className="ca-career-search">
           <HiOutlineMagnifyingGlass />
           <input
             type="text"
@@ -93,67 +93,67 @@ export default function CareerApplications({ faculty }) {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <div className="fd-career-count">
+        <div className="ca-career-count">
           Total: <strong>{filtered.length}</strong>
         </div>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="fd-career-empty">
+        <div className="ca-career-empty">
           <HiOutlineBriefcase />
           <p>{search ? "No matching applications found." : "No applications received yet."}</p>
         </div>
       ) : (
-        <div className="fd-career-table-wrap">
-          <div className="fd-career-table-header">
+        <div className="ca-career-table-wrap">
+          <div className="ca-career-table-header">
             <span>Applicant</span>
             <span>Contact</span>
             <span>Post</span>
             <span>Qualification</span>
             <span>Resume</span>
           </div>
-          <div className="fd-career-table-body">
+          <div className="ca-career-table-body">
             {filtered.map((app) => (
               <div
                 key={app.documentId || app.id}
-                className={`fd-career-row ${selected?.documentId === app.documentId ? "is-selected" : ""}`}
+                className={`ca-career-row ${selected?.documentId === app.documentId ? "is-selected" : ""}`}
                 onClick={() => setSelected(selected?.documentId === app.documentId ? null : app)}
               >
-                <div className="fd-career-cell fd-career-cell-name">
-                  <div className="fd-career-avatar">
+                <div className="ca-career-cell ca-career-cell-name">
+                  <div className="ca-career-avatar">
                     {app.fullName?.charAt(0) || "?"}
                   </div>
                   <div>
-                    <strong>{app.fullName || "—"}</strong>
+                    <strong>{app.fullName || "\u2014"}</strong>
                     {app.address && (
                       <span><HiOutlineMapPin /> {app.address}</span>
                     )}
                   </div>
                 </div>
-                <div className="fd-career-cell fd-career-cell-contact">
-                  <span><HiOutlineEnvelope /> {app.email || "—"}</span>
-                  <span><HiOutlinePhone /> {app.mobile || "—"}</span>
+                <div className="ca-career-cell ca-career-cell-contact">
+                  <span><HiOutlineEnvelope /> {app.email || "\u2014"}</span>
+                  <span><HiOutlinePhone /> {app.mobile || "\u2014"}</span>
                 </div>
-                <div className="fd-career-cell">
-                  <span className="fd-career-badge">{app.appliedPost || "—"}</span>
+                <div className="ca-career-cell">
+                  <span className="ca-career-badge">{app.appliedPost || "\u2014"}</span>
                 </div>
-                <div className="fd-career-cell">
-                  <span><HiOutlineAcademicCap /> {app.Qalification || "—"}</span>
+                <div className="ca-career-cell">
+                  <span><HiOutlineAcademicCap /> {app.Qalification || "\u2014"}</span>
                 </div>
-                <div className="fd-career-cell fd-career-cell-action">
+                <div className="ca-career-cell ca-career-cell-action">
                   {resumeUrl(app) ? (
                     <a
                       href={resumeUrl(app)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="fd-career-resume-btn"
+                      className="ca-action-btn ca-action-view"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <HiOutlineDocumentArrowDown />
                       View Resume
                     </a>
                   ) : (
-                    <span className="fd-career-no-resume">No Resume</span>
+                    <span className="ca-career-no-resume">No Resume</span>
                   )}
                 </div>
               </div>
@@ -164,37 +164,37 @@ export default function CareerApplications({ faculty }) {
 
       {selected && (
         <>
-          <div className="fd-career-modal-overlay" onClick={() => setSelected(null)} />
-          <div className="fd-career-modal">
-            <div className="fd-career-modal-header">
+          <div className="ca-career-modal-overlay" onClick={() => setSelected(null)} />
+          <div className="ca-career-modal">
+            <div className="ca-career-modal-header">
               <h3>{selected.fullName}</h3>
-              <button type="button" className="fd-career-modal-close" onClick={() => setSelected(null)}>
+              <button type="button" className="ca-career-modal-close" onClick={() => setSelected(null)}>
                 &times;
               </button>
             </div>
-            <div className="fd-career-modal-body">
-              <div className="fd-career-modal-row">
-                <HiOutlineEnvelope /> <span>Email:</span> {selected.email || "—"}
+            <div className="ca-career-modal-body">
+              <div className="ca-career-modal-row">
+                <HiOutlineEnvelope /> <span>Email:</span> {selected.email || "\u2014"}
               </div>
-              <div className="fd-career-modal-row">
-                <HiOutlinePhone /> <span>Mobile:</span> {selected.mobile || "—"}
+              <div className="ca-career-modal-row">
+                <HiOutlinePhone /> <span>Mobile:</span> {selected.mobile || "\u2014"}
               </div>
-              <div className="fd-career-modal-row">
-                <HiOutlineBriefcase /> <span>Applied Post:</span> {selected.appliedPost || "—"}
+              <div className="ca-career-modal-row">
+                <HiOutlineBriefcase /> <span>Applied Post:</span> {selected.appliedPost || "\u2014"}
               </div>
-              <div className="fd-career-modal-row">
-                <HiOutlineAcademicCap /> <span>Qualification:</span> {selected.Qalification || "—"}
+              <div className="ca-career-modal-row">
+                <HiOutlineAcademicCap /> <span>Qualification:</span> {selected.Qalification || "\u2014"}
               </div>
-              <div className="fd-career-modal-row">
-                <HiOutlineBuildingLibrary /> <span>Department:</span> {selected.department?.deptName || "—"}
+              <div className="ca-career-modal-row">
+                <HiOutlineBuildingLibrary /> <span>Department:</span> {selected.department?.deptName || "\u2014"}
               </div>
-              <div className="fd-career-modal-row">
-                <HiOutlineMapPin /> <span>Address:</span> {selected.address || "—"}
+              <div className="ca-career-modal-row">
+                <HiOutlineMapPin /> <span>Address:</span> {selected.address || "\u2014"}
               </div>
               {resumeUrl(selected) && (
-                <div className="fd-career-modal-row">
+                <div className="ca-career-modal-row">
                   <HiOutlineDocumentArrowDown /> <span>Resume:</span>{" "}
-                  <a href={resumeUrl(selected)} target="_blank" rel="noopener noreferrer" className="fd-career-resume-link">
+                  <a href={resumeUrl(selected)} target="_blank" rel="noopener noreferrer" className="ca-career-resume-link">
                     View Resume
                   </a>
                 </div>

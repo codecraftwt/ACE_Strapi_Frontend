@@ -24,6 +24,7 @@ import {
   HiOutlinePause,
   HiOutlineRocketLaunch,
   HiOutlineBolt,
+  HiOutlineChevronDown,
   HiPlus,
   HiMinus,
 } from "react-icons/hi2";
@@ -160,6 +161,8 @@ export default function DepartmentDetail() {
   const [vmOpen, setVmOpen] = useState(null);
   const [revIndex, setRevIndex] = useState(0);
   const [cutoffCast, setCutoffCast] = useState("");
+  const [activeQuickLink, setActiveQuickLink] = useState(null);
+  const [quickLinks, setQuickLinks] = useState([]);
   const [cutoffYear, setCutoffYear] = useState("");
   const [bannerIndex, setBannerIndex] = useState(0);
   const [bannerDir, setBannerDir] = useState(1);
@@ -230,7 +233,27 @@ export default function DepartmentDetail() {
               title: cp.title || "",
               description: cp.desciption || "",
             })),
-            quickLinks: (item.quickLinks || []).map((ql) => ({
+          });
+        } else {
+          setNotFound(true);
+        }
+      } catch {
+        setNotFound(true);
+      }
+    })();
+  }, [deptUrl]);
+
+  useEffect(() => {
+    if (!deptUrl) return;
+    (async () => {
+      try {
+        const { data: res } = await axios.get(
+          `${config.BASE_URL}/api/departments?filters[URL][$eq]=${encodeURIComponent(deptUrl)}&populate[quickLinks][populate]=*`
+        );
+        if (res.data?.length) {
+          const item = res.data[0];
+          setQuickLinks(
+            (item.quickLinks || []).map((ql) => ({
               id: ql.id,
               name: ql.Name || "",
               link: ql.Link || "",
@@ -239,14 +262,10 @@ export default function DepartmentDetail() {
                 name: sq.Name || "",
                 link: sq.Link || "",
               })),
-            })),
-          });
-        } else {
-          setNotFound(true);
+            }))
+          );
         }
-      } catch {
-        setNotFound(true);
-      }
+      } catch {}
     })();
   }, [deptUrl]);
 
@@ -1076,7 +1095,7 @@ export default function DepartmentDetail() {
           )}
 
           {/* ──── QUICK LINKS ─────────────────────── */}
-          {dept.quickLinks.length > 0 && (
+          {quickLinks.length > 0 && (
             <motion.div className="dept-block" variants={sectionFade} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-40px" }}>
               <div className="dept-section-head">
                 <span className="dept-section-bar" />
@@ -1084,34 +1103,85 @@ export default function DepartmentDetail() {
                 <h2>Quick Links</h2>
               </div>
               <div className="dept-quick-list">
-                {dept.quickLinks.map((ql, idx) => (
+                {quickLinks.map((ql, idx) => (
                   <div key={ql.id} className="dept-quick-parent">
-                    <div className="dept-quick-parent-head">
+                    <div
+                      className="dept-quick-parent-head"
+                      onClick={() => {
+                        if (ql.subLinks.length > 0) {
+                          setActiveQuickLink(ql);
+                        } else if (ql.link) {
+                          window.open(ql.link, "_blank", "noopener,noreferrer");
+                        }
+                      }}
+                      style={{ cursor: ql.subLinks.length > 0 || ql.link ? "pointer" : "default" }}
+                    >
                       <span className="dept-quick-parent-num">{String(idx + 1).padStart(2, "0")}</span>
                       <div className="dept-quick-parent-info">
                         <h4 className="dept-quick-parent-name">
-                          {ql.link ? <a href={ql.link} target="_blank" rel="noopener noreferrer">{ql.name}</a> : ql.name}
+                          {ql.name}
                         </h4>
                         {ql.subLinks.length > 0 && (
                           <span className="dept-quick-parent-count">{ql.subLinks.length} link{ql.subLinks.length > 1 ? "s" : ""}</span>
                         )}
                       </div>
+                      {ql.subLinks.length > 0 && (
+                        <HiOutlineChevronDown size={14} className="dept-quick-chevron" />
+                      )}
                     </div>
-                    {ql.subLinks.length > 0 && (
-                      <ul className="dept-quick-children">
-                        {ql.subLinks.map((sq) => (
-                          <li key={sq.id} className="dept-quick-child">
-                            <span className="dept-quick-child-dot" />
-                            {sq.link ? <a href={sq.link} target="_blank" rel="noopener noreferrer">{sq.name}</a> : <span>{sq.name}</span>}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
                   </div>
                 ))}
               </div>
             </motion.div>
           )}
+
+          {/* ──── QUICK LINK POPUP ──────────────────── */}
+          <AnimatePresence>
+            {activeQuickLink && (
+              <motion.div
+                className="dept-ql-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setActiveQuickLink(null)}
+              >
+                <motion.div
+                  className="dept-ql-popup"
+                  initial={{ opacity: 0, scale: 0.92, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.92, y: 20 }}
+                  transition={{ duration: 0.25, ease: EASE }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="dept-ql-popup-header">
+                    <h3>{activeQuickLink.name}</h3>
+                    <button className="dept-ql-popup-close" onClick={() => setActiveQuickLink(null)}>
+                      <HiOutlineXMark size={18} />
+                    </button>
+                  </div>
+                  <div className="dept-ql-popup-body">
+                    <ul className="dept-ql-popup-list">
+                      {activeQuickLink.subLinks.map((sq) => (
+                        <li key={sq.id}>
+                          <a
+                            href={sq.link || "#"}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="dept-ql-popup-link"
+                            onClick={() => setActiveQuickLink(null)}
+                          >
+                            <HiOutlineLink size={14} />
+                            <span>{sq.name}</span>
+                            <HiOutlineArrowRight size={14} className="dept-ql-popup-arrow" />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
         </div>
       </section>

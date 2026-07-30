@@ -64,6 +64,8 @@ export default function ExamManagement() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
 
+  const isHOD = faculty?.designation?.toLowerCase().trim() === "hod";
+
   useEffect(() => {
     const jwt = localStorage.getItem("jwt");
     if (!jwt) {
@@ -105,8 +107,7 @@ export default function ExamManagement() {
       const q = searchQuery.toLowerCase();
       const name = (exam.examName || "").toLowerCase();
       const course = (exam.course?.courseName || "").toLowerCase();
-      const dept = (exam.department?.deptName || "").toLowerCase();
-      if (!name.includes(q) && !course.includes(q) && !dept.includes(q))
+      if (!name.includes(q) && !course.includes(q))
         return false;
     }
     return true;
@@ -191,13 +192,15 @@ export default function ExamManagement() {
             <p>Create and manage faculty examinations</p>
           </div>
           <div className="em-header-actions">
-            <button
-              className="em-btn em-btn-primary"
-              onClick={() => navigate("/dashboard/exams/create")}
-            >
-              <HiOutlinePlus size={16} />
-              Create Exam
-            </button>
+            {isHOD && (
+              <button
+                className="em-btn em-btn-primary em-btn-create"
+                onClick={() => navigate("/dashboard/exams/create")}
+              >
+                <span className="em-btn-create-icon"><HiOutlinePlus size={16} /></span>
+                <span className="em-btn-create-text">Create Exam</span>
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -300,7 +303,7 @@ export default function ExamManagement() {
                 <HiOutlineMagnifyingGlass size={16} />
                 <input
                   type="text"
-                  placeholder="Search by name, course, dept..."
+                  placeholder="Search by name or course..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -320,14 +323,14 @@ export default function ExamManagement() {
               ? "You haven't created any exams yet. Click 'Create Exam' to get started."
               : "No exams match your current filters. Try adjusting your search."}
           </p>
-          {facultyExams.length === 0 && (
+          {facultyExams.length === 0 && isHOD && (
             <button
-              className="em-btn em-btn-primary"
+              className="em-btn em-btn-primary em-btn-create"
               onClick={() => navigate("/dashboard/exams/create")}
               style={{ marginTop: "0.5rem" }}
             >
-              <HiOutlinePlus size={16} />
-              Create Your First Exam
+              <span className="em-btn-create-icon"><HiOutlinePlus size={16} /></span>
+              <span className="em-btn-create-text">Create Your First Exam</span>
             </button>
           )}
         </div>
@@ -347,7 +350,6 @@ export default function ExamManagement() {
                   <th>Type</th>
                   <th>Semester</th>
                   <th>Course</th>
-                  <th>Department</th>
                   <th>Subjects</th>
                   <th>Status</th>
                   <th>Created</th>
@@ -365,7 +367,6 @@ export default function ExamManagement() {
                     </td>
                     <td>{exam.Semester}</td>
                     <td>{exam.course?.courseName || "—"}</td>
-                    <td>{exam.department?.deptName || "—"}</td>
                     <td>
                       <div className="em-subjects-cell">
                         {(exam.subjects || []).slice(0, 3).map((subj) => (
@@ -389,7 +390,7 @@ export default function ExamManagement() {
                     <td>
                       <div className="em-actions-cell">
                         <button
-                          className="em-btn em-btn-ghost em-btn-sm"
+                          className="em-action-btn em-action-view"
                           title="View"
                           onClick={() =>
                             navigate(`/dashboard/exams/${exam.documentId}`)
@@ -397,31 +398,31 @@ export default function ExamManagement() {
                         >
                           <HiOutlineEye size={14} />
                         </button>
-                        {exam.Examstatus === "Draft" && (
-                          <>
-                            <button
-                              className="em-btn em-btn-ghost em-btn-sm"
-                              title="Edit"
-                              onClick={() =>
-                                navigate(
-                                  `/dashboard/exams/${exam.documentId}?edit=true`
-                                )
-                              }
-                            >
-                              <HiOutlinePencilSquare size={14} />
-                            </button>
-                            <button
-                              className="em-btn em-btn-success em-btn-sm"
-                              title="Publish"
-                              onClick={() => setPublishModal(exam)}
-                            >
-                              <HiOutlineArrowUpTray size={14} />
-                            </button>
-                          </>
-                        )}
-                        {exam.Examstatus !== "Published" && (
+                        {isHOD && exam.Examstatus === "Draft" && (
                           <button
-                            className="em-btn em-btn-danger em-btn-sm"
+                            className="em-action-btn em-action-edit"
+                            title="Edit"
+                            onClick={() =>
+                              navigate(
+                                `/dashboard/exams/${exam.documentId}?edit=true`
+                              )
+                            }
+                          >
+                            <HiOutlinePencilSquare size={14} />
+                          </button>
+                        )}
+                        {isHOD && exam.Examstatus === "Draft" && (
+                          <button
+                            className="em-action-btn em-action-publish"
+                            title="Publish"
+                            onClick={() => setPublishModal(exam)}
+                          >
+                            <HiOutlineArrowUpTray size={14} />
+                          </button>
+                        )}
+                        {isHOD && (
+                          <button
+                            className="em-action-btn em-action-delete"
                             title="Delete"
                             onClick={() => setDeleteModal(exam)}
                           >

@@ -28,17 +28,16 @@ function generateHallTicketNo(idx, exam) {
   return `${prefix}-${num}`;
 }
 
-function generateSeatNumber(idx) {
-  return String(10000 + idx).slice(-5);
+function generateSeatNumber(idx, startFrom) {
+  return String(Number(startFrom) + idx);
 }
 
 const HALL_TICKET_STATUSES = ["Draft", "published"];
 
 const STEP_META = [
-  { num: 1, label: "Select Exam", icon: HiOutlineDocumentCheck },
-  { num: 2, label: "Schedule Subjects", icon: HiOutlineCalendarDays },
-  { num: 3, label: "Hall Ticket Info", icon: HiOutlineClipboardDocument },
-  { num: 4, label: "Review & Generate", icon: HiOutlineCheckCircle },
+  { num: 1, label: "Select Exam", icon: HiOutlineDocumentCheck, desc: "Choose semester and examination" },
+  { num: 2, label: "Schedule Subjects", icon: HiOutlineCalendarDays, desc: "Assign room, date & time" },
+  { num: 3, label: "Preview & Generate", icon: HiOutlineCheckCircle, desc: "Review and generate tickets" },
 ];
 
 export default function SemesterExamScheduler({ faculty }) {
@@ -65,6 +64,8 @@ export default function SemesterExamScheduler({ faculty }) {
   const [existingHallTickets, setExistingHallTickets] = useState({});
   const [loadingHallTickets, setLoadingHallTickets] = useState(false);
   const [releasingHallTickets, setReleasingHallTickets] = useState(null);
+  const [showCreateForm, setShowCreateForm] = useState(false);
+  const [startingSeatNo, setStartingSeatNo] = useState("");
 
   const deptDocId = faculty?.department?.documentId;
 
@@ -82,7 +83,7 @@ export default function SemesterExamScheduler({ faculty }) {
       setShowStudentPreview(false);
       setShowReleasePanel(false);
       if (exam) {
-        setExamCenter(`Aurora College of Engineering - ${faculty?.department?.deptName || ""}`);
+        setExamCenter("KIT College Kolhapur");
         const sem = exam.Semester;
         if (sem) {
           loadStudents(deptDocId, sem);
@@ -147,9 +148,8 @@ export default function SemesterExamScheduler({ faculty }) {
       return sch && sch.examDate && sch.ExamTime && sch.ExamRoom?.trim();
     });
     if (!allFilled) return 2;
-    if (!examCenter.trim()) return 3;
-    return 4;
-  }, [selectedExam, subjectSchedules, examCenter, examSubjects]);
+    return 3;
+  }, [selectedExam, subjectSchedules, examSubjects]);
 
   const loadInitialData = async () => {
     setLoading(true);
@@ -322,7 +322,7 @@ export default function SemesterExamScheduler({ faculty }) {
           studentDocumentId: student.documentId,
           examDocumentId: selectedExam.documentId,
           hallTicketNo: generateHallTicketNo(idx, selectedExam),
-          SeatNumber: generateSeatNumber(idx),
+          SeatNumber: generateSeatNumber(idx, startingSeatNo),
           ExamCenter: examCenter.trim(),
           HallticketStatus: hallticketStatus,
           generatedDate: generatedDate,
@@ -339,11 +339,12 @@ export default function SemesterExamScheduler({ faculty }) {
       }
 
       toast.success(`${hallTickets.length} hall tickets generated successfully!`);
+      setShowCreateForm(false);
       setSelectedExamDocId("");
       setSelectedExam(null);
       setSubjectSchedules({});
       setStudents([]);
-      setExamCenter(`Aurora College of Engineering - ${faculty?.department?.deptName || ""}`);
+      setExamCenter("KIT College Kolhapur");
       setHallticketStatus("Draft");
       loadExistingHallTickets(allSemesterExams);
     } catch {
@@ -382,7 +383,7 @@ export default function SemesterExamScheduler({ faculty }) {
     setSubjectSchedules({});
     setStudents([]);
     setResults([]);
-    setExamCenter(`Aurora College of Engineering - ${faculty?.department?.deptName || ""}`);
+    setExamCenter("KIT College Kolhapur");
     setHallticketStatus("Draft");
     setShowStudentPreview(false);
     setShowReleasePanel(false);
@@ -409,29 +410,41 @@ export default function SemesterExamScheduler({ faculty }) {
 
   return (
     <div className="exam-management">
-      {/* Header */}
-      <div className="em-page-header">
-        <div className="em-header-content">
-          <div className="em-header-icon">
-            <HiOutlineDocumentCheck size={22} />
-          </div>
-          <div className="em-header-text">
-            <h2>Hall Ticket Generator</h2>
-            <p>Select a semester exam to automatically load details and generate hall tickets for eligible students</p>
-          </div>
+      {/* Premium Hero */}
+      <div className="ses-hero">
+        <div className="ses-hero-icon">
+          <HiOutlineDocumentCheck size={24} />
         </div>
+        <div className="ses-hero-text">
+          <h3>Hall Ticket Generator</h3>
+          <p>{showCreateForm ? "Fill in the details below to generate hall tickets for a semester exam" : "Select a semester exam to automatically generate hall tickets for eligible students"}</p>
+        </div>
+        {showCreateForm && (
+          <button
+            type="button"
+            className="ses-hero-back-btn"
+            onClick={() => setShowCreateForm(false)}
+          >
+            <HiOutlineArrowPath size={14} />
+            Back to Records
+          </button>
+        )}
       </div>
 
       {/* Existing Hall Tickets */}
-      {!loadingHallTickets && Object.keys(existingHallTickets).length > 0 && (
+      {!showCreateForm && (
         <div className="em-card">
           <div className="em-card-header">
             <div className="em-card-title">
               <HiOutlineDocumentCheck size={15} />
               Existing Hall Tickets
+              {!loadingHallTickets && Object.keys(existingHallTickets).length > 0 && (
+                <span className="ses-student-count" style={{ marginLeft: "0.5rem" }}>
+                  {Object.keys(existingHallTickets).length} exam(s)
+                </span>
+              )}
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-              <span className="em-field-hint">{Object.keys(existingHallTickets).length} exam(s) with hall tickets</span>
               <button
                 type="button"
                 className="em-btn em-btn-ghost em-btn-sm"
@@ -440,69 +453,102 @@ export default function SemesterExamScheduler({ faculty }) {
               >
                 <HiOutlineArrowPath size={14} />
               </button>
+              <button
+                type="button"
+                className="em-btn em-btn-primary ses-create-btn"
+                onClick={() => {
+                  handleReset();
+                  setShowCreateForm(true);
+                }}
+              >
+                <HiOutlineDocumentCheck size={15} />
+                Create New Hall Ticket
+              </button>
             </div>
           </div>
-          <div className="em-card-body" style={{ padding: 0 }}>
-            <div className="em-table-wrapper">
-              <table className="em-table">
-                <thead>
-                  <tr>
-                    <th>Exam Name</th>
-                    <th>Course</th>
-                    <th>Semester</th>
-                    <th>Tickets</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {Object.entries(existingHallTickets).map(([examDocId, tickets]) => {
-                    const exam = allSemesterExams.find((e) => e.documentId === examDocId);
-                    const status = tickets[0]?.HallticketStatus || "Draft";
-                    const isPublished = status === "published";
-                    return (
-                      <tr key={examDocId}>
-                        <td style={{ fontWeight: 600 }}>{exam?.examName || "—"}</td>
-                        <td>{exam?.course?.courseName || "—"}</td>
-                        <td>{exam?.Semester || "—"}</td>
-                        <td>
-                          <span className="em-subject-tag">{tickets.length}</span>
-                        </td>
-                        <td>
-                          <span className={`em-badge ${isPublished ? "em-badge-success" : "em-badge-neutral"}`}>
-                            {isPublished ? "Published" : "Draft"}
-                          </span>
-                        </td>
-                        <td>
-                          {!isPublished && (
-                            <button
-                              className="em-btn em-btn-primary em-btn-sm"
-                              onClick={() => handleReleaseHallTickets(examDocId)}
-                              disabled={releasingHallTickets === examDocId}
-                            >
-                              {releasingHallTickets === examDocId ? (
-                                <><span className="em-btn-spinner"></span> Releasing...</>
-                              ) : (
-                                <><HiOutlineCheckBadge size={14} /> Release</>
-                              )}
-                            </button>
-                          )}
-                          {isPublished && (
-                            <span style={{ fontSize: "0.8rem", color: "var(--em-success)" }}>Released</span>
-                          )}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+          {loadingHallTickets ? (
+            <div className="em-card-body" style={{ textAlign: "center", padding: "1.5rem" }}>
+              <div className="em-btn-spinner" style={{ display: "inline-block" }}></div>
+              <p style={{ marginTop: "0.5rem", color: "var(--em-text-muted)", fontSize: "0.85rem" }}>
+                Loading hall tickets...
+              </p>
             </div>
-          </div>
+          ) : Object.keys(existingHallTickets).length > 0 ? (
+            <div className="em-card-body" style={{ padding: 0 }}>
+              <div className="em-table-wrapper">
+                <table className="em-table">
+                  <thead>
+                    <tr>
+                      <th>Exam Name</th>
+                      <th>Course</th>
+                      <th>Semester</th>
+                      <th>Tickets</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Object.entries(existingHallTickets).map(([examDocId, tickets]) => {
+                      const exam = allSemesterExams.find((e) => e.documentId === examDocId);
+                      const status = tickets[0]?.HallticketStatus || "Draft";
+                      const isPublished = status === "published";
+                      return (
+                        <tr key={examDocId}>
+                          <td style={{ fontWeight: 600 }}>{exam?.examName || "—"}</td>
+                          <td>{exam?.course?.courseName || "—"}</td>
+                          <td>{exam?.Semester || "—"}</td>
+                          <td>
+                            <span className="em-subject-tag">{tickets.length}</span>
+                          </td>
+                          <td>
+                            <span className={`em-badge ${isPublished ? "em-badge-success" : "em-badge-neutral"}`}>
+                              {isPublished ? "Published" : "Draft"}
+                            </span>
+                          </td>
+                          <td>
+                            {!isPublished && (
+                              <button
+                                className="em-btn em-btn-primary em-btn-sm"
+                                onClick={() => handleReleaseHallTickets(examDocId)}
+                                disabled={releasingHallTickets === examDocId}
+                              >
+                                {releasingHallTickets === examDocId ? (
+                                  <><span className="em-btn-spinner"></span> Releasing...</>
+                                ) : (
+                                  <><HiOutlineCheckBadge size={14} /> Release</>
+                                )}
+                              </button>
+                            )}
+                            {isPublished && (
+                              <span style={{ fontSize: "0.8rem", color: "var(--em-success)" }}>Released</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ) : (
+            <div className="em-card-body" style={{ textAlign: "center", padding: "2rem" }}>
+              <HiOutlineDocumentCheck size={36} style={{ opacity: 0.15, marginBottom: "0.5rem" }} />
+              <p style={{ color: "var(--em-text-muted)", fontSize: "0.85rem", margin: "0 0 0.25rem" }}>
+                No hall tickets generated yet
+              </p>
+              <p style={{ color: "var(--em-text-muted)", fontSize: "0.78rem", margin: 0 }}>
+                Click "Create New Hall Ticket" to generate tickets for a semester exam
+              </p>
+            </div>
+          )}
         </div>
       )}
 
-      {/* Step Indicator */}
-      <div className="ses-stepper">
+      {/* Wizard */}
+      {showCreateForm && (
+        <>
+      {/* Premium Stepper */}
+      <div className="ses-stp-wrap">
         {STEP_META.map((step, idx) => {
           const StepIcon = step.icon;
           const isActive = currentStep === step.num;
@@ -510,17 +556,21 @@ export default function SemesterExamScheduler({ faculty }) {
           return (
             <div
               key={step.num}
-              className={`ses-step ${isActive ? "ses-step-active" : ""} ${isCompleted ? "ses-step-done" : ""}`}
+              className={`ses-stp-item ${isActive ? "ses-stp-active" : ""} ${isCompleted ? "ses-stp-done" : ""}`}
             >
-              <div className="ses-step-circle">
+              <div className="ses-stp-circle">
                 {isCompleted ? (
-                  <HiOutlineCheckCircle size={16} />
+                  <HiOutlineCheckCircle size={22} />
                 ) : (
-                  <StepIcon size={16} />
+                  <div className="ses-stp-num">{step.num}</div>
                 )}
               </div>
-              <span className="ses-step-label">{step.label}</span>
-              {idx < STEP_META.length - 1 && <div className="ses-step-connector" />}
+              <div className="ses-stp-text">
+                <span className="ses-stp-label">Step {step.num}</span>
+                <span className="ses-stp-title">{step.label}</span>
+                <span className="ses-stp-desc">{step.desc}</span>
+              </div>
+              {idx < STEP_META.length - 1 && <div className="ses-stp-conn" />}
             </div>
           );
         })}
@@ -530,8 +580,11 @@ export default function SemesterExamScheduler({ faculty }) {
       <div className="em-card ses-card-highlight">
         <div className="em-card-header">
           <div className="em-card-title">
-            <HiOutlineClipboardDocument size={15} />
-            Step 1 &mdash; Select Semester Exam
+            <span className="ses-step-badge">1</span>
+            <div className="ses-step-title-group">
+              <span className="ses-step-title">Select Semester Exam</span>
+              <span className="ses-step-subtitle">Choose the exam you want to generate hall tickets for</span>
+            </div>
           </div>
           {selectedExam && (
             <button
@@ -639,8 +692,11 @@ export default function SemesterExamScheduler({ faculty }) {
         <div className="em-card">
           <div className="em-card-header">
             <div className="em-card-title">
-              <HiOutlineCalendarDays size={15} />
-              Step 2 &mdash; Subject Exam Schedule ({examSubjects.length} subjects)
+              <span className="ses-step-badge">2</span>
+              <div className="ses-step-title-group">
+                <span className="ses-step-title">Subject Exam Schedule</span>
+                <span className="ses-step-subtitle">{examSubjects.length} subject{examSubjects.length !== 1 ? "s" : ""} — set date, time, and room for each</span>
+              </div>
             </div>
           </div>
           <div className="em-card-body">
@@ -664,67 +720,16 @@ export default function SemesterExamScheduler({ faculty }) {
         </div>
       )}
 
-      {/* Step 3: HallTicket General Info */}
-      {selectedExam && examSubjects.length > 0 && (
-        <div className="em-card">
-          <div className="em-card-header">
-            <div className="em-card-title">
-              <HiOutlineBuildingOffice2 size={15} />
-              Step 3 &mdash; Hall Ticket Configuration
-            </div>
-          </div>
-          <div className="em-card-body">
-            <div className="em-form">
-              <div className="em-form-row">
-                <div className="em-form-group">
-                  <label>
-                    Exam Center <span className="em-required">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Main Building, Hall A"
-                    value={examCenter}
-                    onChange={(e) => setExamCenter(e.target.value)}
-                    disabled={isSubmitting}
-                  />
-                </div>
-                <div className="em-form-group">
-                  <label>Generated Date</label>
-                  <input type="date" value={generatedDate} disabled />
-                  <span className="em-field-hint">Auto-filled with today's date</span>
-                </div>
-              </div>
-
-              <div className="em-form-row">
-                <div className="em-form-group">
-                  <label>Hall Ticket Status</label>
-                  <select
-                    value={hallticketStatus}
-                    onChange={(e) => setHallticketStatus(e.target.value)}
-                    disabled={isSubmitting}
-                  >
-                    {HALL_TICKET_STATUSES.map((s) => (
-                      <option key={s} value={s}>{s}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className="em-form-group"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Step 4: Student Preview & Generate */}
       {selectedExam && examSubjects.length > 0 && (
         <div className="em-card">
           <div className="em-card-header">
             <div className="em-card-title">
-              <HiOutlineUserGroup size={15} />
-              Step 4 &mdash; Review Students
-              {students.length > 0 && (
-                <span className="ses-student-count">{students.length} eligible</span>
-              )}
+              <span className="ses-step-badge">3</span>
+              <div className="ses-step-title-group">
+                <span className="ses-step-title">Review Students</span>
+                <span className="ses-step-subtitle">{students.length > 0 ? `Showing ${students.length} eligible students` : "Load students eligible for this exam"}</span>
+              </div>
             </div>
             {students.length > 0 && (
               <button
@@ -736,6 +741,35 @@ export default function SemesterExamScheduler({ faculty }) {
                 {showStudentPreview ? "Hide" : "Show"} Students
               </button>
             )}
+          </div>
+
+          <div className="em-card-body ses-status-row">
+            <div className="ses-status-field">
+              <label>Hall Ticket Status</label>
+              <select
+                value={hallticketStatus}
+                onChange={(e) => setHallticketStatus(e.target.value)}
+                disabled={isSubmitting}
+              >
+                {HALL_TICKET_STATUSES.map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+            </div>
+            <div className="ses-status-field">
+              <label>Starting Seat No.</label>
+              <input
+                type="text"
+                value={startingSeatNo}
+                onChange={(e) => setStartingSeatNo(e.target.value)}
+                placeholder="e.g. 10000"
+                disabled={isSubmitting}
+              />
+            </div>
+            <div className="ses-status-field-note">
+              <span>Exam Center: <strong>{examCenter}</strong></span>
+              <span>Date: <strong>{generatedDate}</strong></span>
+            </div>
           </div>
 
           {loadingStudents && (
@@ -784,7 +818,7 @@ export default function SemesterExamScheduler({ faculty }) {
                         {generateHallTicketNo(idx, selectedExam)}
                       </td>
                       <td style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--em-text)", fontFamily: "monospace" }}>
-                        {generateSeatNumber(idx)}
+                        {generateSeatNumber(idx, startingSeatNo)}
                       </td>
                     </tr>
                   ))}
@@ -795,183 +829,35 @@ export default function SemesterExamScheduler({ faculty }) {
         </div>
       )}
 
-      {/* Mark Entry Status & Release Panel */}
-      {selectedExam && examSubjects.length > 0 && (
-        <div className="em-card">
-          <div className="em-card-header">
-            <div className="em-card-title">
-              <HiOutlineCheckBadge size={15} />
-              Mark Entry Status & Result Release
-            </div>
-            {results.length > 0 && (
-              <button
-                type="button"
-                className="em-btn em-btn-ghost em-btn-sm"
-                onClick={() => setShowReleasePanel(!showReleasePanel)}
-              >
-                {showReleasePanel ? <HiOutlineEyeSlash size={14} /> : <HiOutlineEye size={14} />}
-                {showReleasePanel ? "Hide" : "Show"} Status
-              </button>
-            )}
-          </div>
-
-          {loadingResults && (
-            <div className="em-card-body" style={{ textAlign: "center", padding: "1.5rem" }}>
-              <div className="em-btn-spinner" style={{ display: "inline-block" }}></div>
-              <p style={{ marginTop: "0.5rem", color: "var(--em-text-muted)", fontSize: "0.85rem" }}>
-                Loading mark entry status...
-              </p>
-            </div>
-          )}
-
-          {!loadingResults && results.length === 0 && (
-            <div className="em-card-body" style={{ textAlign: "center", padding: "2rem" }}>
-              <HiOutlineClipboardDocument size={32} style={{ opacity: 0.2, marginBottom: "0.5rem" }} />
-              <p style={{ color: "var(--em-text-muted)", fontSize: "0.85rem", margin: 0 }}>
-                No results found for this exam yet. Faculty need to enter marks first.
-              </p>
-            </div>
-          )}
-
-          {!loadingResults && results.length > 0 && showReleasePanel && (
-            <>
-              <div className="em-card-body">
-                <div className="re-status-summary">
-                  <div className="re-status-item re-status-all-entered">
-                    <HiOutlineCheckCircle size={16} />
-                    <span><strong>{subjectStatus.filter((s) => s.allEntered).length}</strong> of {subjectStatus.length} subjects entered</span>
-                  </div>
-                  <div className="re-status-item re-status-all-released">
-                    <HiOutlineCheckBadge size={16} />
-                    <span><strong>{subjectStatus.filter((s) => s.allReleased).length}</strong> of {subjectStatus.length} subjects released</span>
-                  </div>
-                  <div className="re-status-item re-status-pending">
-                    <HiOutlineClock size={16} />
-                    <span><strong>{subjectStatus.filter((s) => !s.allEntered).length}</strong> subjects pending</span>
-                  </div>
-                </div>
-
-                <div className="em-table-wrapper">
-                  <table className="em-table re-status-table">
-                    <thead>
-                      <tr>
-                        <th>#</th>
-                        <th>Subject</th>
-                        <th>Subject Code</th>
-                        <th>Entered</th>
-                        <th>Pending</th>
-                        <th>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {subjectStatus.map((s, idx) => (
-                        <tr key={s.subject.documentId}>
-                          <td>{idx + 1}</td>
-                          <td style={{ fontWeight: 600 }}>{s.subject.subjectName || "—"}</td>
-                          <td>
-                            <span className="em-subject-tag">{s.subject.SubjectCode || "—"}</span>
-                          </td>
-                          <td>
-                            <span className="re-count re-count-entered">{s.enteredCount}</span>
-                          </td>
-                          <td>
-                            <span className={`re-count ${s.totalStudents - s.enteredCount > 0 ? "re-count-pending" : "re-count-done"}`}>
-                              {s.totalStudents - s.enteredCount}
-                            </span>
-                          </td>
-                          <td>
-                            {s.allReleased ? (
-                              <span className="em-badge em-badge-success">
-                                <HiOutlineCheckCircle size={11} /> Released
-                              </span>
-                            ) : s.allEntered ? (
-                              <span className="em-badge em-badge-warning">
-                                <HiOutlineClock size={11} /> Entered
-                              </span>
-                            ) : (
-                              <span className="em-badge em-badge-danger">
-                                <HiOutlineExclamationTriangle size={11} /> Pending
-                              </span>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              {unreleasedResults.length > 0 && (
-                <div className="em-card-body" style={{ borderTop: "1px solid var(--em-border)", paddingTop: "1rem" }}>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                    <div>
-                      <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--em-text-secondary)" }}>
-                        <strong>{unreleasedResults.length}</strong> student results are ready to be released.
-                        {!allSubjectsEntered && (
-                          <span style={{ color: "var(--em-warning)" }}> All subjects must have marks entered before release.</span>
-                        )}
-                      </p>
-                    </div>
-                    <button
-                      className="em-btn em-btn-primary"
-                      onClick={handleReleaseResults}
-                      disabled={isReleasing || !allSubjectsEntered || unreleasedResults.length === 0}
-                    >
-                      {isReleasing ? (
-                        <>
-                          <span className="em-btn-spinner"></span> Releasing...
-                        </>
-                      ) : (
-                        <>
-                          <HiOutlineCheckBadge size={16} />
-                          Release {unreleasedResults.length} Results
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {unreleasedResults.length === 0 && results.length > 0 && (
-                <div className="em-card-body" style={{ borderTop: "1px solid var(--em-border)", paddingTop: "1rem" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--em-success)" }}>
-                    <HiOutlineCheckCircle size={18} />
-                    <span style={{ fontSize: "0.85rem", fontWeight: 600 }}>All results have been released to students.</span>
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-        </div>
-      )}
-
-      {/* Action Buttons */}
+      {/* Sticky Footer */}
       {selectedExam && examSubjects.length > 0 && students.length > 0 && !loadingStudents && (
-        <div className="ses-actions">
-          <button
-            className="em-btn em-btn-ghost"
-            onClick={handleReset}
-            disabled={isSubmitting}
-          >
-            <HiOutlineArrowPath size={16} />
-            Reset
-          </button>
-          <button
-            className="em-btn em-btn-primary ses-btn-generate"
-            onClick={handleGenerate}
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? (
-              <>
-                <span className="em-btn-spinner"></span> Generating...
-              </>
-            ) : (
-              <>
-                <HiOutlineCheckCircle size={16} />
-                Generate {students.length} Hall Tickets
-              </>
-            )}
-          </button>
+        <div className="ses-footer">
+          <div className="ses-footer-inner">
+            <button
+              className="em-btn em-btn-ghost"
+              onClick={handleReset}
+              disabled={isSubmitting}
+            >
+              <HiOutlineArrowPath size={16} />
+              Reset
+            </button>
+            <button
+              className="ses-btn-generate"
+              onClick={handleGenerate}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                <>
+                  <span className="em-btn-spinner"></span> Generating...
+                </>
+              ) : (
+                <>
+                  <HiOutlineCheckCircle size={18} />
+                  Generate {students.length} Hall Ticket{students.length !== 1 ? "s" : ""}
+                </>
+              )}
+            </button>
+          </div>
         </div>
       )}
 
@@ -1117,6 +1003,8 @@ export default function SemesterExamScheduler({ faculty }) {
             </div>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

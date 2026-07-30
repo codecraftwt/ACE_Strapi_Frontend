@@ -101,7 +101,7 @@ export default function AboutKitcoek() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease }}
           >
-            About Aurora College
+            About KIT College
           </motion.h1>
           <motion.div
             className="hero-divider"

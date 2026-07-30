@@ -2338,62 +2338,171 @@
   display: block;
 }
 
-.dept-quick-children {
-  list-style: none;
-  padding: 0 24px 20px;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
+.dept-quick-chevron {
+  color: var(--dept-text-muted);
+  flex-shrink: 0;
+  transition: transform .2s ease;
 }
-.dept-quick-child {
+
+/* ── Quick Link Popup ── */
+.dept-ql-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 0 10px 52px;
-  border-top: 1px solid var(--dept-border-light);
-  font-size: 15px;
-  color: var(--dept-text-secondary);
-  transition: all .2s ease;
+  justify-content: center;
+  padding: 1rem;
 }
-.dept-quick-child:first-child { border-top: 1px solid var(--dept-border); }
-.dept-quick-child:hover {
-  background: var(--dept-orange-light);
-  margin-left: -24px;
-  margin-right: -24px;
-  padding-left: 76px;
-  padding-right: 24px;
-  padding-top: 12px;
-  padding-bottom: 12px;
+
+.dept-ql-popup {
+  background: var(--dept-card);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 80vh;
+  overflow: hidden;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
 }
-.dept-quick-child-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+
+.dept-ql-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--dept-border);
+  background: var(--dept-surface);
+}
+
+.dept-ql-popup-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--dept-text);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dept-ql-popup-header h3::before {
+  content: "";
+  width: 3px;
+  height: 18px;
+  border-radius: 2px;
   background: var(--dept-orange);
   flex-shrink: 0;
 }
-.dept-quick-child a {
-  color: var(--dept-orange);
-  text-decoration: none;
-  font-weight: 500;
-  transition: color .2s ease;
-}
-.dept-quick-child a:hover {
-  color: #e85d2a;
-  text-decoration: underline;
+
+.dept-ql-popup-close {
+  background: none;
+  border: none;
+  color: var(--dept-text-muted);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: background .15s ease, color .15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-@media (max-width: 768px) {
-  .dept-quick-parent-head { padding: 16px 18px; }
-  .dept-quick-children { padding: 0 18px 16px; }
-  .dept-quick-child { padding-left: 40px; }
-  .dept-quick-child:hover {
-    margin-left: -18px;
-    margin-right: -18px;
-    padding-left: 58px;
-    padding-right: 18px;
-  }
+.dept-ql-popup-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--dept-text);
 }
+
+.dept-ql-popup-body {
+  padding: 0.25rem 0;
+  overflow-y: auto;
+  max-height: calc(80vh - 64px);
+}
+
+.dept-ql-popup-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dept-ql-popup-list li {
+  border-bottom: 1px solid var(--dept-border-light);
+}
+
+.dept-ql-popup-list li:last-child {
+  border-bottom: none;
+}
+
+.dept-ql-popup-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.5rem;
+  color: var(--dept-text);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background .15s ease, padding-left .15s ease;
+  position: relative;
+}
+
+.dept-ql-popup-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px;
+  height: 60%;
+  border-radius: 0 2px 2px 0;
+  background: var(--dept-orange);
+  transition: transform .2s ease;
+}
+
+.dept-ql-popup-link:hover {
+  background: var(--dept-orange-light);
+  color: var(--dept-orange);
+  padding-left: 1.75rem;
+}
+
+.dept-ql-popup-link:hover::after {
+  transform: translateY(-50%) scaleY(1);
+}
+
+.dept-ql-popup-link svg:first-child {
+  color: var(--dept-orange);
+  flex-shrink: 0;
+}
+
+.dept-ql-popup-link span {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.dept-ql-popup-arrow {
+  color: var(--dept-text-muted);
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.dept-ql-popup-link:hover .dept-ql-popup-arrow {
+  opacity: 1;
+  transform: translateX(4px);
+  color: var(--dept-orange);
+}
+
+[data-theme="dark"] .dept-ql-overlay {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="dark"] .dept-ql-popup {
+  border-color: var(--dept-border);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+}
+
+
 
 /* ═══════════════════════════════════════════════════════════════════════════
    LIGHTBOX

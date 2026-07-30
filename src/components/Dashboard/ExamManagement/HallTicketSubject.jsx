@@ -3,9 +3,20 @@ import {
   HiOutlineClock,
   HiOutlineBuildingOffice2,
   HiOutlineClipboardDocument,
+  HiOutlineCheckCircle,
+  HiOutlineExclamationCircle,
 } from "react-icons/hi2";
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+function calcProgress(schedule) {
+  let done = 0;
+  const fields = ["examDate", "ExamTime", "ExamRoom", "ExamDay"];
+  fields.forEach((f) => {
+    if (schedule[f]?.trim()) done++;
+  });
+  return Math.round((done / fields.length) * 100);
+}
 
 export default function HallTicketSubject({
   subject,
@@ -14,6 +25,9 @@ export default function HallTicketSubject({
   disabled,
   index = 0,
 }) {
+  const progress = calcProgress(schedule);
+  const isComplete = progress === 100;
+
   const handleChange = (field, value) => {
     const updated = { ...schedule, [field]: value };
     if (field === "examDate" && value) {
@@ -24,14 +38,30 @@ export default function HallTicketSubject({
   };
 
   return (
-    <div className="hts-row">
-      <div className="hts-subject-info">
-        <span className="hts-subject-num">{index + 1}</span>
-        <span className="hts-subject-name">{subject.subjectName}</span>
-        <span className="hts-subject-code">{subject.SubjectCode}</span>
+    <div className={`hts-card ${isComplete ? "hts-card-done" : ""}`}>
+      <div className="hts-card-head">
+        <div className="hts-card-info">
+          <span className="hts-card-num">{index + 1}</span>
+          <div className="hts-card-text">
+            <span className="hts-card-name">{subject.subjectName}</span>
+            <span className="hts-card-code">{subject.SubjectCode}</span>
+          </div>
+        </div>
+        <div className="hts-card-progress">
+          <div className="hts-progress-bar">
+            <div className="hts-progress-fill" style={{ width: `${progress}%` }} />
+          </div>
+          <span className={`hts-progress-text ${isComplete ? "hts-progress-done" : ""}`}>
+            {isComplete ? (
+              <><HiOutlineCheckCircle size={12} /> Complete</>
+            ) : (
+              <><HiOutlineExclamationCircle size={12} /> {progress}%</>
+            )}
+          </span>
+        </div>
       </div>
 
-      <div className="hts-fields">
+      <div className="hts-card-fields">
         <div className="hts-field">
           <label>
             <HiOutlineCalendarDays size={14} />

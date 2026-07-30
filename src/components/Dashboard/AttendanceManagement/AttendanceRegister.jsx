@@ -84,6 +84,7 @@ export default function AttendanceRegister() {
   const [isSaving, setIsSaving] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [showPdfPreview, setShowPdfPreview] = useState(false);
+  const [drawerStudent, setDrawerStudent] = useState(null);
 
   const faculty = JSON.parse(localStorage.getItem("faculty") || "{}");
 
@@ -720,18 +721,22 @@ export default function AttendanceRegister() {
      ════════════════════════════════════════════ */
   return (
     <div className="attendance-register ar-monthly-view">
-      {/* ── Page Header ── */}
-      <div className="ar-page-header">
-        <div className="ar-header-content">
-          <div className="ar-header-icon">
+      {/* ── Premium Hero Card ── */}
+      <div className="ar-hero-card">
+        <div className="ar-hero-left">
+          <div className="ar-hero-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 10 3 12 0v-5"/></svg>
           </div>
-          <div className="ar-header-text">
+          <div className="ar-hero-text">
+            <div className="ar-kicker">
+              <span className="ar-kicker-line"></span>
+              Dashboard / Attendance
+            </div>
             <h2>Attendance Management</h2>
-            <p>Track and manage student attendance records</p>
+            <p>Track and manage student attendance records, mark daily attendance, and generate reports.</p>
           </div>
         </div>
-        <div className="ar-header-meta">
+        <div className="ar-hero-actions">
           {faculty.fullName && (
             <span className="ar-meta-badge">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -844,44 +849,50 @@ export default function AttendanceRegister() {
           ) : (
             <>
               {/* ── Monthly Stats ── */}
-              <div className="ar-monthly-stats">
-                <div className="ar-stat-card ar-stat-total">
-                  <div className="ar-stat-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <div className="ar-monthly-stats">
+                  <div className="ar-stat-card ar-stat-total">
+                    <div className="ar-stat-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div className="ar-stat-info">
+                      <span className="ar-stat-value">{students.length}</span>
+                      <span className="ar-stat-label">Total Students</span>
+                      <span className="ar-stat-trend neutral">Enrolled this semester</span>
+                    </div>
                   </div>
-                  <div className="ar-stat-info">
-                    <span className="ar-stat-value">{students.length}</span>
-                    <span className="ar-stat-label">Students</span>
+                  <div className="ar-stat-card ar-stat-info-card">
+                    <div className="ar-stat-icon ar-icon-blue">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                    </div>
+                    <div className="ar-stat-info">
+                      <span className="ar-stat-value">{daysTaken}</span>
+                      <span className="ar-stat-label">Classes Conducted</span>
+                      <span className="ar-stat-trend neutral">out of {workingDaysList.length} working days</span>
+                    </div>
+                  </div>
+                  <div className="ar-stat-card ar-stat-present">
+                    <div className="ar-stat-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    </div>
+                    <div className="ar-stat-info">
+                      <span className="ar-stat-value">{avgAttendance}%</span>
+                      <span className="ar-stat-label">Average Attendance</span>
+                      <span className={`ar-stat-trend ${avgAttendance >= 75 ? "up" : "down"}`}>
+                        {avgAttendance >= 75 ? "\u2191 Above threshold" : "\u2193 Below threshold"}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="ar-stat-card ar-stat-absent">
+                    <div className="ar-stat-icon ar-icon-red">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg>
+                    </div>
+                    <div className="ar-stat-info">
+                      <span className="ar-stat-value">{totalAbsents}</span>
+                      <span className="ar-stat-label">Total Absences</span>
+                      <span className="ar-stat-trend down">{students.length > 0 ? `${(totalAbsents / (students.length * daysTaken || 1) * 100).toFixed(1)}% absence rate` : "\u2014"}</span>
+                    </div>
                   </div>
                 </div>
-                <div className="ar-stat-card ar-stat-info-card">
-                  <div className="ar-stat-icon ar-icon-blue">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-                  </div>
-                  <div className="ar-stat-info">
-                    <span className="ar-stat-value">{daysTaken}</span>
-                    <span className="ar-stat-label">Classes Conducted</span>
-                  </div>
-                </div>
-                <div className="ar-stat-card ar-stat-present">
-                  <div className="ar-stat-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                  </div>
-                  <div className="ar-stat-info">
-                    <span className="ar-stat-value">{avgAttendance}%</span>
-                    <span className="ar-stat-label">Average Attendance</span>
-                  </div>
-                </div>
-                <div className="ar-stat-card ar-stat-absent">
-                  <div className="ar-stat-icon ar-icon-red">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg>
-                  </div>
-                  <div className="ar-stat-info">
-                    <span className="ar-stat-value">{totalAbsents}</span>
-                    <span className="ar-stat-label">Total Absents</span>
-                  </div>
-                </div>
-              </div>
 
               {/* ── Attendance Grid ── */}
               <div className="ar-card ar-grid-card">
@@ -923,7 +934,7 @@ export default function AttendanceRegister() {
                         return (
                           <div key={student.documentId} className="grid-row">
                             <div className="sticky-col row-num col-serial">{idx + 1}</div>
-                            <div className="sticky-col name-col student-name col-name" title={student.fullName}>
+                            <div className="sticky-col name-col student-name col-name am-name-clickable" title={student.fullName} onClick={() => setDrawerStudent(student)}>
                               {student.fullName}
                               <span className="roll-no">{student.applicationID}</span>
                             </div>
@@ -996,6 +1007,87 @@ export default function AttendanceRegister() {
             <div className="ar-skeleton-card"></div>
             <div className="ar-skeleton-card"></div>
             <div className="ar-skeleton-card"></div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Student Detail Drawer ── */}
+      {drawerStudent && (
+        <div className="am-drawer-overlay" onClick={() => setDrawerStudent(null)}>
+          <div className="am-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="am-drawer-header">
+              <h3>Attendance Summary</h3>
+              <button className="am-drawer-close" onClick={() => setDrawerStudent(null)}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+              </button>
+            </div>
+            <div className="am-drawer-body">
+              <p className="am-drawer-student-name">{drawerStudent.fullName}</p>
+              <div className="am-drawer-row">
+                <div className="am-drawer-field">
+                  <label>Application ID</label>
+                  <p>{drawerStudent.applicationID || "\u2014"}</p>
+                </div>
+                <div className="am-drawer-field">
+                  <label>Roll No</label>
+                  <p>{drawerStudent.rollNo || "\u2014"}</p>
+                </div>
+              </div>
+              {(() => {
+                const summary = getStudentSummary(drawerStudent.documentId);
+                const cls = summary.percentage >= 85 ? "pct-good" : summary.percentage >= 70 ? "pct-warning" : "pct-danger";
+                const barCls = summary.percentage >= 85 ? "bar-good" : summary.percentage >= 70 ? "bar-warning" : "bar-danger";
+                return (
+                  <>
+                    <div className="am-drawer-row">
+                      <div className="am-drawer-field">
+                        <label>Classes Conducted</label>
+                        <p>{summary.totalConducted}</p>
+                      </div>
+                      <div className="am-drawer-field">
+                        <label>Attendance</label>
+                        <p className={`am-drawer-pct ${cls}`}>{summary.percentage}%</p>
+                      </div>
+                    </div>
+                    <div className="am-drawer-row">
+                      <div className="am-drawer-field">
+                        <label>Present</label>
+                        <p style={{color: "#16A34A"}}>{summary.presentCount}</p>
+                      </div>
+                      <div className="am-drawer-field">
+                        <label>Absent</label>
+                        <p style={{color: "#DC2626"}}>{summary.absentCount}</p>
+                      </div>
+                    </div>
+                    <div className="am-drawer-field">
+                      <label>Attendance Trend</label>
+                      <div className="am-drawer-bar">
+                        <div className={`am-drawer-bar-fill ${barCls}`} style={{width: `${summary.percentage}%`}}></div>
+                      </div>
+                    </div>
+                  </>
+                );
+              })()}
+              <div className="am-drawer-field">
+                <label>Daily Record</label>
+              </div>
+              {dayList.filter((d) => !d.isSunday && !d.isFuture).map(({ day, dateStr: ds, dayName }) => {
+                const dayRecords = attendanceByDate[ds] || [];
+                const dayStatus = getDayStatus(dayRecords);
+                if (dayStatus === "not-taken") return null;
+                const status = getStudentStatus(drawerStudent.documentId, dayRecords);
+                return (
+                  <div key={ds} className={`am-drawer-att-row ${status}`}>
+                    <span className="day-label">{day}</span>
+                    <span className="day-date">{dayName}, {formatFullDate(ds)}</span>
+                    <span className="day-status">{status === "present" ? "Present" : "Absent"}</span>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="am-drawer-footer">
+              <button className="ar-btn ar-btn-secondary" onClick={() => setDrawerStudent(null)}>Close</button>
+            </div>
           </div>
         </div>
       )}

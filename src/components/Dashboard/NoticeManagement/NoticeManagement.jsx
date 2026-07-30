@@ -252,8 +252,9 @@ export default function NoticeManagement({ faculty }) {
           <p className="nm-subtitle">Create and manage department notices.</p>
         </div>
         {canCreateNotice && (
-          <button type="button" className="nm-btn nm-btn-primary" onClick={openCreate}>
-            <HiOutlinePlus /> New Notice
+          <button type="button" className="nm-btn nm-btn-primary nm-btn-create" onClick={openCreate}>
+            <span className="nm-btn-create-icon"><HiOutlinePlus /></span>
+            <span className="nm-btn-create-text">New Notice</span>
           </button>
         )}
       </div>
@@ -310,9 +311,9 @@ export default function NoticeManagement({ faculty }) {
                   </td>
                   <td>
                     <div className="nm-actions">
-                      <button className="nm-act nm-act-view" onClick={() => openView(notice)} title="View"><HiOutlineEye /></button>
-                      {canEditNotice && <button className="nm-act nm-act-edit" onClick={() => openEdit(notice)} title="Edit"><HiOutlinePencilSquare /></button>}
-                      {canDelNotice && <button className="nm-act nm-act-delete" onClick={() => handleDelete(notice)} title="Delete"><HiOutlineTrash /></button>}
+                      <button className="nm-action-btn nm-action-view" onClick={() => openView(notice)} title="View"><HiOutlineEye /></button>
+                      {canEditNotice && <button className="nm-action-btn nm-action-edit" onClick={() => openEdit(notice)} title="Edit"><HiOutlinePencilSquare /></button>}
+                      {canDelNotice && <button className="nm-action-btn nm-action-delete" onClick={() => handleDelete(notice)} title="Delete"><HiOutlineTrash /></button>}
                     </div>
                   </td>
                 </tr>
@@ -323,86 +324,78 @@ export default function NoticeManagement({ faculty }) {
       </div>
 
       {viewItem && (
-        <div className="nm-overlay" onClick={closeView}>
-          <div className="nm-letter-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="nm-letter-close" onClick={closeView}><HiOutlineXMark /></button>
-
-            <div className="nm-letter">
-              <div className="nm-letter-header">
-                <div className="nm-letter-emblem">
-                  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div className="nm-drawer-overlay" onClick={closeView}>
+          <div className="nm-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="nm-drawer-header">
+              <h3>Notice Details</h3>
+              <button className="nm-drawer-close" onClick={closeView}><HiOutlineXMark /></button>
+            </div>
+            <div className="nm-drawer-body">
+              <div className="nm-drawer-letter-head">
+                <div className="nm-drawer-emblem">
+                  <svg viewBox="0 0 40 40" fill="none">
                     <circle cx="20" cy="20" r="18" stroke="#1e3a8a" strokeWidth="2" fill="#eff6ff"/>
                     <path d="M20 8 L20 32 M12 14 C12 14 16 10 20 10 C24 10 28 14 28 14" stroke="#1e3a8a" strokeWidth="1.5" fill="none"/>
                     <rect x="14" y="18" width="12" height="10" rx="1" stroke="#1e3a8a" strokeWidth="1.5" fill="none"/>
                     <path d="M17 22 L20 20 L23 22 L23 28 L17 28 Z" stroke="#1e3a8a" strokeWidth="1" fill="#dbeafe"/>
                   </svg>
                 </div>
-                <div className="nm-letter-college">
-                  <span className="nm-letter-college-name">Arora COllege of Enginnering</span>
-               
+                <span className="nm-drawer-college">KIT College Kolhapur</span>
+              </div>
+
+              <div className="nm-drawer-field">
+                <label>Title</label>
+                <p className="nm-drawer-title">{viewItem.Title || "Untitled Notice"}</p>
+              </div>
+
+              <div className="nm-drawer-row">
+                <div className="nm-drawer-field">
+                  <label>Type</label>
+                  <p>{viewItem.Type || "General"}</p>
+                </div>
+                <div className="nm-drawer-field">
+                  <label>Status</label>
+                  <p>{viewItem.isActive ? "Active" : "Inactive"}</p>
                 </div>
               </div>
 
-              <div className="nm-letter-stripe" />
-
-              <div className="nm-letter-ref">
-                
-                <div className="nm-letter-ref-right">
-                  <span className="nm-letter-ref-label">Date</span>
-                  <span className="nm-letter-ref-val">{viewItem.noticeDate ? formatDate(viewItem.noticeDate) : "\u2014"}</span>
+              <div className="nm-drawer-row">
+                <div className="nm-drawer-field">
+                  <label>Date</label>
+                  <p>{viewItem.noticeDate ? formatDate(viewItem.noticeDate) : "\u2014"}</p>
+                </div>
+                <div className="nm-drawer-field">
+                  <label>Department</label>
+                  <p>{viewItem.department?.deptName || "\u2014"}</p>
                 </div>
               </div>
 
-              <div className="nm-letter-subject">
-                <span className="nm-letter-subject-label">Subject:</span>
-                <span className="nm-letter-subject-text">{viewItem.Title || "Untitled Notice"}</span>
-              </div>
-
-              <div className="nm-letter-meta-row">
-                <span className={`nm-type nm-type-${(viewItem.Type || "general").toLowerCase()}`}>{viewItem.Type || "General"}</span>
-                <span className={`nm-letter-status ${viewItem.isActive ? "nm-letter-active" : "nm-letter-inactive"}`}>
-                  {viewItem.isActive ? "Active" : "Inactive"}
-                </span>
-                {viewItem.department?.deptName && (
-                  <span className="nm-letter-dept">{viewItem.department.deptName}</span>
-                )}
-              </div>
-
-              <div className="nm-letter-body">
-                <p className="nm-letter-greeting">To whom it may concern,</p>
-                <div className="nm-letter-text">
-                  {extractBlocksText(viewItem.Description) || "No description provided."}
-                </div>
+              <div className="nm-drawer-field">
+                <label>Description</label>
+                <p className="nm-drawer-desc">{extractBlocksText(viewItem.Description) || "No description provided."}</p>
               </div>
 
               {(() => {
                 const att = Array.isArray(viewItem.Attachment) ? viewItem.Attachment[0] : viewItem.Attachment;
                 return att ? (
-                  <div className="nm-letter-attachment">
-                    <span className="nm-letter-att-label">Attachment:</span>
-                    <div className="nm-letter-att-file">
+                  <div className="nm-drawer-field">
+                    <label>Attachment</label>
+                    <div className="nm-drawer-att">
                       <HiOutlinePaperClip />
                       <span>{att.name}</span>
-                      <a href={`${config.BASE_URL}${att.url}`} target="_blank" rel="noreferrer" className="nm-letter-att-open">View File</a>
+                      <a href={`${config.BASE_URL}${att.url}`} target="_blank" rel="noreferrer">View File</a>
                     </div>
                   </div>
                 ) : null;
               })()}
 
               {viewPdfUrl && (
-                <div className="nm-letter-pdf">
-                  <iframe src={viewPdfUrl} title="PDF Preview" className="nm-letter-pdf-frame" />
+                <div className="nm-drawer-pdf">
+                  <iframe src={viewPdfUrl} title="PDF Preview" className="nm-drawer-pdf-frame" />
                 </div>
               )}
-
-              <div className="nm-letter-footer-line" />
-
-              <div className="nm-letter-footer">
-                <span>Issued by the  Arora COllege of Enginnering</span>
-              </div>
             </div>
-
-            <div className="nm-letter-actions">
+            <div className="nm-drawer-footer">
               <button className="nm-btn nm-btn-secondary" onClick={closeView}>Close</button>
               {canEditNotice && (
                 <button className="nm-btn nm-btn-primary" onClick={() => { closeView(); openEdit(viewItem); }}>
@@ -415,7 +408,7 @@ export default function NoticeManagement({ faculty }) {
       )}
 
       {showModal && (
-        <div className="nm-overlay" onClick={closeModal}>
+        <div className="nm-modal-overlay" onClick={closeModal}>
           <div className="nm-modal" onClick={(e) => e.stopPropagation()}>
             <button className="nm-modal-close" onClick={closeModal}><HiOutlineXMark /></button>
             <div className="nm-modal-header">

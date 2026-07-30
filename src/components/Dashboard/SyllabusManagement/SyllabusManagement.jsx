@@ -403,44 +403,13 @@ export default function SyllabusManagement({ faculty }) {
         {canCreateSubject && (
           <button
             type="button"
-            className="sm-btn sm-btn-primary"
+            className="sm-btn sm-btn-primary sm-btn-create"
             onClick={openCreate}
           >
-            <HiOutlinePlus />
-            New Subject
+            <span className="sm-btn-create-icon"><HiOutlinePlus /></span>
+            <span className="sm-btn-create-text">New Subject</span>
           </button>
         )}
-      </div>
-
-      <div className="sm-summary">
-        <div className="sm-summary-card">
-          <HiOutlineBookOpen />
-          <div>
-            <span>Total Subjects</span>
-            <strong>{summary.total}</strong>
-          </div>
-        </div>
-        <div className="sm-summary-card sm-summary-semesters">
-          <HiOutlineClock />
-          <div>
-            <span>Semesters</span>
-            <strong>{summary.semesters}</strong>
-          </div>
-        </div>
-        <div className="sm-summary-card sm-summary-docs">
-          <HiOutlinePaperClip />
-          <div>
-            <span>With Documents</span>
-            <strong>{summary.withDocs}</strong>
-          </div>
-        </div>
-        <div className="sm-summary-card sm-summary-subjects">
-          <HiOutlineAcademicCap />
-          <div>
-            <span>Courses</span>
-            <strong>{summary.courses}</strong>
-          </div>
-        </div>
       </div>
 
       {uniqueSemesters.length > 1 && (
@@ -450,6 +419,7 @@ export default function SyllabusManagement({ faculty }) {
             onClick={() => setFilterSemester("all")}
           >
             All
+            <span className="sm-tab-count">{items.length}</span>
           </button>
           {uniqueSemesters.map((s) => (
             <button
@@ -458,6 +428,7 @@ export default function SyllabusManagement({ faculty }) {
               onClick={() => setFilterSemester(s)}
             >
               {s}
+              <span className="sm-tab-count">{items.filter((i) => i.semester === s).length}</span>
             </button>
           ))}
         </div>
@@ -514,6 +485,7 @@ export default function SyllabusManagement({ faculty }) {
           <table className="sm-table">
             <thead>
               <tr>
+                <th>#</th>
                 <th>Semester</th>
                 <th>Subject Name</th>
                 <th>Code</th>
@@ -525,8 +497,9 @@ export default function SyllabusManagement({ faculty }) {
               </tr>
             </thead>
             <tbody>
-              {paginated.map((item) => (
+              {paginated.map((item, idx) => (
                 <tr key={item.documentId || item.id}>
+                  <td className="sm-srno">{(safePage - 1) * PAGE_SIZE + idx + 1}</td>
                   <td className="sm-semester-cell">
                     <HiOutlineClock className="sm-semester-icon" />
                     {item.semester || "\u2014"}
@@ -659,128 +632,75 @@ export default function SyllabusManagement({ faculty }) {
 
       {/* View Modal */}
       {viewItem && (
-        <div
-          className="sm-modal-overlay"
-          onClick={() => setViewItem(null)}
-        >
-          <div
-            className="sm-modal sm-modal-view"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="sm-modal-close"
-              onClick={() => setViewItem(null)}
-            >
-              <HiOutlineXMark />
-            </button>
-            <div className="sm-modal-header">
+        <div className="sm-drawer-overlay" onClick={() => setViewItem(null)}>
+          <div className="sm-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="sm-drawer-header">
               <h3>Subject Details</h3>
+              <button type="button" className="sm-drawer-close" onClick={() => setViewItem(null)}>
+                <HiOutlineXMark />
+              </button>
             </div>
-            <div className="sm-modal-body">
-              <div className="sm-row">
-                <div className="sm-field">
+            <div className="sm-drawer-body">
+              <div className="sm-drawer-row">
+                <div className="sm-drawer-field">
                   <label>Subject Name</label>
-                  <p className="sm-value">{viewItem.subjectName || "\u2014"}</p>
+                  <p>{viewItem.subjectName || "\u2014"}</p>
                 </div>
-                <div className="sm-field">
+                <div className="sm-drawer-field">
                   <label>Subject Code</label>
-                  <p className="sm-value">{viewItem.SubjectCode || "\u2014"}</p>
+                  <p>{viewItem.SubjectCode || "\u2014"}</p>
                 </div>
               </div>
-
-              <div className="sm-row">
-                <div className="sm-field">
+              <div className="sm-drawer-row">
+                <div className="sm-drawer-field">
                   <label>Type</label>
-                  <p className="sm-value">{viewItem.Type || "\u2014"}</p>
+                  <p>{viewItem.Type || "\u2014"}</p>
                 </div>
-                <div className="sm-field">
+                <div className="sm-drawer-field">
                   <label>Semester</label>
-                  <p className="sm-value">{viewItem.semester || "\u2014"}</p>
+                  <p>{viewItem.semester || "\u2014"}</p>
                 </div>
               </div>
-
-              <div className="sm-row">
-                <div className="sm-field">
+              <div className="sm-drawer-row">
+                <div className="sm-drawer-field">
                   <label>Course</label>
-                  <p className="sm-value">
-                    {viewItem.course?.courseName || "\u2014"}
-                  </p>
+                  <p>{viewItem.course?.courseName || "\u2014"}</p>
                 </div>
-                <div className="sm-field">
+                <div className="sm-drawer-field">
                   <label>Department</label>
-                  <p className="sm-value">
-                    {viewItem.department?.deptName || "\u2014"}
-                  </p>
+                  <p>{viewItem.department?.deptName || "\u2014"}</p>
                 </div>
               </div>
-
-              <div className="sm-row">
-                <div className="sm-field">
-                  <label>Assigned Faculty</label>
-                  <p className="sm-value">
-                    {viewItem.faculty?.Name || "\u2014"}
-                  </p>
-                </div>
-                <div className="sm-field" />
+              <div className="sm-drawer-field">
+                <label>Assigned Faculty</label>
+                <p>{viewItem.faculty?.Name || "\u2014"}</p>
               </div>
-
               {viewItem.Document?.url && (
-                <div className="sm-field">
+                <div className="sm-drawer-field">
                   <label>Attached Document</label>
                   <div className="sm-view-doc">
                     <HiOutlinePaperClip />
                     <span>{viewItem.Document.name || "Document"}</span>
-                    <a
-                      href={`${config.BASE_URL}${viewItem.Document.url}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="sm-view-doc-link"
-                    >
-                      View File
-                    </a>
+                    <a href={`${config.BASE_URL}${viewItem.Document.url}`} target="_blank" rel="noreferrer" className="sm-view-doc-link">View File</a>
                   </div>
                 </div>
               )}
-
-              <div className="sm-row">
-                <div className="sm-field">
+              <div className="sm-drawer-row">
+                <div className="sm-drawer-field">
                   <label>Created</label>
-                  <p className="sm-value">
-                    {viewItem.createdAt
-                      ? new Date(viewItem.createdAt).toLocaleDateString()
-                      : "\u2014"}
-                  </p>
+                  <p>{viewItem.createdAt ? new Date(viewItem.createdAt).toLocaleDateString() : "\u2014"}</p>
                 </div>
-                <div className="sm-field">
+                <div className="sm-drawer-field">
                   <label>Last Updated</label>
-                  <p className="sm-value">
-                    {viewItem.updatedAt
-                      ? new Date(viewItem.updatedAt).toLocaleDateString()
-                      : "\u2014"}
-                  </p>
+                  <p>{viewItem.updatedAt ? new Date(viewItem.updatedAt).toLocaleDateString() : "\u2014"}</p>
                 </div>
               </div>
             </div>
-            <div className="sm-modal-footer">
-              <button
-                type="button"
-                className="sm-btn sm-btn-secondary"
-                onClick={() => setViewItem(null)}
-              >
-                Close
-              </button>
+            <div className="sm-drawer-footer">
+              <button type="button" className="sm-btn sm-btn-secondary" onClick={() => setViewItem(null)}>Close</button>
               {canEditSubject && (
-                <button
-                  type="button"
-                  className="sm-btn sm-btn-primary"
-                  onClick={() => {
-                    setViewItem(null);
-                    openEdit(viewItem);
-                  }}
-                >
-                  <HiOutlinePencilSquare />
-                  Edit
+                <button type="button" className="sm-btn sm-btn-primary" onClick={() => { setViewItem(null); openEdit(viewItem); }}>
+                  <HiOutlinePencilSquare /> Edit
                 </button>
               )}
             </div>

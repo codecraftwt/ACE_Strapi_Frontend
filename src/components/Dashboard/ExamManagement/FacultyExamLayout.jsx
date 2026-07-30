@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
-import Sidebar from "../Sidebar/Sidebar";
+import DashboardLayout from "../Layout/DashboardLayout";
 import { facultyTabs } from "../navigationTabs";
 import config from "../../../config";
 
@@ -218,31 +218,25 @@ export default function FacultyExamLayout() {
   }
 
   return (
-    <section className="fd-section">
-      <Sidebar
-        tabs={facultyTabs}
-        activeTab="exams"
-        onTabClick={handleTabClick}
-        userName={userName}
-        photoUrl={photoUrl}
-        onViewProfile={() => {
-          sessionStorage.setItem(
-            "facultyActiveTab",
-            "profile"
-          );
-
-          navigate("/dashboard");
-        }}
-        onLogout={handleLogout}
-        collegeName={collegeData?.name}
-        collegeLogoUrl={collegeData?.logo}
-        mobileOpen={mobileOpen}
-        onCloseMobile={() => setMobileOpen(false)}
-      />
-
-      <div className="fd-content">
-        <Outlet context={{ faculty }} />
-      </div>
-    </section>
+    <DashboardLayout
+      tabs={facultyTabs}
+      activeTab="exams"
+      onTabClick={handleTabClick}
+      onLogout={handleLogout}
+      userName={userName}
+      photoUrl={photoUrl}
+      role={faculty?.designation}
+      onViewProfile={() => {
+        sessionStorage.setItem(
+          "facultyActiveTab",
+          "profile"
+        );
+        navigate("/dashboard");
+      }}
+      mobileOpen={mobileOpen}
+      onCloseMobile={() => setMobileOpen(false)}
+    >
+      <Outlet context={{ faculty }} />
+    </DashboardLayout>
   );
 }

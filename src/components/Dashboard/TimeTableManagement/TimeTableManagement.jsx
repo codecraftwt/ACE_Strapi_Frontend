@@ -236,25 +236,11 @@ export default function TimeTableManagement({ faculty }) {
           </p>
         </div>
         {canCreateTT && (
-          <button type="button" className="sm-btn sm-btn-primary" onClick={openCreate}>
-            <HiOutlinePlus /> New Timetable
+          <button type="button" className="sm-btn sm-btn-primary ttm-btn-create" onClick={openCreate}>
+            <span className="ttm-btn-create-icon"><HiOutlinePlus /></span>
+            <span className="ttm-btn-create-text">New Timetable</span>
           </button>
         )}
-      </div>
-
-      <div className="sm-summary">
-        <div className="sm-summary-card">
-          <HiOutlineCalendarDays />
-          <div><span>Total</span><strong>{summary.total}</strong></div>
-        </div>
-        <div className="sm-summary-card sm-summary-semesters">
-          <HiOutlineClock />
-          <div><span>Semesters</span><strong>{summary.semesters}</strong></div>
-        </div>
-        <div className="sm-summary-card sm-summary-docs">
-          <HiOutlinePhoto />
-          <div><span>With Image</span><strong>{summary.withImg}</strong></div>
-        </div>
       </div>
 
       {uniqueSemesters.length > 1 && (
@@ -262,13 +248,13 @@ export default function TimeTableManagement({ faculty }) {
           <button
             className={`sm-status-tab ${filterSemester === "all" ? "is-active" : ""}`}
             onClick={() => setFilterSemester("all")}
-          >All</button>
+          >All <span className="sm-tab-count">{items.length}</span></button>
           {uniqueSemesters.map((s) => (
             <button
               key={s}
               className={`sm-status-tab ${filterSemester === s ? "is-active" : ""}`}
               onClick={() => setFilterSemester(s)}
-            >{s}</button>
+            >{s} <span className="sm-tab-count">{items.filter((i) => i.Semister === s).length}</span></button>
           ))}
         </div>
       )}
@@ -306,6 +292,7 @@ export default function TimeTableManagement({ faculty }) {
           <table className="sm-table">
             <thead>
               <tr>
+                <th>#</th>
                 <th>Title</th>
                 <th>Semester</th>
                 <th>Image</th>
@@ -314,8 +301,9 @@ export default function TimeTableManagement({ faculty }) {
               </tr>
             </thead>
             <tbody>
-              {paginated.map((item) => (
+              {paginated.map((item, idx) => (
                 <tr key={item.documentId || item.id}>
+                  <td className="sm-srno">{(safePage - 1) * PAGE_SIZE + idx + 1}</td>
                   <td className="sm-name">{item.title || "\u2014"}</td>
                   <td className="sm-semester-cell">
                     <HiOutlineClock className="sm-semester-icon" />
@@ -418,31 +406,31 @@ export default function TimeTableManagement({ faculty }) {
 
       {/* View Modal */}
       {viewItem && (
-        <div className="sm-modal-overlay" onClick={() => setViewItem(null)}>
-          <div className="sm-modal sm-modal-view" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="sm-modal-close" onClick={() => setViewItem(null)}>
-              <HiOutlineXMark />
-            </button>
-            <div className="sm-modal-header">
+        <div className="ttm-drawer-overlay" onClick={() => setViewItem(null)}>
+          <div className="ttm-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="ttm-drawer-header">
               <h3>Timetable Details</h3>
+              <button type="button" className="ttm-drawer-close" onClick={() => setViewItem(null)}>
+                <HiOutlineXMark />
+              </button>
             </div>
-            <div className="sm-modal-body">
-              <div className="sm-row">
-                <div className="sm-field">
+            <div className="ttm-drawer-body">
+              <div className="ttm-drawer-row">
+                <div className="ttm-drawer-field">
                   <label>Title</label>
-                  <p className="sm-value">{viewItem.title || "\u2014"}</p>
+                  <p>{viewItem.title || "\u2014"}</p>
                 </div>
-                <div className="sm-field">
+                <div className="ttm-drawer-field">
                   <label>Semester</label>
-                  <p className="sm-value">{viewItem.Semister || "\u2014"}</p>
+                  <p>{viewItem.Semister || "\u2014"}</p>
                 </div>
               </div>
-              <div className="sm-field">
+              <div className="ttm-drawer-field">
                 <label>Department</label>
-                <p className="sm-value">{viewItem.department?.deptName || "\u2014"}</p>
+                <p>{viewItem.department?.deptName || "\u2014"}</p>
               </div>
               {viewItem.img?.url && (
-                <div className="sm-field">
+                <div className="ttm-drawer-field">
                   <label>Timetable Image</label>
                   <div className="sm-tt-preview">
                     <img
@@ -453,22 +441,18 @@ export default function TimeTableManagement({ faculty }) {
                   </div>
                 </div>
               )}
-              <div className="sm-row">
-                <div className="sm-field">
+              <div className="ttm-drawer-row">
+                <div className="ttm-drawer-field">
                   <label>Created</label>
-                  <p className="sm-value">
-                    {viewItem.createdAt ? new Date(viewItem.createdAt).toLocaleDateString() : "\u2014"}
-                  </p>
+                  <p>{viewItem.createdAt ? new Date(viewItem.createdAt).toLocaleDateString() : "\u2014"}</p>
                 </div>
-                <div className="sm-field">
+                <div className="ttm-drawer-field">
                   <label>Updated</label>
-                  <p className="sm-value">
-                    {viewItem.updatedAt ? new Date(viewItem.updatedAt).toLocaleDateString() : "\u2014"}
-                  </p>
+                  <p>{viewItem.updatedAt ? new Date(viewItem.updatedAt).toLocaleDateString() : "\u2014"}</p>
                 </div>
               </div>
             </div>
-            <div className="sm-modal-footer">
+            <div className="ttm-drawer-footer">
               <button type="button" className="sm-btn sm-btn-secondary" onClick={() => setViewItem(null)}>
                 Close
               </button>

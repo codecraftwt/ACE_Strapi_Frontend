@@ -42,6 +42,193 @@ const formatDateDisplay = (dateStr) => {
   return `${parts[2]}/${parts[1]}/${parts[0]}`;
 };
 
+/* ─── Reusable Components ─── */
+
+function SummaryCard({ icon: Icon, label, value, sub, color }) {
+  return (
+    <div className="sa-summary-card">
+      <div className={`sa-summary-icon ${color || "navy"}`}>
+        <Icon />
+      </div>
+      <div className="sa-summary-body">
+        <span className="sa-summary-label">{label}</span>
+        <strong className="sa-summary-value">{value}</strong>
+        {sub && <span className="sa-summary-sub">{sub}</span>}
+      </div>
+    </div>
+  );
+}
+
+function StatusBadge({ status }) {
+  const styles = {
+    Approved: { bg: "#ECFDF5", text: "#065F46", dot: "#059669", icon: HiOutlineCheckCircle },
+    Pending: { bg: "#FFF7ED", text: "#9A3412", dot: "#EA580C", icon: HiOutlineClock },
+    Rejected: { bg: "#FEF2F2", text: "#991B1B", dot: "#DC2626", icon: HiOutlineXCircle },
+    Waitlisted: { bg: "#EFF6FF", text: "#1E40AF", dot: "#3B82F6", icon: HiOutlineArrowPath },
+  };
+  const s = styles[status];
+  if (!s) return <span className="sa-status-badge">\u2014</span>;
+  const Icon = s.icon;
+  return (
+    <span className="sa-status-badge" style={{ background: s.bg, color: s.text }}>
+      <Icon style={{ color: s.dot }} />
+      {status}
+    </span>
+  );
+}
+
+function CourseBadge({ name }) {
+  const colors = [
+    { bg: "#EFF6FF", text: "#1E40AF", border: "#BFDBFE" },
+    { bg: "#FFF7ED", text: "#9A3412", border: "#FED7AA" },
+    { bg: "#F0FDF4", text: "#166534", border: "#BBF7D0" },
+    { bg: "#F5F3FF", text: "#5B21B6", border: "#DDD6FE" },
+  ];
+  const idx = (name || "").length % colors.length;
+  const c = colors[idx];
+  return (
+    <span className="sa-course-badge" style={{ background: c.bg, color: c.text, borderColor: c.border }}>
+      {name || "\u2014"}
+    </span>
+  );
+}
+
+function FeeProgressBar({ paid, total }) {
+  if (total == null || total === 0) return <span className="sa-fee-label">\u2014</span>;
+  const pct = Math.min(100, Math.round(((paid || 0) / total) * 100));
+  return (
+    <div className="sa-fee-progress">
+      <div className="sa-fee-bar">
+        <div className="sa-fee-fill" style={{ width: `${pct}%` }} />
+      </div>
+      <span className="sa-fee-label">{paid ? paid.toLocaleString() : "0"} / {total.toLocaleString()}</span>
+    </div>
+  );
+}
+
+function Skeleton({ width, height, rounded }) {
+  return (
+    <div
+      className="sa-skeleton"
+      style={{ width: width || "100%", height: height || "16px", borderRadius: rounded || "6px" }}
+    />
+  );
+}
+
+function LoadingSkeleton() {
+  return (
+    <div className="sa-page">
+      <div className="sa-summary-grid">
+        {[1, 2, 3, 4, 5].map((i) => (
+          <div key={i} className="sa-summary-card" style={{ padding: "20px" }}>
+            <Skeleton width="40px" height="40px" rounded="12px" />
+            <div style={{ flex: 1 }}>
+              <Skeleton width="80px" />
+              <Skeleton width="120px" height="24px" style={{ marginTop: 6 }} />
+              <Skeleton width="60px" height="12px" style={{ marginTop: 4 }} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: 20 }}>
+        <Skeleton width="100%" height="52px" />
+      </div>
+      <div style={{ marginTop: 12 }}>
+        {[1, 2, 3, 4, 5].map((i) => (
+          <div key={i} style={{ display: "flex", gap: 12, padding: "14px 16px", borderBottom: "1px solid #F1F5F9" }}>
+            <Skeleton width="36px" height="36px" rounded="50%" />
+            <div style={{ flex: 1, display: "flex", gap: 12, alignItems: "center" }}>
+              <Skeleton width="160px" />
+              <Skeleton width="140px" />
+              <Skeleton width="180px" />
+              <Skeleton width="80px" />
+              <Skeleton width="100px" />
+              <Skeleton width="120px" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function EmptyState({ hasFilters, onReset }) {
+  return (
+    <div className="sa-empty">
+      <div className="sa-empty-icon">
+        <HiOutlineClipboardDocumentList />
+      </div>
+      <h4 className="sa-empty-title">No admissions found</h4>
+      <p className="sa-empty-desc">
+        {hasFilters
+          ? "No admissions match your current search or filters."
+          : "No admission applications yet for your department."}
+      </p>
+      {hasFilters && (
+        <button type="button" className="sa-btn sa-btn-ghost" onClick={onReset}>
+          <HiOutlineArrowPath />
+          Reset Filters
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Pagination({ page, totalPages, total, pageSize, onPageChange, onPageSizeChange }) {
+  return (
+    <div className="sa-pagination">
+      <div className="sa-pagination-info">
+        <span className="sa-pagination-text">
+          Showing <strong>{(page - 1) * pageSize + 1}</strong>\u2013<strong>{Math.min(page * pageSize, total)}</strong> of <strong>{total}</strong>
+        </span>
+        <select
+          className="sa-pagination-size"
+          value={pageSize}
+          onChange={(e) => onPageSizeChange(Number(e.target.value))}
+          aria-label="Page size"
+        >
+          {[10, 20, 50, 100].map((s) => (
+            <option key={s} value={s}>{s} / page</option>
+          ))}
+        </select>
+      </div>
+      <div className="sa-pagination-controls">
+        <button
+          type="button"
+          className="sa-btn sa-btn-page"
+          disabled={page <= 1}
+          onClick={() => onPageChange(page - 1)}
+        >
+          Previous
+        </button>
+        {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
+          const start = Math.max(1, Math.min(page - 2, totalPages - 4));
+          const p = start + i;
+          if (p > totalPages) return null;
+          return (
+            <button
+              key={p}
+              type="button"
+              className={`sa-btn sa-btn-page ${p === page ? "is-active" : ""}`}
+              onClick={() => onPageChange(p)}
+            >
+              {p}
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          className="sa-btn sa-btn-page"
+          disabled={page >= totalPages}
+          onClick={() => onPageChange(page + 1)}
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function StudentAdmissions({ faculty }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -93,7 +280,10 @@ export default function StudentAdmissions({ faculty }) {
     admissionStatus: "Pending",
     paymentStatus: "Pending",
     studnetCategory: "",
-  });
+    });
+
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   const { canCreate, canUpdate, canDelete } = usePermissions();
   const canCreateAdmission = canCreate("api::students-admission");
@@ -668,15 +858,31 @@ export default function StudentAdmissions({ faculty }) {
     return { total, pending, approved, rejected, waitlisted };
   }, [items]);
 
+  const paginatedItems = useMemo(() => {
+    const start = (page - 1) * pageSize;
+    return filtered.slice(start, start + pageSize);
+  }, [filtered, page, pageSize]);
+
+  const totalPages = Math.ceil(filtered.length / pageSize);
+
+  useEffect(() => { setPage(1); }, [search, filterStatus]);
+
+  const formatDate = (d) => {
+    if (!d) return "\u2014";
+    try { return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); }
+    catch { return "\u2014"; }
+  };
+
+  const resetFilters = () => {
+    setSearch("");
+    setFilterStatus("All");
+    setPage(1);
+  };
+
+  const hasFilters = search || filterStatus !== "All";
+
   if (loading) {
-    return (
-      <div className="sa-page">
-        <div className="sa-loader">
-          <div className="sa-spinner" />
-          <p>Loading admissions...</p>
-        </div>
-      </div>
-    );
+    return <LoadingSkeleton />;
   }
 
   return (
@@ -688,49 +894,11 @@ export default function StudentAdmissions({ faculty }) {
           <p className="sa-subtitle">Manage student admission applications for your department.</p>
         </div>
         {canCreateAdmission && (
-          <button type="button" className="sa-btn sa-btn-primary" onClick={openCreate}>
-            <HiOutlinePlus />
-            New Admission
+          <button type="button" className="sa-btn sa-btn-primary sa-btn-create" onClick={openCreate}>
+            <span className="sa-btn-create-icon"><HiOutlinePlus /></span>
+            <span className="sa-btn-create-text">New Admission</span>
           </button>
         )}
-      </div>
-
-      <div className="sa-summary">
-        <div className="sa-summary-card">
-          <HiOutlineClipboardDocumentList />
-          <div>
-            <span>Total</span>
-            <strong>{summary.total}</strong>
-          </div>
-        </div>
-        <div className="sa-summary-card sa-summary-pending">
-          <HiOutlineClock />
-          <div>
-            <span>Pending</span>
-            <strong>{summary.pending}</strong>
-          </div>
-        </div>
-        <div className="sa-summary-card sa-summary-approved">
-          <HiOutlineCheckCircle />
-          <div>
-            <span>Approved</span>
-            <strong>{summary.approved}</strong>
-          </div>
-        </div>
-        <div className="sa-summary-card sa-summary-rejected">
-          <HiOutlineXCircle />
-          <div>
-            <span>Rejected</span>
-            <strong>{summary.rejected}</strong>
-          </div>
-        </div>
-        <div className="sa-summary-card sa-summary-waitlisted">
-          <HiOutlineArrowPath />
-          <div>
-            <span>Waitlisted</span>
-            <strong>{summary.waitlisted}</strong>
-          </div>
-        </div>
       </div>
 
       <div className="sa-status-tabs">
@@ -742,140 +910,119 @@ export default function StudentAdmissions({ faculty }) {
             onClick={() => setFilterStatus(s)}
           >
             {s}
-            {s !== "All" && <span className="sa-tab-count">{summary[s.toLowerCase()] || 0}</span>}
+            <span className="sa-tab-count">{s === "All" ? summary.total : (summary[s.toLowerCase()] || 0)}</span>
           </button>
         ))}
       </div>
 
       <div className="sa-toolbar">
-        <div className="sa-search">
-          <HiOutlineMagnifyingGlass />
-          <input
-            type="text"
-            placeholder="Search by name, ID, course, or gender..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+        <div className="sa-toolbar-left">
+          <div className="sa-search">
+            <HiOutlineMagnifyingGlass />
+            <input
+              type="text"
+              placeholder="Search by name, ID, course..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
         </div>
-        <div className="sa-filter-pill">
-          <HiOutlineFunnel />
-          <span>{filtered.length} of {items.length}</span>
+        <div className="sa-toolbar-right">
+          <span className="sa-toolbar-count">{filtered.length} of {items.length}</span>
         </div>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="sa-empty">
-          <HiOutlineDocumentText />
-          <h4>No admissions found</h4>
-          <p>
-            {search || filterStatus !== "All"
-              ? "No admissions match your search or filter."
-              : "No admission applications yet. Click 'New Admission' to add one."}
-          </p>
-        </div>
+        <EmptyState hasFilters={hasFilters} onReset={resetFilters} />
       ) : (
+        <>
         <div className="sa-table-wrap">
           <table className="sa-table">
             <thead>
               <tr>
-                <th>Photo</th>
-                <th>Application ID</th>
-                <th>Full Name</th>
-                <th>Gender</th>
+                <th>Student</th>
                 <th>Course</th>
-                <th>Semester</th>
-                
-                <th>Payment</th>
-                <th>Payable (₹)</th>
-                <th>Paid (₹)</th>
-                <th>Remaining (₹)</th>
+                <th>Fee Summary</th>
+                <th>Status</th>
+                <th>Admission Date</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
-              {filtered.map((item) => (
-                <tr key={item.documentId || item.id}>
-                  <td>
-                    {item.studentPhoto?.url ? (
-                      <img
-                        src={`${config.BASE_URL}${item.studentPhoto.url}`}
-                        alt={item.fullName}
-                        className="sa-photo"
-                      />
-                    ) : item.studentPhoto?.formats?.thumbnail?.url ? (
-                      <img
-                        src={`${config.BASE_URL}${item.studentPhoto.formats.thumbnail.url}`}
-                        alt={item.fullName}
-                        className="sa-photo"
-                      />
-                    ) : (
-                      <div className="sa-photo-placeholder">
-                        <HiOutlineUser />
+              {paginatedItems.map((item) => {
+                const canPay = (item.remainingFee || 0) > 0;
+                return (
+                  <tr key={item.documentId || item.id}>
+                    <td>
+                      <div className="sa-student-cell">
+                        {item.studentPhoto?.url ? (
+                          <img src={`${config.BASE_URL}${item.studentPhoto.url}`} alt="" className="sa-avatar" />
+                        ) : item.studentPhoto?.formats?.thumbnail?.url ? (
+                          <img src={`${config.BASE_URL}${item.studentPhoto.formats.thumbnail.url}`} alt="" className="sa-avatar" />
+                        ) : (
+                          <div className="sa-avatar-placeholder">
+                            <HiOutlineUser />
+                          </div>
+                        )}
+                        <div>
+                          <div className="sa-student-name">{item.fullName || "\u2014"}</div>
+                          <div className="sa-student-id">{item.applicationID || "\u2014"}</div>
+                        </div>
                       </div>
-                    )}
-                  </td>
-                  <td className="sa-app-id">{item.applicationID || "\u2014"}</td>
-                  <td className="sa-name">{item.fullName || "\u2014"}</td>
-                  <td>{item.Gender || "\u2014"}</td>
-                  <td>{item.course?.courseName || "\u2014"}</td>
-                  <td>{item.Semester || "\u2014"}</td>
-                  
-                  <td>
-                    <span className={`sa-payment-badge sa-payment-${(item.paymentStatus || "").toLowerCase()}`}>
-                      {item.paymentStatus || "\u2014"}
-                    </span>
-                  </td>
-                  <td className="sa-app-id">{item.totalPayableFee != null ? item.totalPayableFee.toLocaleString() : "\u2014"}</td>
-                  <td className="sa-app-id" style={{ color: "#059669" }}>{item.totalPaidFee != null ? item.totalPaidFee.toLocaleString() : "\u2014"}</td>
-                  <td className="sa-app-id" style={{ color: (item.remainingFee || 0) > 0 ? "#dc2626" : "#059669" }}>{item.remainingFee != null ? item.remainingFee.toLocaleString() : "\u2014"}</td>
-                  <td>
-                    <div className="sa-actions">
-                      <button
-                        type="button"
-                        className="sa-action-btn sa-action-view"
-                        onClick={() => setViewItem(item)}
-                        title="View Details"
-                      >
-                        <HiOutlineEye />
-                      </button>
-                      {canEditAdmission && (
-                        <button
-                          type="button"
-                          className="sa-action-btn sa-action-edit"
-                          onClick={() => openEdit(item)}
-                          title="Edit"
-                        >
-                          <HiOutlinePencilSquare />
+                    </td>
+                    <td>
+                      <span className="sa-course-text">{item.course?.courseName || "\u2014"}</span>
+                    </td>
+                    <td>
+                      <FeeProgressBar paid={item.totalPaidFee} total={item.totalPayableFee} />
+                    </td>
+                    <td>
+                      <StatusBadge status={item.admissionStatus} />
+                    </td>
+                    <td>
+                      <div className="sa-date-cell">
+                        <span className="sa-date-text">{formatDate(item.createdAt)}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div className="sa-actions">
+                        <button type="button" className="sa-action-btn sa-action-view" onClick={() => setViewItem(item)} title="View Details">
+                          <HiOutlineEye />
                         </button>
-                      )}
-                      {canDelAdmission && (
-                        <button
-                          type="button"
-                          className="sa-action-btn sa-action-delete"
-                          onClick={() => handleDelete(item)}
-                          title="Delete"
-                        >
-                          <HiOutlineTrash />
-                        </button>
-                      )}
-                      {(item.remainingFee || 0) > 0 && (
-                        <button
-                          type="button"
-                          className="sa-action-btn sa-action-pay"
-                          onClick={() => openPayModal(item)}
-                          title="Record Payment"
-                          style={{ color: "#059669" }}
-                        >
-                          <HiOutlineCurrencyRupee />
-                        </button>
-                      )}
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                        {canEditAdmission && (
+                          <button type="button" className="sa-action-btn sa-action-edit" onClick={() => openEdit(item)} title="Edit">
+                            <HiOutlinePencilSquare />
+                          </button>
+                        )}
+                        {canDelAdmission && (
+                          <button type="button" className="sa-action-btn sa-action-delete" onClick={() => handleDelete(item)} title="Delete">
+                            <HiOutlineTrash />
+                          </button>
+                        )}
+                        {canPay && (
+                          <button type="button" className="sa-action-btn sa-action-pay" onClick={() => openPayModal(item)} title="Record Payment">
+                            <HiOutlineCurrencyRupee />
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
+        {totalPages > 1 && (
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            total={filtered.length}
+            pageSize={pageSize}
+            onPageChange={setPage}
+            onPageSizeChange={(s) => { setPageSize(s); setPage(1); }}
+          />
+        )}
+        </>
       )}
 
       {showModal && (
@@ -1075,130 +1222,118 @@ export default function StudentAdmissions({ faculty }) {
       )}
 
       {viewItem && (
-        <div className="sa-modal-overlay" onClick={() => setViewItem(null)}>
-          <div className="sa-modal" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="sa-modal-close" onClick={() => setViewItem(null)}>
-              <HiOutlineXMark />
-            </button>
-            <div className="sa-modal-header">
+        <div className="sa-drawer-overlay" onClick={() => setViewItem(null)}>
+          <div className="sa-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="sa-drawer-header">
               <h3>Admission Details</h3>
+              <button type="button" className="sa-drawer-close" onClick={() => setViewItem(null)}>
+                <HiOutlineXMark />
+              </button>
             </div>
-            <div className="sa-modal-body">
+            <div className="sa-drawer-body">
               {viewItem.studentPhoto?.url && (
                 <div className="sa-view-photo">
                   <img src={`${config.BASE_URL}${viewItem.studentPhoto.url}`} alt={viewItem.fullName} />
                 </div>
               )}
 
-              <div className="sa-row">
-                <div className="sa-field">
-                  <label>Application ID</label>
-                  <p className="sa-value">{viewItem.applicationID || "\u2014"}</p>
-                </div>
-                <div className="sa-field">
-                  <label>Full Name</label>
-                  <p className="sa-value">{viewItem.fullName || "\u2014"}</p>
-                </div>
+              <div className="sa-drawer-field">
+                <label>Application ID</label>
+                <p>{viewItem.applicationID || "\u2014"}</p>
               </div>
 
-              <div className="sa-row">
-                <div className="sa-field">
-                  <label>Email</label>
-                  <p className="sa-value">{viewItem.email || "\u2014"}</p>
-                </div>
-                <div className="sa-field">
-                  <label>Phone</label>
-                  <p className="sa-value">{viewItem.phone || "\u2014"}</p>
-                </div>
+              <div className="sa-drawer-field">
+                <label>Full Name</label>
+                <p>{viewItem.fullName || "\u2014"}</p>
               </div>
 
-              <div className="sa-row">
-                <div className="sa-field">
+              <div className="sa-drawer-field">
+                <label>Email</label>
+                <p>{viewItem.email || "\u2014"}</p>
+              </div>
+
+              <div className="sa-drawer-field">
+                <label>Phone</label>
+                <p>{viewItem.phone || "\u2014"}</p>
+              </div>
+
+              <div className="sa-drawer-row">
+                <div className="sa-drawer-field">
                   <label>Date of Birth</label>
-                  <p className="sa-value">
-                    {formatDateDisplay(viewItem.dateOfBirth)}
-                  </p>
+                  <p>{formatDateDisplay(viewItem.dateOfBirth)}</p>
                 </div>
-                <div className="sa-field">
+                <div className="sa-drawer-field">
                   <label>Gender</label>
-                  <p className="sa-value">{viewItem.Gender || "\u2014"}</p>
+                  <p>{viewItem.Gender || "\u2014"}</p>
                 </div>
               </div>
 
-              <div className="sa-row">
-                <div className="sa-field">
+              <div className="sa-drawer-row">
+                <div className="sa-drawer-field">
                   <label>Department</label>
-                  <p className="sa-value">{viewItem.department?.deptName || "\u2014"}</p>
+                  <p>{viewItem.department?.deptName || "\u2014"}</p>
                 </div>
-                <div className="sa-field">
+                <div className="sa-drawer-field">
                   <label>Course</label>
-                  <p className="sa-value">{viewItem.course?.courseName || "\u2014"}</p>
+                  <p>{viewItem.course?.courseName || "\u2014"}</p>
                 </div>
               </div>
 
-              <div className="sa-field">
+              <div className="sa-drawer-field">
                 <label>Semester</label>
-                <p className="sa-value">{viewItem.Semester || "\u2014"}</p>
+                <p>{viewItem.Semester || "\u2014"}</p>
               </div>
 
-              <div className="sa-field">
+              <div className="sa-drawer-field">
                 <label>Address</label>
-                <p className="sa-value sa-value-wrap">{viewItem.address || "\u2014"}</p>
+                <p className="sa-drawer-address">{viewItem.address || "\u2014"}</p>
               </div>
 
-              <div className="sa-row">
-                <div className="sa-field">
+              <div className="sa-drawer-row">
+                <div className="sa-drawer-field">
                   <label>Admission Status</label>
-                  <span className={`sa-status-badge sa-status-${(viewItem.admissionStatus || "").toLowerCase()}`}>
-                    {viewItem.admissionStatus || "\u2014"}
-                  </span>
+                  <StatusBadge status={viewItem.admissionStatus} />
                 </div>
-                <div className="sa-field">
+                <div className="sa-drawer-field">
                   <label>Payment Status</label>
-                  <span className={`sa-payment-badge sa-payment-${(viewItem.paymentStatus || "").toLowerCase()}`}>
-                    {viewItem.paymentStatus || "\u2014"}
-                  </span>
+                  <StatusBadge status={viewItem.paymentStatus} />
                 </div>
               </div>
 
-              <div className="sa-row">
-                <div className="sa-field">
+              <div className="sa-drawer-row">
+                <div className="sa-drawer-field">
                   <label>Total Payable</label>
-                  <p className="sa-value" style={{ fontWeight: 700 }}>₹{viewItem.totalPayableFee != null ? viewItem.totalPayableFee.toLocaleString() : "\u2014"}</p>
+                  <p className="sa-drawer-amount">{viewItem.totalPayableFee != null ? `\u20B9${viewItem.totalPayableFee.toLocaleString()}` : "\u2014"}</p>
                 </div>
-                <div className="sa-field">
+                <div className="sa-drawer-field">
                   <label>Total Paid</label>
-                  <p className="sa-value" style={{ color: "#059669", fontWeight: 700 }}>₹{viewItem.totalPaidFee != null ? viewItem.totalPaidFee.toLocaleString() : "\u2014"}</p>
+                  <p className="sa-drawer-amount sa-drawer-paid">{viewItem.totalPaidFee != null ? `\u20B9${viewItem.totalPaidFee.toLocaleString()}` : "\u2014"}</p>
                 </div>
-                <div className="sa-field">
+                <div className="sa-drawer-field">
                   <label>Remaining</label>
-                  <p className="sa-value" style={{ color: (viewItem.remainingFee || 0) > 0 ? "#dc2626" : "#059669", fontWeight: 700 }}>₹{viewItem.remainingFee != null ? viewItem.remainingFee.toLocaleString() : "\u2014"}</p>
+                  <p className={`sa-drawer-amount ${(viewItem.remainingFee || 0) > 0 ? "sa-drawer-due" : "sa-drawer-paid"}`}>{viewItem.remainingFee != null ? `\u20B9${viewItem.remainingFee.toLocaleString()}` : "\u2014"}</p>
                 </div>
               </div>
 
-              <div className="sa-row">
-                <div className="sa-field">
-                  <label>Created</label>
-                  <p className="sa-value">
-                    {viewItem.createdAt
-                      ? new Date(viewItem.createdAt).toLocaleDateString()
-                      : "\u2014"}
-                  </p>
+              {viewItem.totalPayableFee != null && viewItem.totalPaidFee != null && (
+                <div className="sa-drawer-field">
+                  <label>Fee Progress</label>
+                  <FeeProgressBar paid={viewItem.totalPaidFee} total={viewItem.totalPayableFee} />
                 </div>
-                <div className="sa-field">
+              )}
+
+              <div className="sa-drawer-row">
+                <div className="sa-drawer-field">
+                  <label>Created</label>
+                  <p>{viewItem.createdAt ? new Date(viewItem.createdAt).toLocaleDateString() : "\u2014"}</p>
+                </div>
+                <div className="sa-drawer-field">
                   <label>Last Updated</label>
-                  <p className="sa-value">
-                    {viewItem.updatedAt
-                      ? new Date(viewItem.updatedAt).toLocaleDateString()
-                      : "\u2014"}
-                  </p>
+                  <p>{viewItem.updatedAt ? new Date(viewItem.updatedAt).toLocaleDateString() : "\u2014"}</p>
                 </div>
               </div>
             </div>
-            <div className="sa-modal-footer">
-              <button type="button" className="sa-btn sa-btn-secondary" onClick={() => setViewItem(null)}>
-                Close
-              </button>
+            <div className="sa-drawer-footer">
               <AdmissionReceipt
                 applicationId={viewItem.applicationID}
                 name={viewItem.fullName}
@@ -1275,20 +1410,20 @@ export default function StudentAdmissions({ faculty }) {
                       ].map((f, i) => (
                         <tr key={i} style={{ borderBottom: "1px solid #f3f4f6" }}>
                           <td style={{ padding: "6px 8px", color: "#475569", width: 200 }}>{f.label}</td>
-                          <td style={{ padding: "6px 8px", textAlign: "right", fontWeight: 600 }}>₹{Number(f.value || 0).toLocaleString()}</td>
+                          <td style={{ padding: "6px 8px", textAlign: "right", fontWeight: 600 }}>{Number(f.value || 0).toLocaleString()}</td>
                         </tr>
                       ))}
                       <tr style={{ borderTop: "2px solid #d1d5db", background: "#f8fafc" }}>
                         <td style={{ padding: "6px 8px", fontWeight: 700 }}>Total Payable</td>
-                        <td style={{ padding: "6px 8px", textAlign: "right", fontWeight: 700 }}>₹{Number(payItem.totalPayableFee || 0).toLocaleString()}</td>
+                        <td style={{ padding: "6px 8px", textAlign: "right", fontWeight: 700 }}>{Number(payItem.totalPayableFee || 0).toLocaleString()}</td>
                       </tr>
                       <tr style={{ background: "#ecfdf5" }}>
                         <td style={{ padding: "6px 8px", fontWeight: 700, color: "#059669" }}>Total Paid</td>
-                        <td style={{ padding: "6px 8px", textAlign: "right", fontWeight: 700, color: "#059669" }}>₹{Number(payItem.totalPaidFee || 0).toLocaleString()}</td>
+                        <td style={{ padding: "6px 8px", textAlign: "right", fontWeight: 700, color: "#059669" }}>{Number(payItem.totalPaidFee || 0).toLocaleString()}</td>
                       </tr>
                       <tr style={{ background: (payItem.remainingFee || 0) > 0 ? "#fef2f2" : "#ecfdf5" }}>
                         <td style={{ padding: "6px 8px", fontWeight: 700, color: (payItem.remainingFee || 0) > 0 ? "#dc2626" : "#059669" }}>Remaining</td>
-                        <td style={{ padding: "6px 8px", textAlign: "right", fontWeight: 700, color: (payItem.remainingFee || 0) > 0 ? "#dc2626" : "#059669" }}>₹{Number(payItem.remainingFee || 0).toLocaleString()}</td>
+                        <td style={{ padding: "6px 8px", textAlign: "right", fontWeight: 700, color: (payItem.remainingFee || 0) > 0 ? "#dc2626" : "#059669" }}>{Number(payItem.remainingFee || 0).toLocaleString()}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1299,14 +1434,14 @@ export default function StudentAdmissions({ faculty }) {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span style={{ fontSize: 13, fontWeight: 700, color: "#166534" }}>Remaining After Payment</span>
                   <span style={{ fontSize: 18, fontWeight: 800, color: Math.max(0, (payItem.remainingFee || 0) - Number(payForm.paymentAmount || 0)) > 0 ? "#dc2626" : "#059669" }}>
-                    ₹{Math.max(0, (payItem.remainingFee || 0) - Number(payForm.paymentAmount || 0)).toLocaleString()}
+                    {Math.max(0, (payItem.remainingFee || 0) - Number(payForm.paymentAmount || 0)).toLocaleString()}
                   </span>
                 </div>
               </div>
 
               <div className="sa-row">
                 <div className="sa-field">
-                  <label>Payment Amount (₹) *</label>
+                  <label>Payment Amount *</label>
                   <input
                     type="number"
                     min={0}
@@ -1314,7 +1449,7 @@ export default function StudentAdmissions({ faculty }) {
                     value={payForm.paymentAmount}
                     onChange={(e) => setPayForm({ ...payForm, paymentAmount: e.target.value })}
                   />
-                  <span style={{ fontSize: 11, color: "#6b7280" }}>Max: ₹{Number(payItem.remainingFee || 0).toLocaleString()}</span>
+                  <span style={{ fontSize: 11, color: "#6b7280" }}>Max: {Number(payItem.remainingFee || 0).toLocaleString()}</span>
                 </div>
                 <div className="sa-field">
                   <label>Payment Method *</label>
