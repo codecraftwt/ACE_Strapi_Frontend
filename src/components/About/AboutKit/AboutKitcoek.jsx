@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import config from "../../../config";
 import "./AboutKitcoek.css";
 import FoundersTrustees from "../FoundersTrustees/FoundersTrustees";
@@ -25,6 +25,7 @@ function splitIntoParagraphs(text) {
 export default function AboutKitcoek() {
   const [about, setAbout] = useState(null);
   const [logoUrl, setLogoUrl] = useState(null);
+  const [aboutExpanded, setAboutExpanded] = useState(false);
 
   useEffect(() => {
     async function fetchAbout() {
@@ -83,9 +84,8 @@ export default function AboutKitcoek() {
     }
   };
 
-  const [para1, para2] = splitIntoParagraphs(
-    content.AboutUs ? extractText(content.AboutUs) : ""
-  );
+  const aboutText = content.AboutUs ? extractText(content.AboutUs) : "";
+  const [aboutPreview, aboutRest] = splitIntoParagraphs(aboutText);
 
   return (
     <div className="about-page">
@@ -151,7 +151,7 @@ export default function AboutKitcoek() {
       <section className="about-kit-section">
         <div className="about-kit-container">
 
-          {/* ABOUT US — Two column: para1 + logo, then para2 full width */}
+          {/* ABOUT US — heading, whole-text slider, logo centered below */}
           {content.AboutUs && (
             <motion.section
               className="about-description-section"
@@ -160,39 +160,134 @@ export default function AboutKitcoek() {
               viewport={{ once: true, margin: "-60px" }}
               variants={fadeInUp}
             >
-              {/* Row 1: Paragraph 1 + Logo */}
-              <div className="about-row-split">
-                <div className="about-text-col">
-                  <span className="section-mini-label">ABOUT US</span>
-                  <h2 className="about-col-heading">Who We Are</h2>
-                  <div className="about-gold-underline" />
-                  <p className="about-para">{para1}</p>
-                </div>
-                <div className="about-logo-col">
-                  {logoUrl ? (
-                    <motion.div
-                      className="about-logo-frame"
-                      initial={{ opacity: 0, scale: 0.85 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.8, delay: 0.2, ease }}
+              <span className="section-mini-label">ABOUT US</span>
+              <h2 className="about-col-heading">Who We Are</h2>
+              <div className="about-gold-underline" />
+
+              {/* IQAC-style "Continue Reading" slider for the whole text */}
+              <div className="kit-slider-panel">
+                <div className="kit-slider-first">
+                  <div className="kit-slider-first-inner">
+                    <p className="about-para">{aboutPreview}</p>
+                  </div>
+
+                  {aboutRest && !aboutExpanded && (
+                    <motion.button
+                      className="kit-slider-trigger"
+                      onClick={() => setAboutExpanded(true)}
+                      whileHover={{ x: 4, transition: { duration: 0.2 } }}
+                      whileTap={{ scale: 0.97 }}
                     >
-                      <img src={logoUrl} alt="College Logo" />
-                    </motion.div>
-                  ) : (
-                    <div className="about-logo-frame about-logo-placeholder">
-                      <span>KIT</span>
-                    </div>
+                      <span>Continue Reading</span>
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                      </svg>
+                    </motion.button>
                   )}
                 </div>
+
+                <AnimatePresence>
+                  {aboutExpanded && (
+                    <motion.div
+                      className="kit-slider-expanded"
+                      initial={{ x: "100%", opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      exit={{ x: "100%", opacity: 0 }}
+                      transition={{
+                        x: { duration: 0.65, ease },
+                        opacity: { duration: 0.4, ease: "easeOut" },
+                      }}
+                    >
+                      <div className="kit-slider-expanded-header">
+                        <span className="kit-slider-expanded-label">
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            style={{ opacity: 0.5 }}
+                          >
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                          </svg>
+                          Continue reading about KIT
+                        </span>
+                        <button
+                          className="kit-slider-close-btn"
+                          onClick={() => setAboutExpanded(false)}
+                          aria-label="Collapse"
+                        >
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M19 12H5M12 19l-7-7 7-7" />
+                          </svg>
+                        </button>
+                      </div>
+                      <div className="kit-slider-expanded-body">
+                        {aboutPreview && (
+                          <p className="about-para">{aboutPreview}</p>
+                        )}
+                        {aboutRest
+                          .split(/\n+/)
+                          .filter(Boolean)
+                          .map((para, i) => (
+                            <motion.p
+                              key={i}
+                              className="about-para"
+                              initial={{ opacity: 0, x: 30 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{
+                                duration: 0.45,
+                                delay: 0.15 + i * 0.08,
+                                ease,
+                              }}
+                            >
+                              {para}
+                            </motion.p>
+                          ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
-              {/* Row 2: Paragraph 2 full width */}
-              {para2 && (
-                <div className="about-row-full">
-                  <p className="about-para">{para2}</p>
-                </div>
-              )}
+              {/* Logo centered below the text */}
+              <div className="about-logo-col">
+                {logoUrl ? (
+                  <motion.div
+                    className="about-logo-frame"
+                    initial={{ opacity: 0, scale: 0.85 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, delay: 0.2, ease }}
+                  >
+                    <img src={logoUrl} alt="College Logo" />
+                  </motion.div>
+                ) : (
+                  <div className="about-logo-frame about-logo-placeholder">
+                    <span>KIT</span>
+                  </div>
+                )}
+              </div>
             </motion.section>
           )}
 

@@ -968,3 +968,56 @@
     font-size: 12px;
   }
 }
+
+/* ─── Mobile / Tablet Responsive (additions) ─── */
+@media (max-width: 768px) {
+  .se-table {
+    min-width: 640px;
+  }
+
+  .se-cell-contact span {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 640px) {
+  .se-search input,
+  .se-field input[type="text"],
+  .se-field textarea,
+  .se-select,
+  .se-pagination-size {
+    font-size: 14px;
+  }
+
+  .se-toolbar {
+    padding: 12px 14px;
+  }
+
+  .se-modal-header {
+    padding: 16px;
+    padding-right: 48px;
+  }
+
+  .se-modal-body {
+    padding: 16px;
+  }
+
+  .se-modal-footer {
+    padding: 12px 16px;
+  }
+
+  .se-modal-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .se-modal-overlay {
+    padding: 8px;
+  }
+
+  .se-modal {
+    max-height: calc(100vh - 16px);
+  }
+}

@@ -203,3 +203,18 @@
     justify-content: center;
   }
 }
+
+@media (max-width: 380px) {
+  .download-btn,
+  .btn-skew {
+    padding: 10px 14px;
+    font-size: 0.78rem;
+    min-height: 38px;
+  }
+
+  .download-btn-docs svg,
+  .btn-skew svg {
+    width: 14px;
+    height: 14px;
+  }
+}

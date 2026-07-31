@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
 import {
-  HiOutlineHome,
   HiOutlineSquares2X2,
   HiOutlineUser,
   HiOutlineBookOpen,
@@ -31,7 +30,6 @@ import "../StudentPortal.css";
 const examsUrl = `${config.BASE_URL}/api/exams?populate=*`;
 
 const tabs = [
-  { key: "home", label: "Home", icon: HiOutlineHome, path: "/" },
   { key: "dashboard", label: "Dashboard", icon: HiOutlineSquares2X2 },
   { key: "info", label: "My Info", icon: HiOutlineUser },
   { key: "pay-fees", label: "Pay Fees", icon: HiOutlineCurrencyRupee },

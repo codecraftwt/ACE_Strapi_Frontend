@@ -1347,3 +1347,91 @@
   outline: 2px solid #3b82f6;
   outline-offset: 2px;
 }
+
+/* ==========================================================
+   RESPONSIVE — TABLET (ADDITIVE)
+   ========================================================== */
+
+@media (max-width: 992px) {
+  .sy-table-desktop {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sy-table {
+    min-width: 640px;
+  }
+}
+
+/* ==========================================================
+   RESPONSIVE — MOBILE (ADDITIVE)
+   ========================================================== */
+
+@media (max-width: 480px) {
+  .sy-summary-card {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .sy-summary-card-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .sy-sem-tabs-wrap {
+    padding: 4px;
+  }
+
+  .sy-sem-tab {
+    min-width: 96px;
+    padding: 8px 10px;
+  }
+
+  .sy-doc-card-actions {
+    flex-wrap: wrap;
+  }
+
+  .sy-doc-card-actions .sy-btn {
+    min-width: 0;
+  }
+
+  .sy-doc-card-title,
+  .sy-doc-card-desc {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .sy-academic-course,
+  .sy-academic-dept {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .sy-state-card {
+    padding: 56px 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .sy-sem-tab {
+    min-width: 88px;
+    padding: 7px 8px;
+  }
+
+  .sy-sem-tab-name {
+    font-size: 12px;
+  }
+
+  .sy-mobile-card {
+    padding: 12px 14px;
+  }
+
+  .sy-mobile-name {
+    font-size: 13px;
+    margin-left: 0;
+  }
+
+  .sy-mobile-doc-actions {
+    margin-left: 0;
+  }
+}

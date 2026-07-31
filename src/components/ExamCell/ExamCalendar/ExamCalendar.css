@@ -721,3 +721,95 @@
     padding: 12px 14px;
   }
 }
+
+/* ═══════════════════════════════════════════
+   MOBILE/TABLET RESPONSIVE ADDITIONS
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .ecal-row-title {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 640px) {
+  .ecal-year-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+
+  .ecal-year-pill {
+    min-height: 36px;
+    flex-shrink: 0;
+  }
+
+  .ecal-page-btn {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .ecal-search-clear {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ecal-hero {
+    padding: 56px 16px 44px;
+  }
+
+  .ecal-hero-sub {
+    font-size: 0.95rem;
+  }
+
+  .ecal-container {
+    padding: 0 16px;
+  }
+
+  .ecal-section {
+    padding: 32px 0 56px;
+  }
+
+  .ecal-search {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .ecal-toolbar {
+    gap: 10px;
+  }
+
+  .ecal-table-row {
+    padding: 12px 14px;
+  }
+
+  .ecal-year-badge {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ecal-hero-title {
+    font-size: 1.55rem;
+  }
+
+  .ecal-tag {
+    font-size: 0.66rem;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+  }
+
+  .ecal-result-count {
+    font-size: 0.72rem;
+  }
+
+  .ecal-toolbar-right {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

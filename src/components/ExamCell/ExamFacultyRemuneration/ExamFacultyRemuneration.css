@@ -385,3 +385,77 @@
     justify-content: center;
   }
 }
+
+/* ═══════════════════════════════════════════
+   MOBILE/TABLET RESPONSIVE ADDITIONS
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .efr-card-title {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 640px) {
+  .efr-card-actions {
+    width: 100%;
+  }
+
+  .efr-card-actions .btn-skew,
+  .efr-card-actions .download-btn {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .efr-container {
+    padding: 0 16px;
+  }
+
+  .efr-content {
+    padding: 32px 0 56px;
+  }
+
+  .efr-section-header {
+    margin-bottom: 32px;
+  }
+
+  .efr-card-actions {
+    flex-direction: column;
+  }
+
+  .efr-card-actions .btn-skew,
+  .efr-card-actions .download-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .efr-card-inner {
+    padding: 16px 14px;
+  }
+
+  .efr-card-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .efr-hero-title {
+    font-size: 1.4rem;
+  }
+
+  .efr-tag {
+    letter-spacing: 4px;
+  }
+
+  .efr-hero-sub {
+    font-size: 0.85rem;
+  }
+
+  .efr-section-label {
+    letter-spacing: 3px;
+  }
+}

@@ -404,3 +404,63 @@ to{
 opacity:1;
 }
 }
+/* ==========================================================
+   RESPONSIVE — MASONRY GRID + SMALL PHONES
+========================================================== */
+@media(max-width:768px){
+.gallery-grid{
+column-count:2;
+column-gap:14px;
+padding:18px;
+}
+.gallery-card img{
+height:auto;
+max-height:300px;
+}
+}
+@media(max-width:480px){
+.gallery-container{
+padding:0 16px;
+}
+.gallery-slider{
+margin-top:36px;
+border-radius:18px;
+}
+.gallery-slide{
+height:220px;
+}
+.gallery-grid{
+column-count:1;
+column-gap:0;
+padding:12px;
+}
+.gallery-card img{
+max-height:260px;
+}
+.gallery-card-overlay svg{
+width:48px;
+height:48px;
+}
+.gallery-thumb-row{
+margin-top:20px;
+}
+.gallery-lightbox img{
+max-width:96vw;
+}
+.gallery-close{
+top:16px;
+right:16px;
+}
+}
+@media(max-width:380px){
+.gallery-slide{
+height:200px;
+}
+.gallery-thumb{
+width:64px;
+height:48px;
+}
+.gallery-card img{
+max-height:220px;
+}
+}

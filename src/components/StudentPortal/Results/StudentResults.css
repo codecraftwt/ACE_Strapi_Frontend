@@ -223,3 +223,37 @@
   border-color: rgba(248, 113, 113, 0.18);
   color: #f87171;
 }
+
+/* ==========================================================
+   RESPONSIVE — MOBILE (ADDITIVE)
+   ========================================================== */
+
+@media (max-width: 640px) {
+  .sr-seat-verify {
+    padding: 2rem 1.25rem;
+  }
+
+  .sr-seat-form {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .sr-seat-form input {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 14px;
+  }
+
+  .sr-seat-form .em-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .sr-seat-verify h3 {
+    font-size: 1rem;
+  }
+}

@@ -648,3 +648,15 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ─── Mobile / Tablet Responsive (additions) ─── */
+@media (max-width: 640px) {
+  .dp-field input[type="text"],
+  .dp-field textarea {
+    font-size: 14px;
+  }
+
+  .dp-photo-preview {
+    max-width: 100%;
+  }
+}

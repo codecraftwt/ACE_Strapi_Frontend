@@ -288,3 +288,50 @@
     font-size: 14px;
   }
 }
+
+@media (max-width: 640px) {
+  .td-eligibility {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 480px) {
+  .courses-heading {
+    gap: 12px;
+  }
+
+  .courses-heading-icon {
+    font-size: 30px;
+  }
+
+  .courses-title {
+    font-size: 24px;
+    overflow-wrap: anywhere;
+  }
+
+  .courses-subtitle {
+    font-size: 14px;
+  }
+
+  .courses-filter {
+    flex-wrap: wrap;
+  }
+
+  .courses-filter-clear {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 380px) {
+  .courses-table thead th,
+  .courses-table-row td {
+    padding: 10px 8px;
+  }
+
+  .td-badge {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+}

@@ -111,6 +111,9 @@ ul {
   max-width: 1280px !important;
   padding-left: 24px !important;
   padding-right: 24px !important;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 section {
@@ -120,4 +123,34 @@ section {
 ::selection {
   background: var(--primary);
   color: #fff;
+}
+
+/* ==========================================================
+   RESPONSIVE HEADINGS
+   ========================================================== */
+@media (max-width: 992px) {
+  h1 { font-size: var(--text-hero); }
+  h2 { font-size: var(--text-page); }
+  h3 { font-size: var(--text-section); }
+  h4 { font-size: var(--text-sub); }
+  h5 { font-size: var(--text-card); }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* ==========================================================
+   BASE RESPONSIVE HELPERS
+   Keep scroll areas smooth on touch devices.
+   ========================================================== */
+@media (max-width: 768px) {
+  [class*="-table-wrapper"],
+  [class*="-table-wrap"],
+  .table-responsive {
+    -webkit-overflow-scrolling: touch;
+  }
 }

@@ -1710,3 +1710,86 @@
     padding-bottom: 4px;
   }
 }
+
+/* ─── Mobile / Tablet Responsive (additions) ─── */
+@media (max-width: 992px) {
+  .sm-table {
+    min-width: 680px;
+  }
+
+  .sm-view-table {
+    min-width: 480px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sm-search input,
+  .sm-course-filter select,
+  .sm-field input[type="text"],
+  .sm-field input[type="date"],
+  .sm-field input[type="email"],
+  .sm-field select,
+  .sm-field textarea,
+  .sm-subject-input,
+  .sm-subject-code,
+  .sm-subject-credits {
+    font-size: 14px;
+  }
+
+  .sm-btn-create {
+    width: 100%;
+  }
+
+  .sm-filter-pill {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sm-modal-header {
+    padding: 16px;
+  }
+
+  .sm-modal-body {
+    padding: 16px;
+  }
+
+  .sm-modal-footer {
+    padding: 12px 16px;
+  }
+
+  .sm-modal-footer .sm-btn,
+  .sm-drawer-footer .sm-btn {
+    flex: 1;
+  }
+
+  .sm-drawer-header {
+    padding: 16px;
+  }
+
+  .sm-drawer-body {
+    padding: 16px;
+  }
+
+  .sm-drawer-footer {
+    padding: 12px 16px;
+  }
+
+  .sm-view-doc span {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 480px) {
+  .sm-modal-overlay {
+    padding: 8px;
+  }
+
+  .sm-modal {
+    max-height: 92vh;
+  }
+
+  .sm-action-btn {
+    width: 36px;
+    height: 36px;
+  }
+}

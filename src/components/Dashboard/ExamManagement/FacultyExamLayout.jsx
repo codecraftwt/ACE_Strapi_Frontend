@@ -19,7 +19,6 @@ export default function FacultyExamLayout() {
 
   const [collegeData, setCollegeData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const initializeExamLayout = async () => {
@@ -151,8 +150,6 @@ export default function FacultyExamLayout() {
   };
 
   const handleTabClick = (key) => {
-    setMobileOpen(false);
-
     if (key === "exams") {
       navigate("/dashboard/exams");
       return;
@@ -233,8 +230,6 @@ export default function FacultyExamLayout() {
         );
         navigate("/dashboard");
       }}
-      mobileOpen={mobileOpen}
-      onCloseMobile={() => setMobileOpen(false)}
     >
       <Outlet context={{ faculty }} />
     </DashboardLayout>

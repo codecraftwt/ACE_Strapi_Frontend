@@ -48,3 +48,18 @@
     font-size: 16px;
   }
 }
+
+@media (max-width: 480px) {
+  .section-heading {
+    margin-bottom: 32px;
+  }
+
+  .section-heading__title {
+    font-size: 26px;
+    overflow-wrap: anywhere;
+  }
+
+  .section-heading__subtitle {
+    font-size: 15px;
+  }
+}

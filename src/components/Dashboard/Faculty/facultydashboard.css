@@ -167,3 +167,29 @@
     padding: 22px 20px;
   }
 }
+
+/* ─── Mobile / Tablet Responsive (additions) ─── */
+@media (max-width: 480px) {
+  .fdg-wrap {
+    gap: 24px;
+  }
+
+  .fdg-hero {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .fdg-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .fdg-card-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .fdg-card-label {
+    font-size: 16px;
+  }
+}

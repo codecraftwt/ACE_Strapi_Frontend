@@ -248,109 +248,10 @@
       transform: translateX(0);
     }
   }
-
-  .fd-mobile-bottom-nav {
-    position: fixed;
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    height: 64px;
-    z-index: 999;
-    padding: 5px;
-    border-radius: 14px;
-    background: linear-gradient(180deg, #0F2D52, #153E75);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    display: grid;
-    gap: 2px;
-  }
-
-  .fd-mobile-nav-item {
-    min-width: 0;
-    border: none;
-    border-radius: 10px;
-    background: transparent;
-    color: rgba(255, 255, 255, 0.6);
-    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-    font-size: 10px;
-    font-weight: 500;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    transition: background 300ms ease, color 300ms ease;
-  }
-
-  .fd-mobile-nav-item svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  .fd-mobile-nav-item span {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
-  }
-
-  .fd-mobile-nav-item.is-active {
-    background: linear-gradient(90deg, #FF8C32, #F97316);
-    color: #FFFFFF;
-    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
-  }
-
-  .fd-mobile-nav-item.logout {
-    color: #FB923C;
-  }
-
-  .fd-mobile-nav-item.logout:hover {
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .fd-mobile-bell-badge {
-    position: absolute;
-    top: -2px;
-    right: -2px;
-    min-width: 14px;
-    height: 14px;
-    padding: 0 3px;
-    border-radius: 7px;
-    background: #ef4444;
-    color: #fff;
-    font-size: 8px;
-    font-weight: 700;
-    line-height: 14px;
-    text-align: center;
-    border: 1.5px solid #0F2D52;
-  }
 }
 
 @media (max-width: 420px) {
   .fd-sidebar.mobile-open {
     width: 260px;
-  }
-
-  .fd-mobile-bottom-nav {
-    left: 8px;
-    right: 8px;
-    bottom: 8px;
-    height: 60px;
-    padding: 4px;
-  }
-
-  .fd-mobile-nav-item {
-    font-size: 9px;
-  }
-
-  .fd-mobile-nav-item svg {
-    width: 16px;
-    height: 16px;
-  }
-}
-
-@media (min-width: 769px) {
-  .fd-mobile-bottom-nav {
-    display: none;
   }
 }

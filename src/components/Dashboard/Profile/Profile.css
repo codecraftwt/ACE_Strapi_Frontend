@@ -123,3 +123,19 @@
     min-width: auto;
   }
 }
+
+/* ─── Mobile / Tablet Responsive (additions) ─── */
+@media (max-width: 640px) {
+  .fd-profile-page h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .fd-profile-card-header {
+    padding: 16px;
+  }
+
+  .fd-profile-card-body {
+    padding: 16px;
+  }
+}

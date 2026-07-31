@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
 import "./DashboardLayout.css";
@@ -12,11 +13,11 @@ export default function DashboardLayout({
   photoUrl,
   onViewProfile,
   onViewNotifications,
-  mobileOpen,
-  onCloseMobile,
   studentExams,
   role,
 }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
     <div className="dashboard-layout fd-section">
       <Sidebar
@@ -25,7 +26,7 @@ export default function DashboardLayout({
         onTabClick={onTabClick}
         onLogout={onLogout}
         mobileOpen={mobileOpen}
-        onCloseMobile={onCloseMobile}
+        onCloseMobile={() => setMobileOpen(false)}
         studentExams={studentExams}
       />
 
@@ -38,6 +39,7 @@ export default function DashboardLayout({
           onLogout={onLogout}
           studentExams={studentExams}
           role={role}
+          onOpenMobile={() => setMobileOpen(true)}
         />
 
         <main className="page-content">

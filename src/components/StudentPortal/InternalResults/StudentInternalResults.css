@@ -807,3 +807,91 @@
 [data-theme="dark"] .sir-card-actions {
   border-color: var(--fd-border, rgba(148, 163, 184, 0.06));
 }
+
+/* ==========================================================
+   RESPONSIVE — MOBILE / TABLET (ADDITIVE)
+   ========================================================== */
+
+@media (max-width: 640px) {
+  .sir-overlay {
+    padding: 10px;
+  }
+
+  .sir-preview-modal {
+    height: 94vh;
+  }
+
+  .sir-preview-header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .sir-preview-header-left {
+    min-width: 0;
+  }
+
+  .sir-preview-header-left span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .sir-preview-header-right {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .sir-card-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sir-notification {
+    align-items: flex-start;
+  }
+
+  .sir-info-value {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .sir-subject-header {
+    display: none;
+  }
+
+  .sir-subject-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    padding: 0.65rem;
+  }
+
+  .sir-subject-row span {
+    font-size: 0.72rem;
+  }
+
+  .sir-subject-name {
+    width: 100%;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .sir-btn {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .sir-section-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sir-stat-card {
+    padding: 0.75rem 0.85rem;
+  }
+}

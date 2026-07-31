@@ -1,6 +1,7 @@
 import { useLocation } from "react-router-dom";
 import {
   HiOutlineMagnifyingGlass,
+  HiOutlineBars3,
   HiOutlineBell,
   HiOutlineArrowRightOnRectangle,
   HiOutlineChevronDown,
@@ -60,6 +61,7 @@ export default function Topbar({
   onLogout,
   studentExams,
   role,
+  onOpenMobile,
 }) {
   const location = useLocation();
   const examCount = studentExams?.length || 0;
@@ -68,6 +70,15 @@ export default function Topbar({
   return (
     <header className="fd-topbar">
       <div className="fd-topbar-left">
+        <button
+          type="button"
+          className="fd-topbar-menu-btn"
+          onClick={onOpenMobile}
+          aria-label="Open menu"
+        >
+          <HiOutlineBars3 />
+        </button>
+
         <div className="fd-topbar-page-info">
           <h1 className="fd-topbar-page-title">{title}</h1>
           {description && (

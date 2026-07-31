@@ -363,3 +363,64 @@
     padding: 22px 18px;
   }
 }
+
+/* ═══════════════════════════════════════════
+   MOBILE/TABLET RESPONSIVE ADDITIONS
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .eoq-card-title {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .eoq-card-inner .btn-skew {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .eoq-card-inner .btn-skew {
+    min-height: 40px;
+  }
+
+  .eoq-card-sub {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 480px) {
+  .eoq-container {
+    padding: 0 16px;
+  }
+
+  .eoq-content {
+    padding: 40px 0 56px;
+  }
+
+  .eoq-card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .eoq-hero-title {
+    font-size: 1.4rem;
+  }
+
+  .eoq-tag {
+    letter-spacing: 4px;
+  }
+
+  .eoq-hero-sub {
+    font-size: 0.85rem;
+  }
+
+  .eoq-card-inner {
+    padding: 20px 16px;
+  }
+}

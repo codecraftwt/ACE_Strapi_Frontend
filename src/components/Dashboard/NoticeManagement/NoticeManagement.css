@@ -1233,3 +1233,84 @@
 }
 
 [data-theme="dark"] .nm-attach { color: #94A3B8; }
+
+/* ─── Mobile / Tablet Responsive ─── */
+@media (max-width: 992px) {
+  .nm-table {
+    min-width: 560px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nm-field input[type="text"],
+  .nm-field input[type="date"],
+  .nm-field select,
+  .nm-field textarea,
+  .nm-search input {
+    font-size: 14px;
+  }
+  .nm-btn-create {
+    width: 100%;
+  }
+  .nm-modal-body {
+    padding: 16px;
+  }
+  .nm-modal-footer,
+  .nm-letter-actions {
+    padding: 12px 16px;
+  }
+  .nm-letter {
+    padding: 0 16px 20px;
+  }
+  .nm-modal-footer .nm-btn,
+  .nm-letter-actions .nm-btn,
+  .nm-drawer-footer .nm-btn {
+    flex: 1;
+  }
+  .nm-toolbar {
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nm-modal-overlay {
+    padding: 10px;
+  }
+  .nm-modal {
+    max-height: 92vh;
+  }
+  .nm-modal-header {
+    padding: 16px;
+  }
+  .nm-action-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .nm-drawer-header {
+    padding: 14px 16px;
+  }
+  .nm-drawer-body {
+    padding: 16px;
+  }
+  .nm-drawer-footer {
+    padding: 12px 16px;
+  }
+  .nm-letter-header {
+    gap: 10px;
+  }
+  .nm-letter-college-name {
+    font-size: 14px;
+  }
+  .nm-letter-pdf {
+    height: 260px;
+  }
+  .nm-attach {
+    overflow-wrap: anywhere;
+  }
+  .nm-subtitle {
+    font-size: 12.5px;
+  }
+  .nm-count {
+    width: 100%;
+  }
+}

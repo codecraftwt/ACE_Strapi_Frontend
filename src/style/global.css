@@ -81,13 +81,50 @@
   padding: 100px 0;
 }
 
+/* ==========================================================
+   RESPONSIVE TYPE SCALE
+   ========================================================== */
+@media (max-width: 1400px) {
+  :root {
+    --text-hero: 44px;
+    --text-page: 38px;
+    --text-section: 30px;
+  }
+}
+
+@media (max-width: 992px) {
+  :root {
+    --text-hero: 36px;
+    --text-page: 32px;
+    --text-section: 27px;
+    --text-sub: 20px;
+  }
+}
+
 @media (max-width: 768px) {
   :root {
+    --text-hero: 30px;
+    --text-page: 26px;
+    --text-section: 23px;
+    --text-sub: 19px;
+    --text-card: 17px;
+    --text-body: 15px;
     --section-padding: 60px;
     --nav-height: 64px;
   }
 
   section {
     padding: 60px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --text-hero: 26px;
+    --text-page: 23px;
+    --text-section: 21px;
+    --text-sub: 17px;
+    --text-card: 16px;
+    --text-body: 15px;
   }
 }

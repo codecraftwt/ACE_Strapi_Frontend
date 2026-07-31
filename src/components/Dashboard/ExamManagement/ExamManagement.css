@@ -3448,3 +3448,101 @@
     font-size: 0.55rem;
   }
 }
+
+/* ── Responsive Additions ── */
+@media (max-width: 1024px) {
+  .em-table {
+    min-width: 900px;
+  }
+}
+
+@media (max-width: 768px) {
+  .filter-group select,
+  .filter-group input,
+  .em-search-bar input {
+    font-size: 14px;
+  }
+
+  .em-card-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .em-card-body {
+    padding: 1rem;
+  }
+
+  .em-empty-state {
+    padding: 2.25rem 1.25rem;
+  }
+
+  .em-empty-state h3 {
+    font-size: 1rem;
+  }
+
+  .em-table th,
+  .em-table td {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .em-modal-overlay {
+    padding: 12px;
+  }
+
+  .em-modal {
+    max-width: 100%;
+    max-height: 92vh;
+  }
+
+  .em-stats {
+    gap: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .em-header-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .em-header-text h2 {
+    font-size: 1.15rem;
+  }
+
+  .em-modal-header,
+  .em-modal-body,
+  .em-modal-footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .em-modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .em-modal-footer .em-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .em-badge,
+  .em-subject-tag {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .em-btn {
+    padding: 0 12px;
+  }
+
+  .em-filter-grid {
+    gap: 0.75rem;
+  }
+
+  .em-stat-card {
+    padding: 0.7rem 0.85rem;
+  }
+}

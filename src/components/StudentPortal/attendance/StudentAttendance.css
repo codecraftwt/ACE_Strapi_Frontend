@@ -698,3 +698,87 @@
   border-color: #92400e;
   color: #fbbf24;
 }
+
+/* ==========================================================
+   RESPONSIVE — MOBILE / TABLET (ADDITIVE)
+   ========================================================== */
+
+@media (max-width: 640px) {
+  .att-popup-overlay {
+    padding: 10px;
+  }
+
+  .att-popup {
+    max-width: 100%;
+    max-height: 92vh;
+  }
+
+  .att-popup-header {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 1rem 1rem 0;
+  }
+
+  .att-popup-header-right {
+    gap: 0.5rem;
+  }
+
+  .att-legend {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem 0;
+  }
+
+  .att-month-stats-row {
+    flex-wrap: wrap;
+  }
+
+  .att-popup-months {
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .att-calendar {
+    padding: 0.75rem 0.75rem 1rem;
+  }
+
+  .att-cal-cell {
+    min-height: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-attendance {
+    padding: 1rem;
+  }
+
+  .att-overall-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .att-month-name {
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .att-month-header {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .att-nav-btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 380px) {
+  .att-cal-cell,
+  .att-cal-cell .att-cal-day {
+    font-size: 0.68rem;
+  }
+
+  .att-cal-dow {
+    font-size: 0.6rem;
+  }
+}

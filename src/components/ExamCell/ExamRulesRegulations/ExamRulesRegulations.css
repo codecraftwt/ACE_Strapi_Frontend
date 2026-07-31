@@ -426,3 +426,66 @@
     font-size: 1.3rem;
   }
 }
+
+/* ═══════════════════════════════════════════
+   MOBILE/TABLET RESPONSIVE ADDITIONS
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .err-doc-title,
+  .err-doc-sub {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 640px) {
+  .err-doc-actions .btn-skew,
+  .err-doc-actions .download-btn {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .err-container {
+    padding: 0 16px;
+  }
+
+  .err-content {
+    padding: 32px 0 56px;
+  }
+
+  .err-section-header {
+    margin-bottom: 32px;
+  }
+
+  .err-doc-inner {
+    padding: 20px 16px;
+  }
+
+  .err-doc-actions .btn-skew,
+  .err-doc-actions .download-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .err-doc-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .err-hero-title {
+    font-size: 1.4rem;
+  }
+
+  .err-tag {
+    letter-spacing: 4px;
+  }
+
+  .err-hero-sub {
+    font-size: 0.85rem;
+  }
+}

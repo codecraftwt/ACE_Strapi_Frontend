@@ -1,6 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import {
-  HiOutlineArrowRightOnRectangle,
   HiOutlineXMark,
   HiOutlineBell,
   HiOutlineHome,
@@ -32,7 +31,6 @@ export default function Sidebar({
 }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const examCount = studentExams?.length || 0;
 
   const derivedActive = getActiveKeyFromPath(location.pathname, tabs);
   const currentActive = derivedActive || activeTab;
@@ -115,59 +113,6 @@ export default function Sidebar({
           </div>
         </div>
       </aside>
-
-      <nav
-        className="fd-mobile-bottom-nav"
-        style={{ gridTemplateColumns: `repeat(${tabs.length + (studentExams !== undefined ? 2 : 1) + 1}, 1fr)` }}
-      >
-        <button
-          type="button"
-          className={`fd-mobile-nav-item ${location.pathname === "/" ? "is-active" : ""}`}
-          onClick={() => navigate("/")}
-        >
-          <HiOutlineHome />
-          <span>Home</span>
-        </button>
-
-        {studentExams !== undefined && (
-          <button
-            type="button"
-            className={`fd-mobile-nav-item ${currentActive === "notifications" ? "is-active" : ""}`}
-            onClick={() => onTabClick("notifications")}
-            style={{ position: "relative" }}
-          >
-            <HiOutlineBell />
-            {examCount > 0 && <span className="fd-mobile-bell-badge">{examCount}</span>}
-            <span>Alerts</span>
-          </button>
-        )}
-
-        {tabs.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = currentActive === tab.key;
-
-          return (
-            <button
-              type="button"
-              key={tab.key}
-              className={`fd-mobile-nav-item ${isActive ? "is-active" : ""}`}
-              onClick={() => onTabClick(tab.key, tab.path)}
-            >
-              <Icon />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
-
-        <button
-          type="button"
-          className="fd-mobile-nav-item logout"
-          onClick={onLogout}
-        >
-          <HiOutlineArrowRightOnRectangle />
-          <span>Logout</span>
-        </button>
-      </nav>
     </>
   );
 }

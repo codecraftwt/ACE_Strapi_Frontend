@@ -475,3 +475,55 @@
     height: 200px;
   }
 }
+
+/* ===== Responsive — Small Phones ===== */
+@media (max-width: 480px) {
+  .newsevents-card {
+    width: 210px;
+    min-width: 210px;
+  }
+
+  .newsevents-card-img {
+    height: 130px;
+  }
+
+  .newsevents-card-body {
+    padding: 12px 14px;
+  }
+
+  .newsevents-card-body h4 {
+    font-size: 13px;
+  }
+
+  .newsevents-card-body p {
+    font-size: 12px;
+  }
+
+  .newsevents-readmore {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .newsevents-modal-img {
+    height: 170px;
+  }
+}
+
+@media (max-width: 380px) {
+  .newsevents-card {
+    width: 185px;
+    min-width: 185px;
+  }
+
+  .newsevents-card-img {
+    height: 110px;
+  }
+
+  .newsevents-track {
+    gap: 10px;
+  }
+
+  .newsevents-row-header {
+    font-size: 16px;
+  }
+}

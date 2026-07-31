@@ -715,3 +715,83 @@
   background: rgba(255, 255, 255, 0.03);
   color: #94a3b8;
 }
+
+/* ==========================================================
+   RESPONSIVE — MOBILE / TABLET (ADDITIVE)
+   ========================================================== */
+
+@media (max-width: 640px) {
+  .sn-overlay {
+    padding: 12px;
+  }
+
+  .sn-detail {
+    max-width: 100%;
+    max-height: 92vh;
+  }
+
+  .sn-detail-header {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 16px 12px;
+  }
+
+  .sn-detail-body {
+    padding: 14px 16px 18px;
+  }
+
+  .sn-detail-field {
+    min-width: 0;
+  }
+
+  .sn-detail-value {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 480px) {
+  .sn-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .sn-filters {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+
+  .sn-filter-btn {
+    flex-shrink: 0;
+    padding: 8px 14px;
+  }
+
+  .sn-card-title {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .sn-detail-subject-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sn-detail-subject-info {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .sn-detail-subject-name {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .sn-detail-schedule-item > div > strong {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}

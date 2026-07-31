@@ -536,3 +536,112 @@
   border-color: rgba(148, 163, 184, 0.22);
   color: #E2E8F0;
 }
+
+/* ── Responsive Additions ── */
+@media (max-width: 1024px) {
+  .fs-table {
+    min-width: 1080px;
+  }
+}
+
+@media (max-width: 768px) {
+  .fs-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .fs-header > div:last-child {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .fs-header > div:last-child .fs-btn {
+    flex: 1 1 auto;
+  }
+
+  .fs-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fs-filter-group select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .fs-filter-info {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+
+  .fs-form-group input,
+  .fs-form-group select {
+    font-size: 14px;
+  }
+
+  .fs-empty {
+    padding: 2.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .fs-modal-overlay {
+    padding: 10px;
+  }
+
+  .fs-modal {
+    max-width: 100%;
+    max-height: 92vh;
+  }
+
+  .fs-table th,
+  .fs-table td {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fs-header h2 {
+    font-size: 20px;
+  }
+
+  .fs-modal-header,
+  .fs-modal-body {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .fs-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fs-form-actions .fs-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .fs-pagination {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .fs-pagination .fs-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .fs-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .fs-header > div:last-child {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

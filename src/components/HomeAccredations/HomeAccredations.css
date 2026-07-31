@@ -373,3 +373,33 @@
         transform: scale(.55);
     }
 }
+
+@media(max-width: 480px) {
+    .recognition-container {
+        padding: 0 16px;
+    }
+
+    .recognition-header h2 {
+        font-size: 26px;
+        overflow-wrap: anywhere;
+    }
+
+    .recognition-header p {
+        font-size: 13px;
+    }
+
+    .recognition-header span {
+        padding: 6px 18px;
+        font-size: 10px;
+    }
+}
+
+@media(max-width: 380px) {
+    .orbit-system {
+        transform: scale(.45);
+    }
+
+    .recognition-header h2 {
+        font-size: 23px;
+    }
+}

@@ -906,3 +906,170 @@
     border-radius: 14px;
   }
 }
+
+/* ═══════════════════════════════════════════
+   MOBILE/TABLET RESPONSIVE ADDITIONS
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .ec-slider-head {
+    flex-wrap: wrap;
+  }
+
+  .ec-slider-title {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .ec-slider-text {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .ec-gallery-item--horizontal .ec-gallery-glass {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ec-dean-photo-frame {
+    width: min(160px, 100%);
+  }
+
+  .ec-dean-name,
+  .ec-dean-designation {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .ec-slider-btn {
+    min-height: 38px;
+  }
+
+  .ec-slider-controls {
+    gap: 8px;
+  }
+
+  .ec-gallery-item--vertical .ec-gallery-glass {
+    min-height: 240px;
+  }
+
+  .ec-team-name,
+  .ec-team-desig {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 480px) {
+  .ec-hero {
+    padding: 56px 16px 44px;
+  }
+
+  .ec-hero-sub {
+    font-size: 0.95rem;
+  }
+
+  .ec-container {
+    padding: 0 16px;
+  }
+
+  .ec-about-section {
+    padding: 44px 0 0;
+  }
+
+  .ec-about-card {
+    border-radius: 16px;
+  }
+
+  .ec-dean-photo-wrap {
+    padding: 24px 16px;
+  }
+
+  .ec-slider-side {
+    padding: 22px 16px;
+  }
+
+  .ec-slider-head {
+    gap: 10px;
+  }
+
+  .ec-slider-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .ec-gallery-section {
+    padding: 48px 0 0;
+  }
+
+  .ec-section-head {
+    margin-bottom: 32px;
+  }
+
+  .ec-section-title {
+    font-size: 1.5rem;
+  }
+
+  .ec-section-sub {
+    font-size: 0.88rem;
+  }
+
+  .ec-gallery-grid {
+    gap: 14px;
+  }
+
+  .ec-gallery-item--vertical .ec-gallery-glass {
+    min-height: 220px;
+  }
+
+  .ec-gallery-item--horizontal .ec-gallery-glass {
+    min-height: 200px;
+  }
+
+  .ec-lightbox {
+    padding: 20px;
+  }
+
+  .ec-lightbox-img {
+    max-width: 96vw;
+    max-height: 82vh;
+  }
+
+  .ec-lightbox-close {
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .ec-team-section {
+    padding: 44px 0 60px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ec-hero-title {
+    font-size: 1.55rem;
+  }
+
+  .ec-tag {
+    font-size: 0.66rem;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+  }
+
+  .ec-slider-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .ec-slider-btn {
+    white-space: normal;
+  }
+
+  .ec-team-grid {
+    max-width: 280px;
+  }
+}

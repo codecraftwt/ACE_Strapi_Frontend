@@ -13,7 +13,6 @@ export default function FacultyLayout() {
   const [faculty, setFaculty] = useState(null);
   const [collegeData, setCollegeData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const jwt = localStorage.getItem("jwt");
@@ -92,7 +91,6 @@ export default function FacultyLayout() {
   const isHOD = rawDesig === "hod";
 
   const handleTabClick = (key, path) => {
-    setMobileOpen(false);
     if (isHOD) {
       if (key === "exams") {
         navigate("/dashboard/exams");
@@ -156,8 +154,6 @@ export default function FacultyLayout() {
           navigate("/dashboard/profile");
         }
       }}
-      mobileOpen={mobileOpen}
-      onCloseMobile={() => setMobileOpen(false)}
     >
       <Outlet context={{ faculty, collegeData }} />
     </DashboardLayout>

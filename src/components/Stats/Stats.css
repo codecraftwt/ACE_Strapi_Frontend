@@ -283,43 +283,238 @@
     margin: 0 12px;
     color: #f97316;
 }
-
 @media(max-width:900px) {
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
 
     .stats-header h2 {
         font-size: 34px;
     }
 
     .stats-connect-lines {
-        width: 85%;
+        width: 90%;
+        height: 70px;
+    }
+
+    /* Keep desktop layout */
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    .stat-item {
+        padding: 20px 10px;
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+
+    .stat-item h3 {
+        font-size: 10px;
+    }
+
+    .stat-item p {
+        font-size: 10px;
     }
 }
 
-@media(max-width:600px) {
-    .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
+
+@media(max-width:768px) {
+
+    .stats-container {
+        padding: 0 15px;
     }
 
-    .stats-section {
-        padding: 60px 0;
+    .stats-header h2 {
+        font-size: 30px;
     }
 
+    .stats-header p {
+        font-size: 14px;
+    }
+
+
+    /* Scale legacy circle only */
     .legacy-circle {
-        width: 150px;
-        height: 150px;
+        width: 140px;
+        height: 140px;
         border-width: 8px;
     }
 
     .legacy-value {
-        font-size: 42px;
+        font-size: 38px;
     }
 
+    .legacy-circle span {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .legacy-circle small {
+        font-size: 10px;
+    }
+
+
+    /* Keep connecting lines */
     .stats-connect-lines {
-        width: 90%;
-        height: 40px;
+        width: 95%;
+        height: 55px;
+    }
+
+
+    /* Keep 4 columns like laptop */
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+
+    .stat-item {
+        padding: 16px 6px;
+        border-radius: 15px;
+    }
+
+
+    .stat-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+
+    .stat-number {
+        font-size: 20px;
+        margin-top: 10px;
+    }
+
+
+    .stat-item h3 {
+        font-size: 8px;
+        letter-spacing: .8px;
+    }
+
+
+    .stat-item p {
+        font-size: 8px;
+        line-height: 1.3;
+    }
+}
+
+
+@media(max-width:600px) {
+
+    .stats-section {
+        padding: 50px 0;
+    }
+
+
+    .stats-container {
+        padding: 0 10px;
+    }
+
+
+    .stats-header h2 {
+        font-size: 26px;
+    }
+
+
+    .legacy-circle {
+        width: 120px;
+        height: 120px;
+    }
+
+
+    .legacy-value {
+        font-size: 32px;
+    }
+
+
+    .stats-connect-lines {
+        height: 45px;
+    }
+
+
+    /* Two-column grid keeps the circle→lines→grid tree intact
+       while staying readable on mobile */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+
+    .stat-item {
+        padding: 18px 10px;
+    }
+
+
+    .stat-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+
+    .stat-number {
+        font-size: 22px;
+    }
+
+
+    .stat-item h3 {
+        font-size: 9px;
+    }
+
+
+    .stat-item p {
+        font-size: 9px;
+        line-height: 1.4;
+    }
+}
+
+
+@media(max-width:380px) {
+
+    .stats-header h2 {
+        font-size: 23px;
+    }
+
+
+    .stats-container {
+        padding: 0 8px;
+    }
+
+
+    .legacy-circle {
+        width: 100px;
+        height: 100px;
+    }
+
+
+    .legacy-value {
+        font-size: 25px;
+    }
+
+
+    .legacy-circle span {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+
+    .stat-item {
+        padding: 16px 8px;
+    }
+
+
+    .stat-number {
+        font-size: 18px;
+    }
+
+
+    .stat-item h3 {
+        font-size: 8px;
+    }
+
+
+    .stat-item p {
+        display: none;
     }
 }

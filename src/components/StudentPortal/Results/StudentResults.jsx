@@ -73,6 +73,12 @@ const pdfStyles = StyleSheet.create({
   },
   infoLabel: { fontSize: 6.5, fontWeight: "bold", fontFamily: "Helvetica-Bold", color: "#8892a4", textTransform: "uppercase", letterSpacing: 0.8 },
   infoValue: { fontSize: 9.5, color: PRIMARY, marginTop: 1, fontWeight: "bold", fontFamily: "Helvetica-Bold" },
+  photoBox: {
+    width: 65, height: 75, borderWidth: 0.5, borderColor: BORDER, borderStyle: "solid",
+    display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden",
+  },
+  photo: { width: 65, height: 75, objectFit: "cover" },
+  photoPlaceholder: { fontSize: 6.5, color: SECONDARY, textAlign: "center" },
   section: { marginBottom: 10 },
   sectionTitle: {
     fontSize: 8.5, fontWeight: "bold", fontFamily: "Helvetica-Bold", color: WHITE,
@@ -115,6 +121,7 @@ function ResultPDF({ result, student, logoUrl, examType, hallTicket }) {
   const overallResult = subjectResults.every((s) => s.resultResult === "Pass") ? "Pass" : "Fail";
   const seatNumber = hallTicket?.SeatNumber || student?.SeatNumber || "\u2014";
   const hallTicketNo = hallTicket?.hallTicketNo || "\u2014";
+  const photoUrl = student?.studentPhoto?.url ? `${config.BASE_URL}${student.studentPhoto.url}` : null;
 
   return (
     <Document>
@@ -153,38 +160,49 @@ function ResultPDF({ result, student, logoUrl, examType, hallTicket }) {
             <Text style={pdfStyles.title}>{examType || "Semester"} Result Card</Text>
           </View>
 
-          <View style={pdfStyles.infoGrid}>
-            <View style={pdfStyles.infoBox}>
-              <Text style={pdfStyles.infoLabel}>Student Name</Text>
-              <Text style={pdfStyles.infoValue}>{student?.fullName || "\u2014"}</Text>
+          <View style={{ flexDirection: "row", gap: 12 }}>
+            <View style={{ flex: 1 }}>
+              <View style={pdfStyles.infoGrid}>
+                <View style={pdfStyles.infoBox}>
+                  <Text style={pdfStyles.infoLabel}>Student Name</Text>
+                  <Text style={pdfStyles.infoValue}>{student?.fullName || "\u2014"}</Text>
+                </View>
+                <View style={pdfStyles.infoBox}>
+                  <Text style={pdfStyles.infoLabel}>Application ID</Text>
+                  <Text style={pdfStyles.infoValue}>{student?.applicationID || "\u2014"}</Text>
+                </View>
+                <View style={pdfStyles.infoBox}>
+                  <Text style={pdfStyles.infoLabel}>Hall Ticket No.</Text>
+                  <Text style={pdfStyles.infoValue}>{hallTicketNo}</Text>
+                </View>
+                <View style={pdfStyles.infoBox}>
+                  <Text style={pdfStyles.infoLabel}>Seat Number</Text>
+                  <Text style={pdfStyles.infoValue}>{seatNumber}</Text>
+                </View>
+                <View style={pdfStyles.infoBox}>
+                  <Text style={pdfStyles.infoLabel}>Exam Name</Text>
+                  <Text style={pdfStyles.infoValue}>{exam.examName || "\u2014"}</Text>
+                </View>
+                <View style={pdfStyles.infoBox}>
+                  <Text style={pdfStyles.infoLabel}>Semester</Text>
+                  <Text style={pdfStyles.infoValue}>{result.Semester || "\u2014"}</Text>
+                </View>
+                <View style={pdfStyles.infoBox}>
+                  <Text style={pdfStyles.infoLabel}>Department</Text>
+                  <Text style={pdfStyles.infoValue}>{result.department?.deptName || "\u2014"}</Text>
+                </View>
+                <View style={pdfStyles.infoBox}>
+                  <Text style={pdfStyles.infoLabel}>Course</Text>
+                  <Text style={pdfStyles.infoValue}>{result.course?.courseName || "\u2014"}</Text>
+                </View>
+              </View>
             </View>
-            <View style={pdfStyles.infoBox}>
-              <Text style={pdfStyles.infoLabel}>Application ID</Text>
-              <Text style={pdfStyles.infoValue}>{student?.applicationID || "\u2014"}</Text>
-            </View>
-            <View style={pdfStyles.infoBox}>
-              <Text style={pdfStyles.infoLabel}>Hall Ticket No.</Text>
-              <Text style={pdfStyles.infoValue}>{hallTicketNo}</Text>
-            </View>
-            <View style={pdfStyles.infoBox}>
-              <Text style={pdfStyles.infoLabel}>Seat Number</Text>
-              <Text style={pdfStyles.infoValue}>{seatNumber}</Text>
-            </View>
-            <View style={pdfStyles.infoBox}>
-              <Text style={pdfStyles.infoLabel}>Exam Name</Text>
-              <Text style={pdfStyles.infoValue}>{exam.examName || "\u2014"}</Text>
-            </View>
-            <View style={pdfStyles.infoBox}>
-              <Text style={pdfStyles.infoLabel}>Semester</Text>
-              <Text style={pdfStyles.infoValue}>{result.Semester || "\u2014"}</Text>
-            </View>
-            <View style={pdfStyles.infoBox}>
-              <Text style={pdfStyles.infoLabel}>Department</Text>
-              <Text style={pdfStyles.infoValue}>{result.department?.deptName || "\u2014"}</Text>
-            </View>
-            <View style={pdfStyles.infoBox}>
-              <Text style={pdfStyles.infoLabel}>Course</Text>
-              <Text style={pdfStyles.infoValue}>{result.course?.courseName || "\u2014"}</Text>
+            <View style={pdfStyles.photoBox}>
+              {photoUrl ? (
+                <Image src={photoUrl} style={pdfStyles.photo} />
+              ) : (
+                <Text style={pdfStyles.photoPlaceholder}>Student{"\n"}Photo</Text>
+              )}
             </View>
           </View>
 
@@ -328,10 +346,38 @@ export default function StudentResults({ student }) {
     return "sr-grade-average";
   };
 
-  const getHallTicketForResult = (result) => {
+  const findTicketForResult = (result) => {
     const examDocId = result.exam?.documentId;
-    return hallTickets.find((t) => t.exam?.documentId === examDocId) || null;
+    if (examDocId) {
+      const byExam = hallTickets.find((t) => t.exam?.documentId === examDocId);
+      if (byExam) return byExam;
+    }
+    const isSemesterExam =
+      (result.exam?.examTiype || "").toLowerCase().trim() === "semester exam";
+    if (isSemesterExam) {
+      const examName = (result.exam?.examName || "").trim().toLowerCase();
+      if (examName) {
+        const byName = hallTickets.find(
+          (t) => (t.exam?.examName || "").trim().toLowerCase() === examName
+        );
+        if (byName) {
+          console.log("[SeatVerify] hall ticket matched by exam name instead of documentId:", byName.documentId);
+          return byName;
+        }
+      }
+      const semester = result.Semester || "";
+      if (semester) {
+        const bySemester = hallTickets.find((t) => (t.exam?.Semester || "") === semester);
+        if (bySemester) {
+          console.log("[SeatVerify] hall ticket matched by semester instead of documentId:", bySemester.documentId);
+          return bySemester;
+        }
+      }
+    }
+    return null;
   };
+
+  const getHallTicketForResult = (result) => findTicketForResult(result);
 
   const sortedResults = [...results].sort((a, b) => {
     const dateA = a.updatedAt || a.createdAt || "";
@@ -349,20 +395,56 @@ export default function StudentResults({ student }) {
     return type === "semester exam";
   };
 
+  const seatValueEqual = (a, b) => {
+    const va = String(a ?? "").trim().toLowerCase();
+    const vb = String(b ?? "").trim().toLowerCase();
+    if (va && vb && va === vb) return true;
+    if (/^\d+$/.test(va) && /^\d+$/.test(vb)) return Number(va) === Number(vb);
+    return false;
+  };
+
   const handleSeatVerify = (result) => {
     const entered = seatNumberInput.trim();
     if (!entered) {
       setSeatNumberError("Please enter your seat number");
       return;
     }
+
     const examDocId = result.exam?.documentId;
-    const ticket = hallTickets.find(
-      (t) => t.exam?.documentId === examDocId
-    );
+    let ticket = findTicketForResult(result);
+
+    
+
+    if (ticket) {
+      console.log("[SeatVerify] matched ticket seat number:", ticket.SeatNumber);
+    } else {
+      console.log("[SeatVerify] no hall ticket matched exam documentId - searching by seat number...");
+      ticket =
+        hallTickets.find(
+          (t) => seatValueEqual(t.SeatNumber, entered) || seatValueEqual(t.hallTicketNo, entered)
+        ) || null;
+    }
+
     const seatFromTicket = ticket?.SeatNumber ?? "";
     const seatFromStudent = String(result.student?.SeatNumber ?? student?.SeatNumber ?? "");
 
-    if (entered === String(seatFromTicket) || entered === seatFromStudent) {
+    console.log(
+      "[SeatVerify] actual seat number on record:",
+      seatFromTicket || seatFromStudent || "NOT FOUND"
+    );
+    console.log(
+      "[SeatVerify] comparison - entered:",
+      JSON.stringify(entered),
+      "| seatFromTicket:",
+      JSON.stringify(seatFromTicket),
+      "| seatFromStudent:",
+      JSON.stringify(seatFromStudent)
+    );
+
+    const matches =
+      seatValueEqual(entered, seatFromTicket) || seatValueEqual(entered, seatFromStudent);
+
+    if (matches) {
       setSeatNumberError("");
       setUnlockedSemester((prev) => ({ ...prev, [result.documentId]: true }));
       setSeatNumberInput("");

@@ -2282,3 +2282,96 @@
     justify-content: center;
   }
 }
+
+/* ── Responsive Additions ── */
+@media (max-width: 768px) {
+  .ar-hero-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ar-hero-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .ar-hero-actions .ar-meta-badge {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .filter-group select,
+  .filter-group input,
+  .ar-search-bar input {
+    font-size: 14px;
+  }
+
+  .ar-student-row {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ar-hero-card {
+    padding: 18px 16px;
+  }
+
+  .ar-card-header,
+  .ar-card-body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .am-drawer-header,
+  .am-drawer-body,
+  .am-drawer-footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .am-drawer-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .am-drawer-footer .ar-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .am-drawer-student-name {
+    font-size: 16px !important;
+  }
+
+  .am-drawer-pct {
+    font-size: 24px !important;
+  }
+
+  .ar-student-row {
+    padding: 10px 12px;
+  }
+
+  .ar-toggle {
+    min-width: 78px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ar-hero-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ar-hero-text h2 {
+    font-size: 1.15rem;
+  }
+
+  .am-drawer-att-row {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+}

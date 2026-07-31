@@ -299,3 +299,43 @@
     flex-basis: 100%;
   }
 }
+
+@media (max-width: 640px) {
+  .td-dept,
+  .td-cast {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 480px) {
+  .cutoffs-filters {
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .cutoffs-select {
+    padding: 9px 32px 9px 12px;
+    font-size: 13px;
+  }
+
+  .cutoffs-filter-clear {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 380px) {
+  .td-round {
+    min-width: 60px;
+  }
+
+  .cutoffs-table thead th,
+  .cutoffs-table-row td {
+    padding: 10px 8px;
+  }
+
+  .round-val {
+    font-size: 13px;
+  }
+}

@@ -499,3 +499,52 @@
     padding: 0 20px 24px;
   }
 }
+
+@media (max-width: 480px) {
+  .testi-card {
+    padding: 22px 18px;
+  }
+
+  .testi-card-message {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .testi-card-name {
+    font-size: 14px;
+  }
+
+  .testi-review-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .form-photo-row {
+    flex-wrap: wrap;
+  }
+
+  .testi-page-arrow {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 380px) {
+  .star-btn {
+    font-size: 24px;
+  }
+
+  .modal-header-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .modal-header-text h3 {
+    font-size: 18px;
+  }
+
+  .form-photo-btn {
+    padding: 8px 14px;
+  }
+}

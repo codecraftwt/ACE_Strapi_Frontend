@@ -225,3 +225,33 @@
     text-align: center;
   }
 }
+
+@media (max-width: 480px) {
+  .footer-grid {
+    gap: 22px;
+  }
+
+  .footer-college-name {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-contact li {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .footer-heading {
+    font-size: 13px;
+  }
+
+  .footer-bottom-inner {
+    gap: 12px;
+  }
+
+  .footer-social-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}

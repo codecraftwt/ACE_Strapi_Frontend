@@ -274,9 +274,24 @@
 
 @media (max-width: 480px) {
   .ft-grid {
-    grid-template-columns: repeat(1, 1fr);
-    max-width: 280px;
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    max-width: 88%;
     margin: 0 auto;
-    gap: 20px;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+  }
+
+  .ft-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ft-card {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
   }
 }

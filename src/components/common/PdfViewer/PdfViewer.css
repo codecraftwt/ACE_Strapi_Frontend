@@ -194,3 +194,23 @@
     padding: 6px 8px;
   }
 }
+
+@media (max-width: 380px) {
+  .pdfv-overlay {
+    padding: 6px;
+  }
+
+  .pdfv-bar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .pdfv-close {
+    width: 30px;
+    height: 30px;
+  }
+
+  .pdfv-action-btn {
+    padding: 6px 7px;
+  }
+}

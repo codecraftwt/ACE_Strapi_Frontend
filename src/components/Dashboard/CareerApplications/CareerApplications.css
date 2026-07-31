@@ -519,6 +519,62 @@
   }
 }
 
+/* ─── Mobile / Tablet Responsive (additions) ─── */
+@media (max-width: 640px) {
+  .ca-career-search input {
+    font-size: 14px;
+  }
+
+  .ca-career-toolbar {
+    padding: 12px 14px;
+  }
+
+  .ca-career-modal-header {
+    padding: 16px;
+  }
+
+  .ca-career-modal-body {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ca-career-table-header {
+    display: none;
+  }
+
+  .ca-career-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 14px 16px;
+  }
+
+  .ca-career-cell-contact {
+    display: flex;
+  }
+
+  .ca-career-cell-action {
+    justify-self: start;
+  }
+
+  .ca-career-modal-overlay {
+    padding: 8px;
+  }
+
+  .ca-career-modal {
+    max-height: 92vh;
+  }
+
+  .ca-career-modal-row {
+    flex-wrap: wrap;
+    word-break: break-word;
+  }
+
+  .ca-career-modal-row span {
+    min-width: 0;
+  }
+}
+
 /* ─── Dark Theme ─── */
 [data-theme="dark"] .ca-career-table-wrap,
 [data-theme="dark"] .ca-career-empty,

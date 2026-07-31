@@ -1446,3 +1446,117 @@
 [data-theme="dark"] .sa-summary-label {
   color: #94A3B8;
 }
+
+/* ─── Responsive Additions ─── */
+@media (max-width: 768px) {
+  .sa-table {
+    min-width: 780px;
+  }
+
+  .sa-search input,
+  .sa-field input[type="text"],
+  .sa-field input[type="number"],
+  .sa-field input[type="date"],
+  .sa-field input[type="email"],
+  .sa-field input[type="tel"],
+  .sa-field select,
+  .sa-field textarea {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sa-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sa-toolbar-left {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sa-search {
+    max-width: none;
+  }
+
+  .sa-toolbar-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .sa-pagination-controls {
+    flex-wrap: wrap;
+  }
+
+  .sa-modal-overlay {
+    padding: 10px;
+  }
+
+  .sa-modal {
+    max-width: 100%;
+    max-height: 92vh;
+  }
+
+  .sa-modal-lg {
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .sa-modal-header,
+  .sa-modal-body {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .sa-modal-footer,
+  .sa-drawer-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sa-modal-footer .sa-btn,
+  .sa-drawer-footer .sa-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sa-drawer-header,
+  .sa-drawer-body,
+  .sa-drawer-footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .sa-actions {
+    flex-wrap: wrap;
+  }
+
+  .sa-pagination-info,
+  .sa-pagination-controls {
+    width: 100%;
+  }
+
+  .sa-pagination-info {
+    justify-content: space-between;
+  }
+
+  .sa-student-name,
+  .sa-course-text,
+  .sa-summary-label,
+  .sa-subtitle {
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 380px) {
+  .sa-header {
+    gap: 12px;
+  }
+
+  .sa-status-tab {
+    padding: 0 11px;
+    font-size: 12px;
+  }
+}

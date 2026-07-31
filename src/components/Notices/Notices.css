@@ -556,3 +556,85 @@
 [data-theme="dark"] .nt-letter-footer-line { background: rgba(148,163,184,0.22); }
 [data-theme="dark"] .nt-letter-close { background: #1f2937; border-color: rgba(148,163,184,0.22); color: #cbd5e1; }
 [data-theme="dark"] .nt-letter-close:hover { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+
+/* ===== Responsive — Phones ===== */
+@media (max-width: 640px) {
+  .nt-table th,
+  .nt-table td {
+    font-size: 14px;
+  }
+
+  .nt-title-text,
+  .nt-dept {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .nt-download-btn,
+  .nt-view-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nt-filters {
+    gap: 8px;
+  }
+
+  .nt-filter-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .nt-filter-clear {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nt-letter {
+    padding: 0 16px 22px;
+  }
+
+  .nt-letter-actions {
+    padding: 10px 16px;
+  }
+
+  .nt-letter-header {
+    gap: 10px;
+    padding: 16px 0 10px;
+  }
+
+  .nt-letter-emblem svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nt-letter-college-name {
+    font-size: 14px;
+  }
+
+  .nt-letter-ref {
+    flex-wrap: wrap;
+  }
+
+  .nt-letter-att-file {
+    flex-wrap: wrap;
+  }
+
+  .nt-letter-att-open {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .nt-letter-subject-text {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .nt-letter-text {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+}

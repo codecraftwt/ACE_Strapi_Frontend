@@ -169,3 +169,29 @@
     padding: 22px 20px;
   }
 }
+
+/* ─── Mobile / Tablet Responsive (additions) ─── */
+@media (max-width: 480px) {
+  .hdg-wrap {
+    gap: 24px;
+  }
+
+  .hdg-hero {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .hdg-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .hdg-card-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hdg-card-label {
+    font-size: 16px;
+  }
+}

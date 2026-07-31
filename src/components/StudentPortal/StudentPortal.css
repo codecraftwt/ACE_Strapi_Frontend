@@ -1192,3 +1192,83 @@ div[role="status"] {
     padding: 22px 20px;
   }
 }
+
+/* ==========================================================
+   RESPONSIVE — MOBILE / TABLET (ADDITIVE)
+   ========================================================== */
+
+@media (max-width: 768px) {
+  .fee-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .fee-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sp-status-banner {
+    flex-wrap: wrap;
+  }
+
+  .rrn-modal-overlay {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fee-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fee-header-left h2 {
+    font-size: 16px;
+  }
+
+  .sp-info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .sp-info-label {
+    width: auto;
+  }
+
+  .sp-info-value {
+    text-align: left;
+  }
+
+  .sp-info-value select {
+    width: 100%;
+  }
+
+  .swg-hero {
+    padding: 18px 16px;
+  }
+
+  .swg-status-card,
+  .swg-warning-card {
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .swg-status-label {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .sp-content {
+    padding: 14px 10px 100px;
+  }
+
+  .fee-summary-item {
+    padding: 12px 14px;
+  }
+
+  .fee-summary-value {
+    font-size: 16px;
+  }
+}

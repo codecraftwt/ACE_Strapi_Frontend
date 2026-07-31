@@ -759,3 +759,90 @@
     padding: 12px 14px;
   }
 }
+
+/* ═══════════════════════════════════════════
+   MOBILE/TABLET RESPONSIVE ADDITIONS
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .et-row-title {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 640px) {
+  .et-year-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+
+  .et-year-pill {
+    min-height: 36px;
+    flex-shrink: 0;
+  }
+
+  .et-page-btn {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .et-search-clear {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .et-hero {
+    padding: 56px 16px 44px;
+  }
+
+  .et-hero-sub {
+    font-size: 0.95rem;
+  }
+
+  .et-container {
+    padding: 0 16px;
+  }
+
+  .et-notice-section {
+    padding: 32px 0 56px;
+  }
+
+  .et-search {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .et-toolbar-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .et-month-select,
+  .et-sort-btn,
+  .et-clear-all {
+    width: 100%;
+    justify-content: center;
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 380px) {
+  .et-hero-title {
+    font-size: 1.55rem;
+  }
+
+  .et-tag {
+    font-size: 0.66rem;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+  }
+
+  .et-date-badge {
+    width: 40px;
+  }
+}
