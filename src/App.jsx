@@ -20,7 +20,7 @@ import StudentDashboardPage from "./pages/StudentDashboardPage";
 import FacultyLogin from "./components/Faculties/FacultyLogin";
 import FacultyRegister from "./components/Faculties/FacultyRegister";
 import FacultyLayout from "./components/Dashboard/Faculty/FacultyLayout";
-import FacultyDashboard from "./components/Dashboard/Faculty/FacultyDashboard";
+import FacultyDashboard from "./components/Dashboard/Faculty/facultydashboard";
 import {
   ProfilePage,
   StudentsPage,
