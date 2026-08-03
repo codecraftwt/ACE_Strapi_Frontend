@@ -172,12 +172,12 @@ export default function Gallery({
 
                 <div className="gallery-footer">
 
-                  <a
-                    href="/gallery"
+                  <Link
+                    to="/gallery"
                     className="gallery-btn"
                   >
                     View Complete Gallery
-                  </a>
+                  </Link>
 
                 </div>
 
