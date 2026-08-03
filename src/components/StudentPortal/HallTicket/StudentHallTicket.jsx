@@ -18,6 +18,7 @@ import {
   HiOutlineEye,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import "./StudentHallTicket.css";
 
 const PRIMARY = "#1a1a2e";
@@ -100,7 +101,7 @@ function formatDate(dateStr) {
 function HallTicketPDF({ ticket, student, logoUrl, collegeAddress }) {
   const exam = ticket.exam || {};
   const hallSubjects = ticket.HallticketSubjects || [];
-  const photoUrl = student?.studentPhoto?.url ? `${config.BASE_URL}${student.studentPhoto.url}` : null;
+  const photoUrl = getMediaUrl(student?.studentPhoto);
 
   // Each HallticketSubjects entry has a nested "subject" relation with subjectName & SubjectCode
   const mergedSubjects = hallSubjects.map((hs) => {

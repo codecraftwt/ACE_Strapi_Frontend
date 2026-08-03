@@ -14,6 +14,7 @@ import {
   HiAcademicCap,
 } from "react-icons/hi2";
 import config from "../../config.js";
+import { getMediaUrl } from "../../utils/media.js";
 import { TestimonialsSkeleton } from "../Loader/Loader";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import ComingSoon from "../ComingSoon/ComingSoon";
@@ -92,9 +93,7 @@ export default function Testimonials() {
             company: item.placementCompany || "",
             department: item.department?.deptName || "",
             stars: item.Stars || 0,
-            photo: item.Photo
-              ? `${config.BASE_URL}${item.Photo.url}`
-              : null,
+            photo: getMediaUrl(item.Photo),
           }))
         );
       } else {

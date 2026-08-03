@@ -19,6 +19,7 @@ import {
   HiOutlineDocumentText,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import usePermissions from "../../../hooks/usePermissions";
 import AdmissionReceipt from "../../AdmissionReceipt/AdmissionReceipt";
 import FeeReceiptPDF from "../../FeeReceipt/FeeReceiptPDF";
@@ -956,9 +957,9 @@ export default function StudentAdmissions({ faculty }) {
                     <td>
                       <div className="sa-student-cell">
                         {item.studentPhoto?.url ? (
-                          <img src={`${config.BASE_URL}${item.studentPhoto.url}`} alt="" className="sa-avatar" />
+                          <img src={getMediaUrl(item.studentPhoto)} alt="" className="sa-avatar" />
                         ) : item.studentPhoto?.formats?.thumbnail?.url ? (
-                          <img src={`${config.BASE_URL}${item.studentPhoto.formats.thumbnail.url}`} alt="" className="sa-avatar" />
+                          <img src={getMediaUrl(item.studentPhoto, ["thumbnail"])} alt="" className="sa-avatar" />
                         ) : (
                           <div className="sa-avatar-placeholder">
                             <HiOutlineUser />
@@ -1233,7 +1234,7 @@ export default function StudentAdmissions({ faculty }) {
             <div className="sa-drawer-body">
               {viewItem.studentPhoto?.url && (
                 <div className="sa-view-photo">
-                  <img src={`${config.BASE_URL}${viewItem.studentPhoto.url}`} alt={viewItem.fullName} />
+                  <img src={getMediaUrl(viewItem.studentPhoto)} alt={viewItem.fullName} />
                 </div>
               )}
 

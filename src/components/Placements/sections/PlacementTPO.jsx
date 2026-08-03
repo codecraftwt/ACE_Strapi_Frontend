@@ -9,6 +9,7 @@ import {
 } from "react-icons/hi2";
 import { EASE, sectionFade } from "./placementUtils";
 import MagneticButton from "./MagneticButton";
+import MediaImage from "../../common/MediaImage/MediaImage.jsx";
 
 export default function PlacementTPO({ data }) {
   const [tpoIdx, setTpoIdx] = useState(0);
@@ -69,7 +70,7 @@ export default function PlacementTPO({ data }) {
               transition={{ delay: 0.2, duration: 0.6, ease: EASE }}
             >
               <div className="plc-tpo-photo-wrapper">
-                <img src={data.tpoPhoto} alt={data.tpoName} className="plc-tpo-photo" />
+                <MediaImage url={data.tpoPhoto} alt={data.tpoName} className="plc-tpo-photo" />
                 <div className="plc-tpo-photo-ring" />
                 <div className="plc-tpo-photo-dot" />
               </div>

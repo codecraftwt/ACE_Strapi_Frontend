@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import axios from "axios";
 import config from "../../config";
+import { getMediaUrl, hasMedia } from "../../utils/media.js";
 import "./HomeAccredations.css";
 export default function HomeAccredations() {
     const [data, setData] = useState(null);
@@ -68,12 +69,14 @@ export default function HomeAccredations() {
                                         key={logo.id}
                                         className={`orbit-item orbit-${index}`}
                                     >
-                                        <div className="logo-card">
-                                            <img
-                                                src={`${config.BASE_URL}${logo.url}`}
-                                                alt={logo.alternativeText}
-                                            />
-                                        </div>
+                                        {hasMedia(logo) && (
+                                            <div className="logo-card">
+                                                <img
+                                                    src={getMediaUrl(logo)}
+                                                    alt={logo.alternativeText || ""}
+                                                />
+                                            </div>
+                                        )}
                                     </div>
                                 ))
                             }
@@ -81,10 +84,12 @@ export default function HomeAccredations() {
                         {/* CENTER FIXED */}
                         <div className="center-accreditation">
                             <div className="center-shadow"></div>
-                            <img
-                                src={`${config.BASE_URL}${centerLogo.url}`}
-                                alt={centerLogo.alternativeText}
-                            />
+                            {hasMedia(centerLogo) && (
+                                <img
+                                    src={getMediaUrl(centerLogo)}
+                                    alt={centerLogo.alternativeText || ""}
+                                />
+                            )}
                             <h4>
                                 Accredited
                             </h4>

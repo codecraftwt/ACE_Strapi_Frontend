@@ -14,6 +14,7 @@ import {
   HiOutlineBriefcase,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import usePermissions from "../../../hooks/usePermissions";
 import "./FacultyManagement.css";
 
@@ -156,7 +157,7 @@ export default function FacultyManagement({ faculty }) {
       subjects: (item.subjects || []).map((s) => s.documentId),
     });
     if (item.Profile_photo?.[0]?.url) {
-      setPhotoPreview(`${config.BASE_URL}${item.Profile_photo[0].url}`);
+      setPhotoPreview(getMediaUrl(item.Profile_photo));
     } else {
       setPhotoPreview(null);
     }
@@ -342,7 +343,7 @@ export default function FacultyManagement({ faculty }) {
       <div className="fm-mobile-card-header">
         {item.Profile_photo?.[0]?.url ? (
           <img
-            src={`${config.BASE_URL}${item.Profile_photo[0].url}`}
+            src={getMediaUrl(item.Profile_photo)}
             alt={item.Name}
             className="fm-avatar"
           />
@@ -460,7 +461,7 @@ export default function FacultyManagement({ faculty }) {
                       <td>
                         {item.Profile_photo?.[0]?.url ? (
                           <img
-                            src={`${config.BASE_URL}${item.Profile_photo[0].url}`}
+                            src={getMediaUrl(item.Profile_photo)}
                             alt={item.Name}
                             className="fm-avatar"
                           />
@@ -670,7 +671,7 @@ export default function FacultyManagement({ faculty }) {
             <div className="fm-drawer-body">
               <div className="fm-drawer-profile">
                 {viewItem.Profile_photo?.[0]?.url ? (
-                  <img src={`${config.BASE_URL}${viewItem.Profile_photo[0].url}`} alt={viewItem.Name} className="fm-drawer-photo" />
+                  <img src={getMediaUrl(viewItem.Profile_photo)} alt={viewItem.Name} className="fm-drawer-photo" />
                 ) : (
                   <div className="fm-drawer-avatar">{getInitials(viewItem.Name)}</div>
                 )}

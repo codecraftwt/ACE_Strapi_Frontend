@@ -27,6 +27,12 @@ export default function Gallery({
 
   const [lightbox, setLightbox] = useState(false);
 
+  const galleryImages = images
+    ? showAll
+      ? images
+      : images.slice(0, limit)
+    : [];
+
   useEffect(() => {
     (async () => {
       try {
@@ -71,10 +77,6 @@ export default function Gallery({
     return (
       <ComingSoon message="Gallery images will appear here once added in Strapi." />
     );
-
-  const galleryImages = showAll
-    ? images
-    : images.slice(0, limit);
 
   const next = () =>
     setCurrent((prev) =>

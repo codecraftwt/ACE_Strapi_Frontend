@@ -9,6 +9,7 @@ import {
 } from "react-icons/hi2";
 import { EASE, sectionFade, bannerSlide } from "./placementUtils";
 import MagneticButton from "./MagneticButton";
+import MediaImage from "../../common/MediaImage/MediaImage.jsx";
 
 export default function PlacementBanners({ banners }) {
   const [bannerIndex, setBannerIndex] = useState(0);
@@ -23,8 +24,6 @@ export default function PlacementBanners({ banners }) {
     }, 4500);
     return () => clearInterval(timer);
   }, [banners, bannerPaused]);
-
-  if (!banners.length) return null;
 
   return (
     <motion.div
@@ -64,6 +63,9 @@ export default function PlacementBanners({ banners }) {
         </MagneticButton>
 
         <div className="plc-banner-viewport">
+          {banners.length === 0 ? (
+            <div className="plc-banner-empty">Banner images not available</div>
+          ) : (
           <AnimatePresence mode="wait" custom={bannerDir}>
             <motion.div
               key={bannerIndex}
@@ -76,17 +78,18 @@ export default function PlacementBanners({ banners }) {
               className="plc-banner-pair"
             >
               <div className="plc-banner-item">
-                <img src={banners[bannerIndex].url} alt={banners[bannerIndex].alt} className="plc-banner-img" />
+                <MediaImage url={banners[bannerIndex]?.url} alt={banners[bannerIndex]?.alt} className="plc-banner-img" />
                 <div className="plc-banner-overlay" />
               </div>
               {banners.length > 1 && banners[(bannerIndex + 1) % banners.length] && (
                 <div className="plc-banner-item">
-                  <img src={banners[(bannerIndex + 1) % banners.length].url} alt={banners[(bannerIndex + 1) % banners.length].alt} className="plc-banner-img" />
+                  <MediaImage url={banners[(bannerIndex + 1) % banners.length]?.url} alt={banners[(bannerIndex + 1) % banners.length]?.alt} className="plc-banner-img" />
                   <div className="plc-banner-overlay" />
                 </div>
               )}
             </motion.div>
           </AnimatePresence>
+          )}
         </div>
 
         <MagneticButton

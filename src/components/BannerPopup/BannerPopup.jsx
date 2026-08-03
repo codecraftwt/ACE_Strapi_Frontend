@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
 import { HiOutlineXMark } from "react-icons/hi2";
 import config from "../../config";
+import { getMediaUrl } from "../../utils/media.js";
 import "./BannerPopup.css";
 
 let hasShownInSession = false;
@@ -30,8 +31,8 @@ export default function BannerPopup() {
           `${config.BASE_URL}/api/banners?populate=*`
         );
         const item = res.data?.[0];
-        if (item?.Image && !cancelledRef.current) {
-          const url = `${config.BASE_URL}${item.Image.url}`;
+        const url = getMediaUrl(item?.Image);
+        if (url && !cancelledRef.current) {
           const img = new Image();
           img.onload = () => {
             if (!cancelledRef.current) {

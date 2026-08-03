@@ -8,7 +8,7 @@ import {
   HiOutlineMapPin,
   HiOutlineIdentification,
 } from "react-icons/hi2";
-import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import "./Profile.css";
 
 export default function Profile({ faculty }) {
@@ -16,9 +16,7 @@ export default function Profile({ faculty }) {
     return <p style={{ color: "var(--fd-text-secondary)" }}>No profile data.</p>;
   }
 
-  const photoUrl = faculty.Profile_photo?.[0]?.url
-    ? `${config.BASE_URL}${faculty.Profile_photo[0].url}`
-    : null;
+  const photoUrl = getMediaUrl(faculty.Profile_photo);
 
   const rows = [
     { icon: HiOutlineEnvelope, label: "Email", value: faculty.Email || faculty.users_permissions_user?.email || "—" },

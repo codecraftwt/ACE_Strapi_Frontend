@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import DashboardLayout from "../Layout/DashboardLayout";
 import { facultyTabs, hodTabs } from "../navigationTabs";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import "../Dashboard.css";
 
 export default function FacultyLayout() {
@@ -117,9 +118,7 @@ export default function FacultyLayout() {
   };
 
   const userName = faculty?.Name || "User";
-  const photoUrl = faculty?.Profile_photo?.[0]?.url
-    ? `${config.BASE_URL}${faculty.Profile_photo[0].url}`
-    : null;
+  const photoUrl = getMediaUrl(faculty?.Profile_photo);
 
   const tabs = isHOD ? hodTabs : facultyTabs;
   const hodActive = location.pathname.startsWith("/dashboard/exams") ? "exams" : "dashboard";

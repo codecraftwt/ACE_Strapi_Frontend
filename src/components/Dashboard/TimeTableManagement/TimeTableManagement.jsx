@@ -17,6 +17,7 @@ import {
   HiOutlineChevronRight,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import usePermissions from "../../../hooks/usePermissions";
 import "./TimeTableManagement.css";
 
@@ -126,7 +127,7 @@ export default function TimeTableManagement({ faculty }) {
     setForm({ title: item.title || "", Semister: item.Semister || "" });
     setImgFile(null); setImgPreview(null); setExistingImgName("");
     if (item.img?.url) {
-      setImgPreview(`${config.BASE_URL}${item.img.url}`);
+      setImgPreview(getMediaUrl(item.img));
       setExistingImgName(item.img.name || "");
     }
     setShowModal(true);
@@ -313,7 +314,7 @@ export default function TimeTableManagement({ faculty }) {
                     {item.img?.url ? (
                       <div className="sm-tt-thumb-wrap">
                         <img
-                          src={`${config.BASE_URL}${item.img.url}`}
+                          src={getMediaUrl(item.img)}
                           alt={item.img.name || "Timetable"}
                           className="sm-tt-thumb"
                         />
@@ -434,7 +435,7 @@ export default function TimeTableManagement({ faculty }) {
                   <label>Timetable Image</label>
                   <div className="sm-tt-preview">
                     <img
-                      src={`${config.BASE_URL}${viewItem.img.url}`}
+                      src={getMediaUrl(viewItem.img)}
                       alt={viewItem.img.name || "Timetable"}
                       className="sm-tt-preview-img"
                     />

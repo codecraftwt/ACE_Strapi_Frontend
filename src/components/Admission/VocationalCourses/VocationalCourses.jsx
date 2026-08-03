@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import "./VocationalCourses.css";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -330,9 +331,7 @@ export default function VocationalCourses() {
 
   const bim = vc.bimTechnology;
   const posters = vc.poster || [];
-  const posterUrl = posters[0]
-    ? `${config.BASE_URL}${posters[0].formats?.small?.url || posters[0].url}`
-    : null;
+  const posterUrl = getMediaUrl(posters);
 
   if (!bim) return <div className="vc"><ErrorMsg msg="No BIM Technology program data available." /></div>;
 

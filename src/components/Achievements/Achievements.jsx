@@ -12,6 +12,8 @@ import {
   HiOutlineChevronRight,
 } from "react-icons/hi2";
 import config from "../../config.js";
+import { getMediaUrl } from "../../utils/media.js";
+import MediaImage from "../common/MediaImage/MediaImage.jsx";
 import { AchievementsSkeleton } from "../Loader/Loader";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import ComingSoon from "../ComingSoon/ComingSoon";
@@ -53,7 +55,7 @@ export default function Achievements() {
               category: item.Category || "Institue",
               images: item.Images?.length
                 ? item.Images.map((img) => ({
-                    url: `${config.BASE_URL}${img.url}`,
+                    url: getMediaUrl(img),
                     alt: img.alternativeText || "Achievement image",
                   }))
                 : [],
@@ -175,8 +177,8 @@ export default function Achievements() {
                   >
                     {currentAch.images.length > 0 && (
                       <div className="ach-slide-image-wrap">
-                        <img
-                          src={currentAch.images[0].url}
+                        <MediaImage
+                          url={currentAch.images[0].url}
                           alt={currentAch.images[0].alt}
                           className="ach-slide-image"
                         />
@@ -201,7 +203,7 @@ export default function Achievements() {
                         <div className="ach-thumbs-row">
                           {currentAch.images.map((img, i) => (
                             <button key={i} className="ach-thumb" onClick={() => {}}>
-                              <img src={img.url} alt={img.alt} />
+                              <MediaImage url={img.url} alt={img.alt} />
                             </button>
                           ))}
                         </div>

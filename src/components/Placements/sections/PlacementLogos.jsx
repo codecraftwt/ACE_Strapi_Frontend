@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { HiOutlineBuildingOffice2 } from "react-icons/hi2";
 import { sectionFade, stagger, itemFade } from "./placementUtils";
+import MediaImage from "../../common/MediaImage/MediaImage.jsx";
 
 export default function PlacementLogos({ companyLogos }) {
   if (!companyLogos.length) return null;
@@ -39,7 +40,7 @@ export default function PlacementLogos({ companyLogos }) {
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
           >
             <div className="plc-logo-glow" />
-            <img src={logo.url} alt={logo.alt} className="plc-logo-img" loading="lazy" />
+            <MediaImage url={logo.url} alt={logo.alt} className="plc-logo-img" />
           </motion.div>
         ))}
       </motion.div>

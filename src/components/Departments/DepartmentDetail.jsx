@@ -29,6 +29,7 @@ import {
   HiMinus,
 } from "react-icons/hi2";
 import config from "../../config.js";
+import { getMediaUrl } from "../../utils/media.js";
 import { DepartmentsSkeleton } from "../Loader/Loader";
 import "./DepartmentDetail.css";
 
@@ -199,9 +200,7 @@ export default function DepartmentDetail() {
             description: extractText(item.description),
             location: item.location || "",
             headName: item.HeadName || "",
-            headPhoto: item.headProfilePhoto
-              ? `${config.BASE_URL}${item.headProfilePhoto.url}`
-              : null,
+            headPhoto: getMediaUrl(item.headProfilePhoto),
             achievements: extractList(item.achievements),
             vision: extractList(item.Department_vision),
             mission: extractList(item.Department_mission),
@@ -220,14 +219,18 @@ export default function DepartmentDetail() {
               round2: co.Round_2,
               round3: co.Round_3,
             })),
-            photos: (item.Photos || []).map((p) => ({
-              url: `${config.BASE_URL}${p.url}`,
-              alt: p.alternativeText || "",
-            })),
-            banners: (item.Baners || []).map((b) => ({
-              url: `${config.BASE_URL}${b.url}`,
-              alt: b.alternativeText || "",
-            })),
+            photos: (item.Photos || [])
+              .map((p) => ({
+                url: getMediaUrl(p),
+                alt: p.alternativeText || "",
+              }))
+              .filter((p) => p.url),
+            banners: (item.Baners || [])
+              .map((b) => ({
+                url: getMediaUrl(b),
+                alt: b.alternativeText || "",
+              }))
+              .filter((b) => b.url),
             careerPerspective: (item.careerPerspective || []).map((cp) => ({
               id: cp.id,
               title: cp.title || "",
@@ -308,9 +311,7 @@ export default function DepartmentDetail() {
                 company: t.placementCompany || "",
                 stars: t.Stars || 0,
                 message: extractText(t.message),
-                photo: t.Photo
-                  ? `${config.BASE_URL}${t.Photo.url}`
-                  : null,
+                photo: getMediaUrl(t.Photo),
               }))
           );
         }
@@ -878,7 +879,7 @@ export default function DepartmentDetail() {
             ) : (
               <div className="dept-faculty-grid">
                 {faculties.map((f) => {
-                  const fPhoto = f.Profile_photo?.[0] ? `${config.BASE_URL}${f.Profile_photo[0].url}` : null;
+                  const fPhoto = getMediaUrl(f.Profile_photo?.[0]);
                   const fInitials = (f.Name || "?").split(" ").filter(Boolean).slice(-2).map((w) => w[0]).join("").toUpperCase();
                   return (
                     <motion.div key={f.id} className="dept-faculty-card" variants={itemFade}>

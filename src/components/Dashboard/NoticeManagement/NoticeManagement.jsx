@@ -111,7 +111,7 @@ export default function NoticeManagement({ faculty }) {
   const openView = (notice) => {
     setViewItem(notice);
     const att = Array.isArray(notice.Attachment) ? notice.Attachment[0] : notice.Attachment;
-    if (att) {
+    if (att?.url) {
       (async () => {
         try {
           const token = localStorage.getItem("jwt");
@@ -377,7 +377,7 @@ export default function NoticeManagement({ faculty }) {
 
               {(() => {
                 const att = Array.isArray(viewItem.Attachment) ? viewItem.Attachment[0] : viewItem.Attachment;
-                return att ? (
+                return att?.url ? (
                   <div className="nm-drawer-field">
                     <label>Attachment</label>
                     <div className="nm-drawer-att">

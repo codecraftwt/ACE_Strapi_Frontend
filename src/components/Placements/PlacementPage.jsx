@@ -2,6 +2,7 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import axios from "axios";
 import { motion } from "framer-motion";
 import config from "../../config";
+import { getMediaUrl } from "../../utils/media.js";
 import { extractText } from "./sections/placementUtils";
 import "./PlacementPage.css";
 
@@ -44,7 +45,7 @@ export default function PlacementPage() {
             tpoEmail: d.TPOMail || "",
             mobile: d.Mobile || "",
             message: extractText(d.Message),
-            tpoPhoto: d.TPOPhoto ? `${config.BASE_URL}${d.TPOPhoto.url}` : null,
+            tpoPhoto: getMediaUrl(d.TPOPhoto),
             yearlyData: (d.yearlyplacementdata || []).map((y) => ({
               id: y.id,
               year: y.Year || "",
@@ -54,12 +55,12 @@ export default function PlacementPage() {
               highestPackage: y.HeightestPayPackage || "0",
             })),
             banners: (d.Banners || []).map((b) => ({
-              url: `${config.BASE_URL}${b.url}`,
-              alt: b.alternativeText || b.name || "",
+              url: getMediaUrl(b),
+              alt: b?.alternativeText || b?.name || "",
             })),
             companyLogos: (d.comapniesLogos || []).map((c) => ({
-              url: `${config.BASE_URL}${c.url}`,
-              alt: c.alternativeText || c.name || "",
+              url: getMediaUrl(c),
+              alt: c?.alternativeText || c?.name || "",
             })),
             branchWise: (d.branchWisePlacement || []).map((b) => ({
               id: b.id,
@@ -72,9 +73,7 @@ export default function PlacementPage() {
               id: f.id,
               name: f.facultyName || "",
               designation: f.desiganation || "",
-              photo: f.photo
-                ? `${config.BASE_URL}${f.photo.formats?.small?.url || f.photo.url}`
-                : null,
+              photo: f?.photo ? getMediaUrl(f.photo) : null,
             })),
           });
         }

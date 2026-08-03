@@ -8,6 +8,7 @@ import {
   HiOutlineExclamationTriangle,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import AdmissionReceipt from "../../AdmissionReceipt/AdmissionReceipt";
 import { STATUS_CONFIG } from "../Welcome/StudentWelcome";
 
@@ -208,7 +209,7 @@ export default function StudentInfo({ student, logoUrl, collegeAddress }) {
               address={student.address}
               department={student.department?.deptName}
               course={student.course?.courseName}
-              photo={student.studentPhoto?.url ? `${config.BASE_URL}${student.studentPhoto.url}` : null}
+              photo={getMediaUrl(student.studentPhoto)}
               logo={logoUrl}
               collegeAddress={collegeAddress}
               className="sa-btn sa-btn-download"

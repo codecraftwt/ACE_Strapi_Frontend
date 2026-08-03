@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { motion, AnimatePresence } from "framer-motion";
 import config from "../../../config";
+import MediaImage from "../../common/MediaImage/MediaImage.jsx";
 import "./AboutKitcoek.css";
 import FoundersTrustees from "../FoundersTrustees/FoundersTrustees";
 
@@ -121,14 +122,14 @@ export default function AboutKitcoek() {
           >
             {/* Left: Large featured image */}
             <div className="hero-gallery-main">
-              <img
-                src={`${config.BASE_URL}${content.Images[0].url}`}
+              <MediaImage
+                media={content.Images[0]}
                 alt={content.Images[0].name || ""}
               />
             </div>
             {/* Right: 2x2 grid */}
             <div className="hero-gallery-grid">
-              {content.Images.slice(1, 5).map((img, index) => (
+              {(content.Images || []).slice(1, 5).map((img, index) => (
                 <motion.div
                   className="hero-gallery-card"
                   key={index}
@@ -136,8 +137,8 @@ export default function AboutKitcoek() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.6 + index * 0.1, ease }}
                 >
-                  <img
-                    src={`${config.BASE_URL}${img.url}`}
+                  <MediaImage
+                    media={img}
                     alt={img.name || ""}
                   />
                 </motion.div>
@@ -382,8 +383,8 @@ export default function AboutKitcoek() {
                   transition={{ duration: 0.7, ease }}
                 >
                   {content.VisionImg ? (
-                    <img
-                      src={`${config.BASE_URL}${content.VisionImg.url}`}
+                    <MediaImage
+                      media={content.VisionImg}
                       alt={content.VisionImg.name || "Mission"}
                     />
                   ) : (

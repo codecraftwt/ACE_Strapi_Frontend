@@ -15,6 +15,7 @@ import {
   HiOutlineEnvelope,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import SectionHeading from "../../SectionHeading/SectionHeading";
 import AdmissionReceipt from "../AdmissionReceipt/AdmissionReceipt";
 import "./AdmissionForm.css";
@@ -67,8 +68,8 @@ export default function AdmissionForm() {
         ]);
         setDepartments(deptRes?.data?.data || []);
         setCourses(courseRes?.data?.data || []);
-        const navLogo = navRes?.data?.data?.[0]?.logo?.url;
-        if (navLogo) setLogoUrl(`${config.BASE_URL}${navLogo}`);
+        const navLogo = getMediaUrl(navRes?.data?.data?.[0]?.logo);
+        if (navLogo) setLogoUrl(navLogo);
         const contactData = contactRes?.data?.data;
         if (contactData?.address) setCollegeAddress(contactData.address);
       } catch {

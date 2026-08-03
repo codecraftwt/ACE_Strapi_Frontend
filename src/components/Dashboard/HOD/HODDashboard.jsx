@@ -19,6 +19,7 @@ import {
   HiOutlineArrowRight,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import DashboardLayout from "../Layout/DashboardLayout";
 import { hodTabs } from "../navigationTabs";
 import Profile from "../Profile/Profile";
@@ -141,9 +142,7 @@ export default function HODDashboard() {
   };
 
   const userName = faculty?.Name || "User";
-  const photoUrl = faculty?.Profile_photo?.[0]?.url
-    ? `${config.BASE_URL}${faculty.Profile_photo[0].url}`
-    : null;
+  const photoUrl = getMediaUrl(faculty?.Profile_photo);
 
   if (loading) {
     return (

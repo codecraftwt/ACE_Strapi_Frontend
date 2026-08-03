@@ -18,7 +18,7 @@ import {
   HiOutlineCheckBadge,
 } from "react-icons/hi2";
 import { examApi } from "../../../services/examService";
-import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import HallTicketSubject from "./HallTicketSubject";
 import "./ExamManagement.css";
 
@@ -314,9 +314,7 @@ export default function SemesterExamScheduler({ faculty }) {
           };
         });
 
-        const photoUrl = student.studentPhoto?.url
-          ? `${config.BASE_URL}${student.studentPhoto.url}`
-          : null;
+        const photoUrl = getMediaUrl(student.studentPhoto);
 
         return {
           studentDocumentId: student.documentId,

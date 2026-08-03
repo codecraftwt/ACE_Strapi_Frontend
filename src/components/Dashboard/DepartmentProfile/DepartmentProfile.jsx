@@ -17,6 +17,7 @@ import {
   HiOutlineLockClosed,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import usePermissions from "../../../hooks/usePermissions";
 import "./DepartmentProfile.css";
 
@@ -193,9 +194,7 @@ export default function DepartmentProfile({ faculty }) {
     ? department?.[showRelation] || []
     : null;
 
-  const headPhotoUrl = department?.headProfilePhoto?.[0]?.url
-    ? `${config.BASE_URL}${department.headProfilePhoto[0].url}`
-    : null;
+  const headPhotoUrl = getMediaUrl(department?.headProfilePhoto);
 
   if (loading) {
     return (

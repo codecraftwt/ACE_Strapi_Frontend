@@ -4,6 +4,8 @@ import axios from "axios";
 import { motion } from "framer-motion";
 import { HiArrowRight } from "react-icons/hi2";
 import config from "../../config.js";
+import { getMediaUrl } from "../../utils/media.js";
+import MediaImage from "../common/MediaImage/MediaImage.jsx";
 import { AboutSkeleton } from "../Loader/Loader";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import ComingSoon from "../ComingSoon/ComingSoon";
@@ -45,8 +47,7 @@ export default function About() {
           const randomIndex = Math.floor(
             Math.random() * images.length
           );
-          image =
-            `${config.BASE_URL}${images[randomIndex].url}`;
+          image = getMediaUrl(images[randomIndex]);
         }
         setAbout({
           title: "About KIT College of Engineering",
@@ -113,8 +114,8 @@ export default function About() {
               }}
             >
               <div className="about-intro-img-box">
-                <img
-                  src={about.image}
+                <MediaImage
+                  media={about.image}
                   alt="KIT College"
                 />
               </div>

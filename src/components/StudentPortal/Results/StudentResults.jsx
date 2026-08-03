@@ -23,6 +23,7 @@ import {
   HiOutlineShieldCheck,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import "../HallTicket/StudentHallTicket.css";
 import "./StudentResults.css";
 
@@ -121,7 +122,7 @@ function ResultPDF({ result, student, logoUrl, examType, hallTicket }) {
   const overallResult = subjectResults.every((s) => s.resultResult === "Pass") ? "Pass" : "Fail";
   const seatNumber = hallTicket?.SeatNumber || student?.SeatNumber || "\u2014";
   const hallTicketNo = hallTicket?.hallTicketNo || "\u2014";
-  const photoUrl = student?.studentPhoto?.url ? `${config.BASE_URL}${student.studentPhoto.url}` : null;
+  const photoUrl = getMediaUrl(student?.studentPhoto);
 
   return (
     <Document>

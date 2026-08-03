@@ -13,6 +13,7 @@ import {
   HiOutlineCurrencyRupee,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import DashboardLayout from "../../Dashboard/Layout/DashboardLayout";
 import StudentWelcome from "../Welcome/StudentWelcome";
 import StudentInfo from "../Info/StudentInfo";
@@ -152,9 +153,7 @@ export default function StudentDashboard() {
   if (!student) return null;
 
   const userName = student.fullName || "Student";
-  const photoUrl = student.studentPhoto?.url
-    ? `${config.BASE_URL}${student.studentPhoto.url}`
-    : null;
+  const photoUrl = getMediaUrl(student.studentPhoto);
 
   return (
     <DashboardLayout

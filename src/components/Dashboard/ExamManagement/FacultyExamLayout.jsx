@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import DashboardLayout from "../Layout/DashboardLayout";
 import { facultyTabs } from "../navigationTabs";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 
 export default function FacultyExamLayout() {
   const navigate = useNavigate();
@@ -172,9 +173,7 @@ export default function FacultyExamLayout() {
 
   const userName = faculty?.Name || "User";
 
-  const photoUrl = faculty?.Profile_photo?.[0]?.url
-    ? `${config.BASE_URL}${faculty.Profile_photo[0].url}`
-    : null;
+  const photoUrl = getMediaUrl(faculty?.Profile_photo);
 
   if (loading) {
     return (

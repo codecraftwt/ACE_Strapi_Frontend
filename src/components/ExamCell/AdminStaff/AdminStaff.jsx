@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
+import MediaImage from "../../common/MediaImage/MediaImage.jsx";
 import "./AdminStaff.css";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -73,7 +75,7 @@ export default function AdminStaff() {
     );
   }
 
-  const photoUrl = data?.DeanPhoto?.formats?.large?.url || data?.DeanPhoto?.formats?.medium?.url || data?.DeanPhoto?.url || "";
+  const photoUrl = getMediaUrl(data?.DeanPhoto);
 
   return (
     <div className="ec">
@@ -94,7 +96,7 @@ export default function AdminStaff() {
               </svg>
             </button>
             <motion.img
-              src={`${config.BASE_URL}${lightbox}`}
+              src={lightbox}
               className="ec-lightbox-img"
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -169,8 +171,8 @@ export default function AdminStaff() {
                 {photoUrl && (
                   <div className="ec-dean-photo-wrap">
                     <div className="ec-dean-photo-frame">
-                      <img
-                        src={`${config.BASE_URL}${photoUrl}`}
+                      <MediaImage
+                        url={photoUrl}
                         alt={data?.DeanName || "Dean"}
                         className="ec-dean-photo"
                       />
@@ -279,9 +281,7 @@ export default function AdminStaff() {
             <div className="ec-gallery-grid">
               {photos.map((photo, idx) => {
                 const isVertical = (photo.height || 0) > (photo.width || 0);
-                const imgUrl = isVertical
-                  ? (photo.formats?.medium?.url || photo.formats?.small?.url || photo.url)
-                  : (photo.formats?.large?.url || photo.formats?.medium?.url || photo.url);
+                const imgUrl = getMediaUrl(photo);
                 return (
                   <motion.div
                     key={photo.id}
@@ -291,15 +291,19 @@ export default function AdminStaff() {
                     viewport={{ once: true, margin: "-40px" }}
                     transition={{ duration: 0.5, delay: idx * 0.1, ease }}
                     whileHover={{ y: -6 }}
-                    onClick={() => setLightbox(imgUrl)}
+                    onClick={() => imgUrl && setLightbox(imgUrl)}
                   >
                     <div className="ec-gallery-glass">
-                      <img
-                        src={`${config.BASE_URL}${imgUrl}`}
-                        alt={photo.name || "Exam Cell Photo"}
-                        className="ec-gallery-img"
-                        loading="lazy"
-                      />
+                      {imgUrl ? (
+                        <img
+                          src={imgUrl}
+                          alt={photo.name || "Exam Cell Photo"}
+                          className="ec-gallery-img"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="ec-gallery-photo-placeholder">Photo not available</div>
+                      )}
                       <div className="ec-gallery-overlay">
                         <div className="ec-gallery-zoom">
                           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -344,9 +348,9 @@ export default function AdminStaff() {
 
             <div className="ec-team-grid">
               {examCell.map((member, idx) => {
-                const memberPhoto = member.Photo?.formats?.small?.url || member.Photo?.url || "";
+                const memberPhoto = getMediaUrl(member.Photo);
                 const initials = (member.Name || "").split(" ").filter(Boolean).slice(-2).map((w) => w[0]).join("").toUpperCase();
-                const imgUrl = memberPhoto ? `${config.BASE_URL}${memberPhoto}` : null;
+                const imgUrl = memberPhoto;
                 return (
                   <motion.div
                     key={member.id}

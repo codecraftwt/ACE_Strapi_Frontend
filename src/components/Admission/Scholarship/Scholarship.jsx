@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import config from "../../../config";
+import MediaImage from "../../common/MediaImage/MediaImage";
 import "./Scholarship.css";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -524,18 +525,20 @@ export default function Scholarship() {
                     className="sch-carousel-pair"
                   >
                     <div className="sch-carousel-slot">
-                      <img
-                        src={`${config.BASE_URL}${banners[carouselIdx].formats?.large?.url || banners[carouselIdx].formats?.medium?.url || banners[carouselIdx].url}`}
-                        alt={banners[carouselIdx].name || "Scholarship Document"}
+                      <MediaImage
+                        media={banners[carouselIdx]}
+                        alt={banners[carouselIdx]?.name || "Scholarship Document"}
                         className="sch-carousel-img"
+                        placeholderClassName="sch-carousel-img"
                       />
                     </div>
                     {banners[carouselIdx + 1] && (
                       <div className="sch-carousel-slot">
-                        <img
-                          src={`${config.BASE_URL}${banners[carouselIdx + 1].formats?.large?.url || banners[carouselIdx + 1].formats?.medium?.url || banners[carouselIdx + 1].url}`}
-                          alt={banners[carouselIdx + 1].name || "Scholarship Document"}
+                        <MediaImage
+                          media={banners[carouselIdx + 1]}
+                          alt={banners[carouselIdx + 1]?.name || "Scholarship Document"}
                           className="sch-carousel-img"
+                          placeholderClassName="sch-carousel-img"
                         />
                       </div>
                     )}

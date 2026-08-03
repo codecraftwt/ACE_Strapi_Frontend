@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { HiOutlineUserGroup } from "react-icons/hi2";
 import { EASE, sectionFade } from "./placementUtils";
+import MediaImage from "../../common/MediaImage/MediaImage.jsx";
 
 export default function PlacementFaculty({ faculty }) {
   if (!faculty?.length) return null;
@@ -42,7 +43,7 @@ export default function PlacementFaculty({ faculty }) {
             <div className="plc-faculty-card-inner">
               <div className="plc-faculty-front">
                 {member.photo ? (
-                  <img src={member.photo} alt={member.name} />
+                  <MediaImage url={member.photo} alt={member.name} />
                 ) : (
                   <div className="plc-faculty-photo-placeholder">
                     {member.name.split(" ").filter(Boolean).slice(-2).map((w) => w[0]).join("").toUpperCase()}
@@ -51,7 +52,7 @@ export default function PlacementFaculty({ faculty }) {
               </div>
               <div className="plc-faculty-back">
                 {member.photo && (
-                  <img src={member.photo} alt="" className="plc-faculty-back-bg" />
+                  <MediaImage url={member.photo} alt="" className="plc-faculty-back-bg" />
                 )}
                 <div className="plc-faculty-back-content">
                   <h3 className="plc-faculty-name">{member.name}</h3>
