@@ -12,6 +12,7 @@ import {
   HiOutlineEyeSlash,
 } from "react-icons/hi2";
 import config from "../../config";
+import { toAbsoluteUrl } from "../../utils/media.js";
 import "./FacultyLogin.css";
 
 export default function FacultyLogin() {
@@ -28,7 +29,7 @@ export default function FacultyLogin() {
       .then((res) => {
         const logo = res?.data?.data?.[0]?.logo?.url;
         if (logo) {
-          setBgUrl(logo.startsWith("http") ? logo : `${config.BASE_URL}${logo}`);
+          setBgUrl(toAbsoluteUrl(logo));
         }
       })
       .catch(() => {});

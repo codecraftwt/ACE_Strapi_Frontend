@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import config from "../../../config";
+import { toAbsoluteUrl } from "../../../utils/media.js";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -7,7 +7,7 @@ export default function DocumentCard({ title, category, href, index = 0 }) {
   return (
     <motion.a
       className="iq-doc-card"
-      href={href?.startsWith("http") ? href : `${config.BASE_URL}${href}`}
+      href={toAbsoluteUrl(href)}
       target="_blank"
       rel="noopener noreferrer"
       initial={{ opacity: 0, y: 16 }}

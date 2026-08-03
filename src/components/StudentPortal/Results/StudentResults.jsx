@@ -23,7 +23,7 @@ import {
   HiOutlineShieldCheck,
 } from "react-icons/hi2";
 import config from "../../../config";
-import { getMediaUrl } from "../../../utils/media.js";
+import { getMediaUrl, toAbsoluteUrl } from "../../../utils/media.js";
 import "../HallTicket/StudentHallTicket.css";
 import "./StudentResults.css";
 
@@ -323,7 +323,7 @@ export default function StudentResults({ student }) {
         if (navData) {
           const logo = navData.logo?.url || navData.Logo?.url;
           if (logo) {
-            const fullLogo = `${config.BASE_URL}${logo}`;
+            const fullLogo = toAbsoluteUrl(logo);
             setLogoUrl(fullLogo);
             fetch(fullLogo)
               .then((r) => r.blob())

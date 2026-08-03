@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { HiOutlineIdentification, HiOutlineCalendarDays } from "react-icons/hi2";
 import config from "../../../config";
+import { toAbsoluteUrl } from "../../../utils/media.js";
 import "./StudentLogin.css";
 
 export default function StudentLogin() {
@@ -27,7 +28,7 @@ export default function StudentLogin() {
         const navData = res?.data?.data?.[0];
         if (navData) {
           const logo = res?.data?.data?.[0]?.logo?.url;
-          const fullLogo = logo ? (logo.startsWith("http") ? logo : `${config.BASE_URL}${logo}`) : null;
+          const fullLogo = logo ? toAbsoluteUrl(logo) : null;
           setCollegeData({
             name: navData.collegeName || "",
             logo: fullLogo,

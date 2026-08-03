@@ -19,7 +19,7 @@ import {
   HiOutlineDocumentText,
 } from "react-icons/hi2";
 import config from "../../../config";
-import { getMediaUrl } from "../../../utils/media.js";
+import { getMediaUrl, toAbsoluteUrl } from "../../../utils/media.js";
 import usePermissions from "../../../hooks/usePermissions";
 import AdmissionReceipt from "../../AdmissionReceipt/AdmissionReceipt";
 import FeeReceiptPDF from "../../FeeReceipt/FeeReceiptPDF";
@@ -339,7 +339,7 @@ export default function StudentAdmissions({ faculty }) {
       .get(`${config.BASE_URL}/api/Navbars?populate=*`)
       .then((res) => {
         const logo = res?.data?.data?.[0]?.logo?.url;
-        if (logo) setLogoUrl(`${config.BASE_URL}${logo}`);
+        if (logo) setLogoUrl(toAbsoluteUrl(logo));
       })
       .catch(() => {});
     axios
@@ -423,13 +423,7 @@ export default function StudentAdmissions({ faculty }) {
     }
     setEditItem(item);
     setPhotoFile(null);
-    setPhotoPreview(
-      item.studentPhoto?.url
-        ? `${config.BASE_URL}${item.studentPhoto.url}`
-        : item.studentPhoto?.formats?.thumbnail?.url
-        ? `${config.BASE_URL}${item.studentPhoto.formats.thumbnail.url}`
-        : null
-    );
+    setPhotoPreview(getMediaUrl(item.studentPhoto));
     setForm({
       applicationID: item.applicationID || "",
       fullName: item.fullName || "",

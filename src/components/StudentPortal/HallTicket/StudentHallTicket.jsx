@@ -18,7 +18,7 @@ import {
   HiOutlineEye,
 } from "react-icons/hi2";
 import config from "../../../config";
-import { getMediaUrl } from "../../../utils/media.js";
+import { getMediaUrl, toAbsoluteUrl } from "../../../utils/media.js";
 import "./StudentHallTicket.css";
 
 const PRIMARY = "#1a1a2e";
@@ -291,7 +291,7 @@ export default function StudentHallTicket({ student }) {
         setHallTickets(tickets);
 
         if (tickets.length > 0 && tickets[0].students_admission?.studentPhoto?.url) {
-          setStudentPhotoUrl(`${config.BASE_URL}${tickets[0].students_admission.studentPhoto.url}`);
+          setStudentPhotoUrl(getMediaUrl(tickets[0].students_admission.studentPhoto));
         }
       })
       .catch(() => {
@@ -306,7 +306,7 @@ export default function StudentHallTicket({ student }) {
         if (navData) {
           const logo = navData.logo?.url;
           if (logo) {
-            const fullLogo = `${config.BASE_URL}${logo}`;
+            const fullLogo = toAbsoluteUrl(logo);
             setLogoUrl(fullLogo);
             fetch(fullLogo)
               .then((r) => r.blob())
@@ -332,7 +332,7 @@ export default function StudentHallTicket({ student }) {
 
   useEffect(() => {
     if (student?.studentPhoto?.url && !studentPhotoUrl) {
-      setStudentPhotoUrl(`${config.BASE_URL}${student.studentPhoto.url}`);
+      setStudentPhotoUrl(getMediaUrl(student.studentPhoto));
     }
   }, [student]);
 

@@ -104,9 +104,7 @@ export default function FacultyExamLayout() {
         if (navData) {
           setCollegeData({
             name: navData.collegeName || "",
-            logo: navData.Logo?.url
-              ? `${config.BASE_URL}${navData.Logo.url}`
-              : null,
+            logo: getMediaUrl(navData.Logo),
           });
         }
       } catch (navError) {

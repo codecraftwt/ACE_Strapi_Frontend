@@ -2,6 +2,7 @@ import { useEffect, useState, useRef, useCallback } from "react";
 import axios from "axios";
 import { AnimatePresence, motion } from "framer-motion";
 import config from "../../config.js";
+import { getMediaUrl } from "../../utils/media.js";
 import { HeroSkeleton } from "../Loader/Loader";
 import "./Hero.css";
 
@@ -36,7 +37,7 @@ export default function Hero() {
           ?.flatMap((item) =>
             item.Imges?.map((img) => ({
               id: img.id,
-              url: `${config.BASE_URL}${img.url}`,
+              url: getMediaUrl(img),
             }))
           )
           .filter(Boolean);

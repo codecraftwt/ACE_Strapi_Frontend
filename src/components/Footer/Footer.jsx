@@ -12,6 +12,7 @@ import {
   FaTwitter,
 } from "react-icons/fa";
 import config from "../../config.js";
+import { toAbsoluteUrl } from "../../utils/media.js";
 import "./Footer.css";
 import { Link } from "react-router-dom";
 
@@ -50,11 +51,7 @@ export default function Footer() {
   }, []);
 
   const contact = data?.contact?.[0];
-  const bgUrl = data?.Img?.url
-    ? data.Img.url.startsWith("http")
-      ? data.Img.url
-      : `${config.BASE_URL}${data.Img.url}`
-    : null;
+  const bgUrl = data?.Img?.url ? toAbsoluteUrl(data.Img.url) : null;
 
   const phoneNumbers = contact?.contactNumbers
     ? contact.contactNumbers.split("\n").filter(Boolean)

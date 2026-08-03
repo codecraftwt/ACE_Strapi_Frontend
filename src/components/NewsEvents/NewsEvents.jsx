@@ -3,6 +3,7 @@ import axios from "axios";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiOutlineCalendarDays, HiOutlineXMark, HiOutlineNewspaper, HiOutlineMegaphone } from "react-icons/hi2";
 import config from "../../config";
+import { toAbsoluteUrl } from "../../utils/media.js";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import "./NewsEvents.css";
 
@@ -34,7 +35,7 @@ export default function NewsEvents() {
 
   const imageUrl = (item) => {
     if (!item?.image?.url) return null;
-    return item.image.url.startsWith("http") ? item.image.url : `${config.BASE_URL}${item.image.url}`;
+    return toAbsoluteUrl(item.image.url);
   };
 
   if (!data) {

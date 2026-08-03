@@ -91,7 +91,7 @@ export default function DepartmentProfile({ faculty }) {
     setGalleryItems(
       (data.Photos || []).map((p) => ({
         id: p.id,
-        url: p.url ? `${config.BASE_URL}${p.url}` : null,
+        url: getMediaUrl(p),
         file: null,
       })).filter((item) => item.url)
     );

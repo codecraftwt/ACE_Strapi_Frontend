@@ -3,7 +3,7 @@ import {
   HiOutlineArrowDownTray,
   HiOutlineArrowTopRightOnSquare,
 } from "react-icons/hi2";
-import config from "../../../config";
+import { toAbsoluteUrl } from "../../../utils/media.js";
 
 export default function SubjectsTable({ subjects }) {
   if (!subjects?.length) {
@@ -57,7 +57,7 @@ export default function SubjectsTable({ subjects }) {
                       <div className="sy-doc-actions-inline">
                         <a
                           className="sy-btn sy-btn--outline sy-btn--xs"
-                          href={`${config.BASE_URL}${doc.url}`}
+                          href={toAbsoluteUrl(doc.url)}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -66,7 +66,7 @@ export default function SubjectsTable({ subjects }) {
                         </a>
                         <a
                           className="sy-btn sy-btn--primary sy-btn--xs"
-                          href={`${config.BASE_URL}${doc.url}`}
+                          href={toAbsoluteUrl(doc.url)}
                           target="_blank"
                           rel="noopener noreferrer"
                           download={doc.name || "document.pdf"}
@@ -111,7 +111,7 @@ export default function SubjectsTable({ subjects }) {
                 <div className="sy-mobile-doc-actions">
                   <a
                     className="sy-btn sy-btn--outline sy-btn--xs"
-                    href={`${config.BASE_URL}${doc.url}`}
+                    href={toAbsoluteUrl(doc.url)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -120,7 +120,7 @@ export default function SubjectsTable({ subjects }) {
                   </a>
                   <a
                     className="sy-btn sy-btn--primary sy-btn--xs"
-                    href={`${config.BASE_URL}${doc.url}`}
+                    href={toAbsoluteUrl(doc.url)}
                     target="_blank"
                     rel="noopener noreferrer"
                     download={doc.name || "document.pdf"}

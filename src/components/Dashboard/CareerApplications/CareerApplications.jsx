@@ -12,6 +12,7 @@ import {
   HiOutlineMagnifyingGlass,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { toAbsoluteUrl } from "../../../utils/media.js";
 import "./CareerApplications.css";
 
 export default function CareerApplications({ faculty }) {
@@ -57,7 +58,7 @@ export default function CareerApplications({ faculty }) {
   });
 
   const resumeUrl = (app) => {
-    return app.Resume?.url ? `${config.BASE_URL}${app.Resume.url}` : null;
+    return app.Resume?.url ? toAbsoluteUrl(app.Resume.url) : null;
   };
 
   if (loading) {

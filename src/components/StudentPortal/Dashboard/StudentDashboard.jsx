@@ -13,7 +13,7 @@ import {
   HiOutlineCurrencyRupee,
 } from "react-icons/hi2";
 import config from "../../../config";
-import { getMediaUrl } from "../../../utils/media.js";
+import { getMediaUrl, toAbsoluteUrl } from "../../../utils/media.js";
 import DashboardLayout from "../../Dashboard/Layout/DashboardLayout";
 import StudentWelcome from "../Welcome/StudentWelcome";
 import StudentInfo from "../Info/StudentInfo";
@@ -87,10 +87,10 @@ export default function StudentDashboard() {
         const navData = res?.data?.data?.[0];
         if (navData) {
           const logo = res?.data?.data?.[0]?.logo?.url;
-          if (logo) setLogoUrl(`${config.BASE_URL}${logo}`);
+          if (logo) setLogoUrl(toAbsoluteUrl(logo));
           setCollegeData({
             name: navData.collegeName || "",
-            logo: logo ? `${config.BASE_URL}${logo}` : null,
+            logo: logo ? toAbsoluteUrl(logo) : null,
           });
         }
       })

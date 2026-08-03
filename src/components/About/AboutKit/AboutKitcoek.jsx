@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { motion, AnimatePresence } from "framer-motion";
 import config from "../../../config";
+import { toAbsoluteUrl } from "../../../utils/media.js";
 import MediaImage from "../../common/MediaImage/MediaImage.jsx";
 import "./AboutKitcoek.css";
 import FoundersTrustees from "../FoundersTrustees/FoundersTrustees";
@@ -50,11 +51,7 @@ export default function AboutKitcoek() {
         );
         const logo = res.data?.[0]?.logo;
         if (logo?.url) {
-          setLogoUrl(
-            logo.url.startsWith("http")
-              ? logo.url
-              : `${config.BASE_URL}${logo.url}`
-          );
+          setLogoUrl(toAbsoluteUrl(logo.url));
         }
       } catch (error) {
         console.error("Logo fetch error:", error);

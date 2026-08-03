@@ -6,6 +6,7 @@ import {
   HiOutlineDocumentText,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { toAbsoluteUrl } from "../../../utils/media.js";
 import FeeReceiptPDF from "../../FeeReceipt/FeeReceiptPDF";
 
 export default function StudentFeePayment({ student }) {
@@ -39,7 +40,7 @@ export default function StudentFeePayment({ student }) {
       if (nav) {
         setCollegeName(nav.collegeName || "");
         const logo = nav.logo?.url || nav.Logo?.url;
-        if (logo) setLogoUrl(`${config.BASE_URL}${logo}`);
+        if (logo) setLogoUrl(toAbsoluteUrl(logo));
       }
       setCollegeAddress(contactRes?.data?.data?.address || "");
     });

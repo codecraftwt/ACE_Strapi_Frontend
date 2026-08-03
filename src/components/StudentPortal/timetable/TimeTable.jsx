@@ -6,6 +6,7 @@ import {
   HiOutlineExclamationCircle,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import "./TimeTable.css";
 
 const SEMESTER_OPTIONS = [
@@ -174,14 +175,14 @@ export default function TimeTable({ student }) {
                     className="tt-card-img-wrap"
                     onClick={() =>
                       setPreviewImg({
-                        src: `${config.BASE_URL}${img.url}`,
+                        src: getMediaUrl(img),
                         alt: img.alternativeText || item.title,
                         title: item.title,
                       })
                     }
                   >
                     <img
-                      src={`${config.BASE_URL}${img.url}`}
+                      src={getMediaUrl(img)}
                       alt={img.alternativeText || item.title || "Timetable"}
                       className="tt-card-img"
                       loading="lazy"

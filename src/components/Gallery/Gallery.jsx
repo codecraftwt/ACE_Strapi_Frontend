@@ -9,6 +9,7 @@ import {
   HiOutlinePhoto
 } from "react-icons/hi2";
 import config from "../../config.js";
+import { getMediaUrl } from "../../utils/media.js";
 import { GallerySkeleton } from "../Loader/Loader";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import ComingSoon from "../ComingSoon/ComingSoon";
@@ -48,7 +49,7 @@ export default function Gallery({
         }
 
         const imgs = item.imges.map((img) => ({
-          url: `${config.BASE_URL}${img.url}`,
+          url: getMediaUrl(img),
           alt: img.alternativeText || "Gallery Image",
         }));
 

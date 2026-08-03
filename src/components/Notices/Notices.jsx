@@ -8,6 +8,7 @@ import {
   HiOutlineEye,
 } from "react-icons/hi2";
 import config from "../../config.js";
+import { getMediaUrl } from "../../utils/media.js";
 import { NoticesSkeleton } from "../Loader/Loader";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import ComingSoon from "../ComingSoon/ComingSoon";
@@ -84,7 +85,7 @@ export default function Notices() {
                 department: item.department?.deptName || "",
                 attachment: (() => {
                   const att = Array.isArray(item.Attachment) ? item.Attachment[0] : item.Attachment;
-                  return att ? { url: `${config.BASE_URL}${att.url}`, name: att.name, size: att.size } : null;
+                  return att ? { url: getMediaUrl(att), name: att.name, size: att.size } : null;
                 })(),
               }))
           );

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { motion } from "framer-motion";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import "./BoardOfDirectors.css";
 
 function extractText(blocks = []) {
@@ -81,7 +82,7 @@ export default function BoardOfDirectors() {
             <div className="bod-chairman-photo">
               {chairman.photo?.url ? (
                 <img
-                  src={`${config.BASE_URL}${chairman.photo.url}`}
+                  src={getMediaUrl(chairman.photo)}
                   alt={chairman.photo.alternativeText || chairman.personName}
                   loading="lazy"
                 />
@@ -136,9 +137,7 @@ export default function BoardOfDirectors() {
               viewport={{ once: true, margin: "-40px" }}
             >
               {directors.map((person) => {
-                const imgUrl = person.photo?.url
-                  ? `${config.BASE_URL}${person.photo.url}`
-                  : null;
+                const imgUrl = getMediaUrl(person.photo);
                 return (
                   <motion.div
                     className="bod-card"

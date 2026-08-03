@@ -14,6 +14,7 @@ import {
   HiOutlinePaperClip,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { toAbsoluteUrl } from "../../../utils/media.js";
 import usePermissions from "../../../hooks/usePermissions";
 import "./NoticeManagement.css";
 
@@ -104,7 +105,7 @@ export default function NoticeManagement({ faculty }) {
     setAttachment(null);
     const attRaw = notice.Attachment;
     const att = Array.isArray(attRaw) ? attRaw[0] : attRaw;
-    setAttachmentPreview(att?.url ? `${config.BASE_URL}${att.url}` : null);
+    setAttachmentPreview(att?.url ? toAbsoluteUrl(att.url) : null);
     setShowModal(true);
   };
 
@@ -115,7 +116,7 @@ export default function NoticeManagement({ faculty }) {
       (async () => {
         try {
           const token = localStorage.getItem("jwt");
-          const { data } = await axios.get(`${config.BASE_URL}${att.url}`, {
+          const { data } = await axios.get(toAbsoluteUrl(att.url), {
             responseType: "blob",
             headers: token ? { Authorization: `Bearer ${token}` } : {},
           });
@@ -383,7 +384,7 @@ export default function NoticeManagement({ faculty }) {
                     <div className="nm-drawer-att">
                       <HiOutlinePaperClip />
                       <span>{att.name}</span>
-                      <a href={`${config.BASE_URL}${att.url}`} target="_blank" rel="noreferrer">View File</a>
+                      <a href={toAbsoluteUrl(att.url)} target="_blank" rel="noreferrer">View File</a>
                     </div>
                   </div>
                 ) : null;

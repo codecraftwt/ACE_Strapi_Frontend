@@ -18,6 +18,7 @@ import {
   HiOutlineChevronRight,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { toAbsoluteUrl } from "../../../utils/media.js";
 import usePermissions from "../../../hooks/usePermissions";
 import "./SyllabusManagement.css";
 
@@ -242,7 +243,7 @@ export default function SyllabusManagement({ faculty }) {
     setDocPreview(null);
     setExistingDocName("");
     if (item.Document?.url) {
-      setDocPreview(`${config.BASE_URL}${item.Document.url}`);
+      setDocPreview(toAbsoluteUrl(item.Document.url));
       setExistingDocName(item.Document.name || "");
     }
     setShowModal(true);
@@ -681,7 +682,7 @@ export default function SyllabusManagement({ faculty }) {
                   <div className="sm-view-doc">
                     <HiOutlinePaperClip />
                     <span>{viewItem.Document.name || "Document"}</span>
-                    <a href={`${config.BASE_URL}${viewItem.Document.url}`} target="_blank" rel="noreferrer" className="sm-view-doc-link">View File</a>
+                    <a href={toAbsoluteUrl(viewItem.Document.url)} target="_blank" rel="noreferrer" className="sm-view-doc-link">View File</a>
                   </div>
                 </div>
               )}

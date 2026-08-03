@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
 import config from "../../config.js";
+import { toAbsoluteUrl } from "../../utils/media.js";
 import { useTheme } from "../../context/ThemeContext";
 import "./Navbar.css";
 
@@ -203,9 +204,7 @@ function buildNavLinks(navitems) {
 
 function getLogoUrl(logo) {
   if (!logo?.url) return null;
-  return logo.url.startsWith("http")
-    ? logo.url
-    : `${config.BASE_URL}${logo.url}`;
+  return toAbsoluteUrl(logo.url);
 }
 
 /* ============================================================

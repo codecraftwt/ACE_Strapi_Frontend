@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { motion } from "framer-motion";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import "./FoundersTrustees.css";
 
 export default function FoundersTrustees() {
@@ -75,9 +76,7 @@ export default function FoundersTrustees() {
               .join("")
               .slice(0, 2);
 
-            const imgUrl = person.Photo?.url
-              ? `${config.BASE_URL}${person.Photo.url}`
-              : null;
+            const imgUrl = getMediaUrl(person.Photo);
 
             return (
               <motion.div

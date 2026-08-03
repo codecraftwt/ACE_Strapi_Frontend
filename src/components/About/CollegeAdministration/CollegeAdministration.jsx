@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { motion } from "framer-motion";
 import config from "../../../config";
+import { getMediaUrl } from "../../../utils/media.js";
 import "./CollegeAdministration.css";
 
 export default function CollegeAdministration() {
@@ -75,7 +76,7 @@ export default function CollegeAdministration() {
             <div className="ca-director-photo">
               {director.photo?.url ? (
                 <img
-                  src={`${config.BASE_URL}${director.photo.url}`}
+                  src={getMediaUrl(director.photo)}
                   alt={director.photo.alternativeText || director.personName}
                   loading="lazy"
                 />
@@ -109,9 +110,7 @@ export default function CollegeAdministration() {
             viewport={{ once: true, margin: "-40px" }}
           >
             {members.map((person) => {
-              const imgUrl = person.photo?.url
-                ? `${config.BASE_URL}${person.photo.url}`
-                : null;
+              const imgUrl = getMediaUrl(person.photo);
               return (
                 <motion.div
                   className="ca-card"

@@ -11,6 +11,7 @@ import {
   HiOutlineBriefcase,
 } from "react-icons/hi2";
 import config from "../../config.js";
+import { getMediaUrl } from "../../utils/media.js";
 import { CoursesSkeleton } from "../Loader/Loader";
 import ComingSoon from "../ComingSoon/ComingSoon";
 import "./Faculties.css";
@@ -38,9 +39,7 @@ export default function Faculties() {
               experience: item.Exprience || "",
               joiningDate: item.Joining_date || "",
               department: item.department?.deptName || "",
-              photo: item.Profile_photo?.[0]?.url
-                ? `${config.BASE_URL}${item.Profile_photo[0].url}`
-                : null,
+              photo: getMediaUrl(item.Profile_photo),
             }))
           );
         } else {

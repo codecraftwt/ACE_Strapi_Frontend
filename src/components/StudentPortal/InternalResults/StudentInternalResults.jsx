@@ -21,6 +21,7 @@ import {
   HiOutlineXMark,
 } from "react-icons/hi2";
 import config from "../../../config";
+import { toAbsoluteUrl } from "../../../utils/media.js";
 import "./StudentInternalResults.css";
 import "../HallTicket/StudentHallTicket.css";
 import "../Results/StudentResults.css";
@@ -263,7 +264,7 @@ export default function StudentInternalResults({ student }) {
         if (navData) {
           const logo = navData.logo?.url || navData.Logo?.url;
           if (logo) {
-            const fullLogo = `${config.BASE_URL}${logo}`;
+            const fullLogo = toAbsoluteUrl(logo);
             setLogoUrl(fullLogo);
             fetch(fullLogo)
               .then((r) => r.blob())
